@@ -351,6 +351,35 @@
 
   <input id="fid-card-file" type="file" accept="image/*" class="hidden" onchange="window.handleFidCardImage(event)" />
 
+  <!-- Edit Event Threshold Modal -->
+  <div id="edit-event-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-amber-500/40 shadow-2xl">
+      <h3 id="edit-ev-modal-title" class="text-base font-bold text-white">Edit Event Threshold // 修改活動基準</h3>
+      <div class="space-y-3">
+        <div>
+          <label id="lbl-edit-ev-en" class="block text-xs font-medium text-slate-400 mb-1">Event Name (English)</label>
+          <input id="edit-ev-en" type="text" placeholder="e.g. Officer Project" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label id="lbl-edit-ev-zh" class="block text-xs font-medium text-slate-400 mb-1">Event Name (Traditional Chinese)</label>
+          <input id="edit-ev-zh" type="text" placeholder="例如：士官計畫" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label id="lbl-edit-ev-base" class="block text-xs font-medium text-slate-400 mb-1">Standard Base Points (1.0x Milestone)</label>
+          <input id="edit-ev-base" type="number" oninput="window.updateEditEventPreview()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-amber-500" />
+        </div>
+        <div class="px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-800 flex items-center justify-between text-xs">
+          <span class="text-slate-400">3.0x Cap Red Line (三倍紅線預覽):</span>
+          <span id="edit-ev-cap-preview" class="font-mono-num font-bold text-rose-400">0</span>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="window.closeEditEventModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Cancel</button>
+        <button type="button" onclick="window.saveEditedEventConfig()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Edit Watchlist Record Modal -->
   <div id="edit-record-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-sky-500/40 shadow-2xl">
@@ -384,6 +413,35 @@
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="window.closeEditRecordModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 cursor-pointer">Cancel</button>
         <button type="button" onclick="window.saveEditedRecord()" class="px-4 py-2 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 cursor-pointer">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Event Threshold Modal -->
+  <div id="edit-event-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-amber-500/40 shadow-2xl">
+      <h3 id="edit-ev-modal-title" class="text-base font-bold text-white">Edit Event Threshold // 編輯活動基準</h3>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Event Name (English)</label>
+          <input id="edit-ev-en" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Event Name (Traditional Chinese / 繁中名稱)</label>
+          <input id="edit-ev-zh" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Standard Base Points (1.0x 保底積分)</label>
+          <input id="edit-ev-base" type="number" oninput="window.updateEditEventPreview()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-amber-500" />
+        </div>
+        <div class="px-3 py-2 rounded-lg bg-rose-950/30 border border-rose-500/30 flex items-center justify-between text-xs">
+          <span class="text-rose-300">3.0x Red Line (超標紅線):</span>
+          <span id="edit-ev-3x-preview" class="font-mono-num font-bold text-rose-400">0</span>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="window.closeEditEventModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 cursor-pointer">Cancel</button>
+        <button type="button" onclick="window.saveEditedEventConfig()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer">Save Changes</button>
       </div>
     </div>
   </div>
@@ -470,6 +528,7 @@
     let unmatchedProfileCards = [];
     let activeFidScanIndex = null;
     let editingRecordId = null;
+    let editingEventId = null;
     let pendingDeleteAction = null;
 
     const DEFAULT_EVENTS = [
@@ -947,7 +1006,7 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${alliance
                   ? `<span class="px-1.5 py-0.5 rounded text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">[${escapeHtml(alliance)}]</span>`
-                  : `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono-num bg-slate-800/80 text-slate-500">No Tag</span>`
+                  : `<span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-800/80 text-slate-400 border border-slate-700/60">${currentLang === 'zh' ? '暫無聯盟' : 'No Alliance'}</span>`
                 }
                 <span class="font-semibold text-white">${escapeHtml(name)}</span>
                 ${suspect
@@ -1589,12 +1648,108 @@
             <input type="number" value="${ev.baseScore}" ${!canEdit ? 'disabled' : ''} onchange="window.updateEventBase('${ev.id}', this.value)" class="w-32 px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono-num text-xs disabled:opacity-60" />
           </td>
           <td class="py-3 px-4 font-mono-num text-xs text-rose-400 font-semibold">${(Number(ev.baseScore) * 3).toLocaleString()}</td>
-          <td class="py-3 px-4 text-right">
-            <button type="button" onclick="window.requestDeleteEvent('${ev.id}', '${escapeHtml(ev.nameEn)}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 cursor-pointer">🗑</button>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-1">
+              <button type="button" onclick="window.openEditEventModal('${ev.id}')" class="p-1.5 rounded-lg ${canEdit ? 'text-sky-400 hover:bg-sky-500/15' : 'text-slate-600 hover:text-slate-400'} transition cursor-pointer" title="Edit Event">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+              </button>
+              <button type="button" onclick="window.requestDeleteEvent('${ev.id}', '${escapeHtml(ev.nameEn)}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer" title="Delete Event">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+              </button>
+            </div>
           </td>
         </tr>
       `).join('');
     }
+
+    window.openEditEventModal = (id) => {
+      if (!hasEditPermission()) {
+        showToast(I18N[currentLang].r4RequiredToast, 'rose');
+        window.openLoginModal('r4');
+        return;
+      }
+      const ev = eventConfigs.find(e => e.id === id);
+      if (!ev) return;
+      editingEventId = id;
+      document.getElementById('edit-ev-en').value = ev.nameEn || '';
+      document.getElementById('edit-ev-zh').value = ev.nameZh || '';
+      document.getElementById('edit-ev-base').value = ev.baseScore || 0;
+      window.updateEditEventPreview();
+      document.getElementById('edit-event-modal').classList.remove('hidden');
+    };
+
+    window.updateEditEventPreview = () => {
+      const base = Number(document.getElementById('edit-ev-base').value) || 0;
+      document.getElementById('edit-ev-3x-preview').textContent = (base * 3).toLocaleString();
+    };
+
+    window.closeEditEventModal = () => {
+      document.getElementById('edit-event-modal').classList.add('hidden');
+      editingEventId = null;
+    };
+
+    window.saveEditedEventConfig = async () => {
+      if (!hasEditPermission() || !editingEventId) return;
+      const nameEn = document.getElementById('edit-ev-en').value.trim();
+      const nameZh = document.getElementById('edit-ev-zh').value.trim();
+      const baseScore = Number(document.getElementById('edit-ev-base').value);
+
+      if (!nameEn || baseScore <= 0) {
+        showToast(currentLang === 'en' ? 'Valid event name & base score required.' : '請輸入有效的活動名稱與保底積分。', 'rose');
+        return;
+      }
+
+      await updateDoc(doc(db, 'event_configs', editingEventId), {
+        nameEn,
+        nameZh,
+        baseScore
+      });
+
+      window.closeEditEventModal();
+      showToast(currentLang === 'en' ? 'Event threshold updated!' : '活動名稱與基準已更新！', 'emerald');
+    };
+
+    window.closeEditEventModal = () => {
+      document.getElementById('edit-event-modal').classList.add('hidden');
+      editingEventId = null;
+    };
+
+    window.updateEditEventPreview = () => {
+      const base = Number(document.getElementById('edit-ev-base').value) || 0;
+      document.getElementById('edit-ev-cap-preview').textContent = (base * 3).toLocaleString();
+    };
+
+    window.saveEditedEventConfig = async () => {
+      if (!hasEditPermission() || !editingEventId) return;
+      const nameEn = document.getElementById('edit-ev-en').value.trim();
+      const nameZh = document.getElementById('edit-ev-zh').value.trim();
+      const baseScore = Number(document.getElementById('edit-ev-base').value);
+
+      if (!nameEn || baseScore <= 0) {
+        showToast(currentLang === 'en' ? 'Valid event name & base points required.' : '請輸入有效的活動名稱與保底積分。', 'rose');
+        return;
+      }
+
+      await updateDoc(doc(db, 'event_configs', editingEventId), {
+        nameEn,
+        nameZh,
+        baseScore
+      });
+
+      const linkedRecords = watchlistRecords.filter(r => r.eventId === editingEventId);
+      for (const rec of linkedRecords) {
+        const newRatio = Number(((Number(rec.score) || 0) / baseScore).toFixed(2));
+        await updateDoc(doc(db, 'watchlist_records', rec.id), {
+          eventNameEn: nameEn,
+          eventNameZh: nameZh,
+          baseScore,
+          ratio: newRatio
+        });
+      }
+
+      window.closeEditEventModal();
+      showToast(currentLang === 'en' ? 'Event threshold updated!' : '活動名稱與保底基準已更新！', 'emerald');
+    };
 
     window.createNewEventConfig = async () => {
       if (!hasEditPermission()) { window.openLoginModal('r4'); return; }
