@@ -4,11 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TDH Overspending Watchlist // Kingshot Intel</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tesseract.js v5 for Browser OCR -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -21,78 +18,43 @@
         radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.18) 0px, transparent 50%),
         radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.12) 0px, transparent 50%);
     }
-    .font-mono-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-    }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.65);
-    }
-    /* Fix iOS Safari native date & select intrinsic width overflow inside CSS Grid */
-    input[type="date"],
-    select {
-      min-width: 0;
-      max-width: 100%;
-      width: 100%;
-      display: block;
-      box-sizing: border-box;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    input[type="date"]::-webkit-date-and-time-value {
-      text-align: left;
-    }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .glass-card { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.65); }
+    input[type="date"], select { min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #090D16; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090D16]/85 backdrop-blur-md">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090D16]/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/20 border border-amber-400/30 shrink-0">
-          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-          </svg>
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <span class="font-bold tracking-tight text-white text-sm sm:text-lg truncate">TDH OVERSPENDING</span>
-            <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono-num font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0">
-              WATCHLIST // 3.0x CAP
-            </span>
+            <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono-num font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">WATCHLIST // 3.0x CAP</span>
           </div>
           <p id="header-subtitle" class="text-[11px] text-slate-400 hidden sm:block truncate">Kingshot Cross-Kingdom Event Cap &amp; Transfer Intel</p>
         </div>
       </div>
 
-      <!-- Right Controls: Cloud Status + R4 Login + Admin Login + Language Toggle -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <div id="sync-badge" class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-slate-900 border border-slate-800 text-slate-400">
           <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="sync-text">Connecting...</span>
         </div>
-
         <button id="r4-login-btn" type="button" onclick="window.handleRoleButtonClick('r4')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-          </svg>
           <span id="r4-btn-label">R4 Login</span>
         </button>
-
         <button id="admin-login-btn" type="button" onclick="window.handleRoleButtonClick('admin')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-purple-300 border border-purple-500/30 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5 text-purple-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-          </svg>
           <span id="admin-btn-label">Admin Login</span>
         </button>
-
         <button type="button" onclick="window.toggleLanguage()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
           <span id="lang-btn-text">繁中</span>
         </button>
@@ -103,31 +65,27 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- KPI Summary Row -->
+    <!-- KPI Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="glass-card rounded-xl p-4 min-w-0">
+      <div class="glass-card rounded-xl p-4">
         <div id="kpi-1-label" class="text-xs font-medium text-slate-400">Tracked Kingdoms</div>
         <div id="kpi-kingdoms" class="mt-1.5 text-2xl font-bold font-mono-num text-white">0</div>
-        <div id="kpi-1-sub" class="mt-1 text-[11px] text-slate-500">Active servers monitored</div>
       </div>
-      <div class="glass-card rounded-xl p-4 min-w-0">
+      <div class="glass-card rounded-xl p-4">
         <div id="kpi-2-label" class="text-xs font-medium text-slate-400">Logged Entries</div>
         <div id="kpi-total" class="mt-1.5 text-2xl font-bold font-mono-num text-slate-200">0</div>
-        <div id="kpi-2-sub" class="mt-1 text-[11px] text-slate-500">Total leaderboard records</div>
       </div>
-      <div class="glass-card rounded-xl p-4 border-rose-500/30 bg-rose-950/10 min-w-0">
+      <div class="glass-card rounded-xl p-4 border-rose-500/30 bg-rose-950/10">
         <div id="kpi-3-label" class="text-xs font-medium text-rose-300">Cap Violations (&gt;3.0x)</div>
         <div id="kpi-violations" class="mt-1.5 text-2xl font-bold font-mono-num text-rose-400">0</div>
-        <div id="kpi-3-sub" class="mt-1 text-[11px] text-rose-400/70">Flagged overspenders</div>
       </div>
-      <div class="glass-card rounded-xl p-4 min-w-0">
+      <div class="glass-card rounded-xl p-4">
         <div id="kpi-4-label" class="text-xs font-medium text-slate-400">Peak Ratio Recorded</div>
         <div id="kpi-peak" class="mt-1.5 text-2xl font-bold font-mono-num text-amber-400">0.00x</div>
-        <div id="kpi-4-sub" class="mt-1 text-[11px] text-slate-500">Highest multiplier vs base</div>
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
+    <!-- Navigation Tabs & Toolbar -->
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
       <nav class="flex flex-wrap p-1 rounded-xl bg-slate-900/90 border border-slate-800 gap-1">
         <button type="button" onclick="window.switchTab('watchlist')" id="tab-btn-watchlist" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-amber-500 text-slate-950 shadow">
@@ -142,24 +100,19 @@
       </nav>
 
       <div id="watchlist-actions" class="flex items-center gap-2">
-        <button id="btn-merge-dups" type="button" onclick="window.mergeExistingDuplicates()" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 transition cursor-pointer flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+        <button id="btn-merge-dups" type="button" onclick="window.mergeExistingDuplicates()" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 transition cursor-pointer">
           <span id="btn-merge-dups-text">Merge Duplicates</span>
         </button>
-        <button type="button" onclick="window.exportCSV()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+        <button type="button" onclick="window.exportCSV()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
           <span id="btn-export-csv">Export CSV</span>
         </button>
       </div>
     </div>
 
-    <!-- TAB 1: TRANSFER WATCHLIST -->
+    <!-- TAB 1: WATCHLIST -->
     <section id="panel-watchlist" class="space-y-4">
       <div class="glass-card rounded-xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-        <div class="relative flex-1 min-w-0">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-          <input id="search-input" oninput="window.renderWatchlist()" type="text" placeholder="Search Player Name, Player ID (FID), Alliance Tag, or Kingdom..." class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-950/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 box-border" />
-        </div>
+        <input id="search-input" oninput="window.renderWatchlist()" type="text" placeholder="Search Player Name, FID, Alliance Tag, or Kingdom..." class="flex-1 px-3.5 py-2 rounded-lg bg-slate-950/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="min-w-[130px]">
             <select id="filter-kingdom" onchange="window.renderWatchlist()" class="px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-700/80 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-amber-500">
@@ -196,91 +149,67 @@
             <tbody id="watchlist-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
           </table>
         </div>
-        <div id="empty-watchlist" class="hidden py-12 text-center text-slate-500 text-sm">
-          No records match your current filter.
-        </div>
+        <div id="empty-watchlist" class="hidden py-12 text-center text-slate-500 text-sm">No records match your current filter.</div>
       </div>
     </section>
 
-    <!-- TAB 2: UPLOAD & PARSE (MULTI-SCREENSHOT WORKFLOW WITH SEPARATE ALLIANCE TAG) -->
+    <!-- TAB 2: UPLOAD & PARSE -->
     <section id="panel-upload" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Left: Step A & Step B Multi-Upload Dropzones -->
         <div class="lg:col-span-5 glass-card rounded-xl p-4 sm:p-5 space-y-4 min-w-0">
           <div class="flex items-center justify-between gap-2">
             <h2 id="upload-title" class="text-base font-bold text-white">1. Batch Upload Screenshots</h2>
             <button type="button" onclick="window.loadOfficerSample()" class="text-xs px-2.5 py-1 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 transition cursor-pointer shrink-0">
-              <span id="btn-load-sample">Load Officer Sample</span>
+              <span id="btn-load-sample">Load Sample</span>
             </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="min-w-0">
-              <label id="lbl-kingdom-input" class="block text-xs font-medium text-slate-400 mb-1.5 truncate">Kingdom # (Auto-detected)</label>
-              <input id="input-kingdom" type="text" placeholder="e.g. K1441" class="w-full max-w-full min-w-0 box-border px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white uppercase font-mono-num focus:outline-none focus:border-amber-500" />
+              <label id="lbl-kingdom-input" class="block text-xs font-medium text-slate-400 mb-1">Kingdom # (Auto-detected)</label>
+              <input id="input-kingdom" type="text" placeholder="e.g. K1441" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white uppercase font-mono-num focus:outline-none focus:border-amber-500" />
             </div>
             <div class="min-w-0">
-              <label id="lbl-event-select" class="block text-xs font-medium text-slate-400 mb-1.5 truncate">Event Type</label>
-              <div class="relative min-w-0">
-                <select id="input-event" onchange="window.recalculateStagedRows()" class="w-full max-w-full min-w-0 box-border pl-3 pr-8 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500 truncate"></select>
-                <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-              </div>
+              <label id="lbl-event-select" class="block text-xs font-medium text-slate-400 mb-1">Event Type</label>
+              <select id="input-event" onchange="window.recalculateStagedRows()" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500"></select>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="min-w-0">
-              <label id="lbl-date-input" class="block text-xs font-medium text-slate-400 mb-1.5 truncate">Event Date</label>
-              <input id="input-date" type="date" class="w-full max-w-full min-w-0 box-border appearance-none px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-amber-500" />
+              <label id="lbl-date-input" class="block text-xs font-medium text-slate-400 mb-1">Event Date</label>
+              <input id="input-date" type="date" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-amber-500" />
             </div>
             <div class="min-w-0">
-              <label id="lbl-reporter-input" class="block text-xs font-medium text-slate-400 mb-1.5 truncate">Submitted By</label>
-              <input id="input-reporter" type="text" placeholder="e.g. Czllum / Ryu" class="w-full max-w-full min-w-0 box-border px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
+              <label id="lbl-reporter-input" class="block text-xs font-medium text-slate-400 mb-1">Submitted By</label>
+              <input id="input-reporter" type="text" placeholder="e.g. Czllum / Ryu" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
             </div>
           </div>
 
-          <!-- Step A: Multi-Select Honor Ranking Leaderboard Screenshots -->
-          <div class="space-y-1.5 pt-1">
-            <div class="flex items-center justify-between">
-              <span id="dz-a-badge" class="text-xs font-semibold text-amber-400">Step A: Honor Ranking Screenshots (Multi-Select)</span>
-            </div>
-            <label for="leaderboard-file" class="flex flex-col items-center justify-center border-2 border-dashed border-amber-500/40 hover:border-amber-400 rounded-xl p-4 bg-slate-950/60 cursor-pointer transition group">
-              <div class="flex items-center gap-2.5">
-                <svg class="w-6 h-6 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-                </svg>
-                <div>
-                  <div id="dropzone-main" class="text-xs sm:text-sm font-semibold text-white">Batch Upload Leaderboard Screenshots</div>
-                  <div id="dropzone-sub" class="text-[11px] text-slate-400">Separates [Alliance] &amp; Name, auto-fixes bracket OCR</div>
-                </div>
-              </div>
+          <!-- Step A: Leaderboard Multi-Upload -->
+          <div class="space-y-1.5">
+            <span id="dz-a-badge" class="block text-xs font-semibold text-amber-400">Step A: Honor Ranking Screenshots (Multi-Select)</span>
+            <label for="leaderboard-file" class="flex flex-col items-center justify-center border-2 border-dashed border-amber-500/40 hover:border-amber-400 rounded-xl p-4 bg-slate-950/60 cursor-pointer transition">
+              <div id="dropzone-main" class="text-xs sm:text-sm font-semibold text-white">Batch Upload Leaderboard Screenshots</div>
+              <div id="dropzone-sub" class="text-[11px] text-slate-400 mt-0.5">Preserves [Alliance] case &amp; merges duplicate rows</div>
               <input id="leaderboard-file" type="file" accept="image/*" multiple class="hidden" onchange="window.handleLeaderboardImages(event)" />
             </label>
           </div>
 
-          <!-- Step B: Multi-Select Governor Profile Cards -->
+          <!-- Step B: Profile Cards Multi-Upload -->
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span id="dz-b-badge" class="text-xs font-semibold text-sky-400">Step B: Governor Profile Cards (Multi-Select)</span>
-            </div>
-            <label for="batch-profiles-file" class="flex flex-col items-center justify-center border-2 border-dashed border-sky-500/40 hover:border-sky-400 rounded-xl p-4 bg-slate-950/60 cursor-pointer transition group">
-              <div class="flex items-center gap-2.5">
-                <svg class="w-6 h-6 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
-                </svg>
-                <div>
-                  <div id="dropzone-profiles-main" class="text-xs sm:text-sm font-semibold text-white">Batch Upload Profile Screenshots (Multi-Select)</div>
-                  <div id="dropzone-profiles-sub" class="text-[11px] text-slate-400">Reads Alliance line + Player Name &rarr; matches ID &amp; Kingdom</div>
-                </div>
-              </div>
+            <span id="dz-b-badge" class="block text-xs font-semibold text-sky-400">Step B: Governor Profile Cards (Multi-Select)</span>
+            <label for="batch-profiles-file" class="flex flex-col items-center justify-center border-2 border-dashed border-sky-500/40 hover:border-sky-400 rounded-xl p-4 bg-slate-950/60 cursor-pointer transition">
+              <div id="dropzone-profiles-main" class="text-xs sm:text-sm font-semibold text-white">Batch Upload Profile Screenshots (Multi-Select)</div>
+              <div id="dropzone-profiles-sub" class="text-[11px] text-slate-400 mt-0.5">Auto-matches Name/Alliance &rarr; Player ID &amp; Kingdom</div>
               <input id="batch-profiles-file" type="file" accept="image/*" multiple class="hidden" onchange="window.handleBatchProfileImages(event)" />
             </label>
           </div>
 
-          <!-- OCR Progress Bar -->
+          <!-- OCR Progress -->
           <div id="ocr-progress-box" class="hidden p-3 rounded-lg bg-slate-950 border border-amber-500/30 space-y-1.5">
             <div class="flex justify-between text-xs text-amber-300">
-              <span id="ocr-status-text">Enhancing &amp; scanning screenshot...</span>
+              <span id="ocr-status-text">Scanning...</span>
               <span id="ocr-pct" class="font-mono-num">0%</span>
             </div>
             <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -288,17 +217,17 @@
             </div>
           </div>
 
-          <!-- Batch Profile Match Log -->
+          <!-- Match Log -->
           <div id="batch-match-log" class="hidden p-3 rounded-lg bg-slate-950/90 border border-sky-500/30 space-y-2 text-xs">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-sky-300" id="batch-log-title">Profile Card Scan Results:</span>
+              <span class="font-semibold text-sky-300" id="batch-log-title">Scan Results:</span>
               <span id="batch-unmatched-badge" class="hidden px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">Needs Review</span>
             </div>
             <ul id="batch-log-list" class="space-y-1.5 text-slate-300 font-mono-num text-[11px]"></ul>
           </div>
         </div>
 
-        <!-- Right: Staged Verification Table (Separate Alliance + Player Name + Score + Ratio + FID) -->
+        <!-- Staged Verification Table -->
         <div class="lg:col-span-7 glass-card rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4 min-w-0">
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -347,79 +276,61 @@
     <!-- TAB 3: EVENT THRESHOLDS & ADMIN -->
     <section id="panel-thresholds" class="hidden space-y-5">
       <div id="r4-locked-banner" class="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-          <div>
-            <div id="banner-lock-title" class="text-sm font-bold text-amber-300">R4 / Admin Lock Active</div>
-            <div id="banner-lock-desc" class="text-xs text-amber-200/80">Log in as R4 or Admin to edit event thresholds, edit/delete watchlist records, or change passwords.</div>
-          </div>
+        <div>
+          <div id="banner-lock-title" class="text-sm font-bold text-amber-300">R4 / Admin Lock Active</div>
+          <div id="banner-lock-desc" class="text-xs text-amber-200/80">Log in as R4 or Admin to edit thresholds, edit/delete watchlist records, or change passwords.</div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="window.openLoginModal('r4')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">
-            <span id="btn-banner-r4">R4 Login</span>
-          </button>
-          <button type="button" onclick="window.openLoginModal('admin')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-purple-500 hover:bg-purple-400 text-white transition cursor-pointer">
-            <span id="btn-banner-admin">Admin Login</span>
-          </button>
+          <button type="button" onclick="window.openLoginModal('r4')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer"><span id="btn-banner-r4">R4 Login</span></button>
+          <button type="button" onclick="window.openLoginModal('admin')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-purple-500 hover:bg-purple-400 text-white cursor-pointer"><span id="btn-banner-admin">Admin Login</span></button>
         </div>
       </div>
 
-      <!-- SUPER ADMIN ONLY: Password Management Panel -->
+      <!-- Admin Password Panel -->
       <div id="admin-password-panel" class="hidden glass-card rounded-xl p-5 border-purple-500/40 bg-purple-950/10 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">ADMIN ONLY</span>
-            <h2 id="pwd-panel-title" class="text-base font-bold text-white">Security &amp; Password Management</h2>
-          </div>
-          <span id="pwd-panel-sub" class="text-xs text-slate-400">Changes sync immediately to cloud</span>
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">ADMIN ONLY</span>
+          <h2 id="pwd-panel-title" class="text-base font-bold text-white">Security &amp; Password Management</h2>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-          <div class="min-w-0">
-            <label id="lbl-edit-admin-pwd" class="block text-xs font-medium text-purple-200 mb-1">Admin Password (Full Access + Change PINs)</label>
-            <input id="edit-admin-pwd" type="text" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-purple-500/40 text-sm text-white font-mono-num focus:outline-none focus:border-purple-400" />
+          <div>
+            <label id="lbl-edit-admin-pwd" class="block text-xs font-medium text-purple-200 mb-1">Admin Password</label>
+            <input id="edit-admin-pwd" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-purple-500/40 text-sm text-white font-mono-num" />
           </div>
-          <div class="min-w-0">
-            <label id="lbl-edit-r4-pwd" class="block text-xs font-medium text-emerald-200 mb-1">R4 Password (Edit Events &amp; Watchlist Logs)</label>
-            <input id="edit-r4-pwd" type="text" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-emerald-500/40 text-sm text-white font-mono-num focus:outline-none focus:border-emerald-400" />
+          <div>
+            <label id="lbl-edit-r4-pwd" class="block text-xs font-medium text-emerald-200 mb-1">R4 Password</label>
+            <input id="edit-r4-pwd" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-emerald-500/40 text-sm text-white font-mono-num" />
           </div>
-          <button type="button" onclick="window.saveUpdatedPasswords()" class="py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-600/20 transition cursor-pointer">
+          <button type="button" onclick="window.saveUpdatedPasswords()" class="py-2.5 px-4 rounded-lg text-xs sm:text-sm font-bold bg-purple-600 hover:bg-purple-500 text-white cursor-pointer">
             <span id="btn-save-pwds">Update Cloud Passwords</span>
           </button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-5 glass-card rounded-xl p-5 space-y-4 min-w-0">
+        <div class="lg:col-span-5 glass-card rounded-xl p-5 space-y-4">
           <h2 id="add-event-title" class="text-base font-bold text-white">Add New Event Threshold</h2>
-          <p id="add-event-desc" class="text-xs text-slate-400">Define standard top-tier milestone points so low-level alt screenshots won't skew the 3.0x cap.</p>
-
           <div class="space-y-3">
             <div>
               <label id="lbl-new-ev-en" class="block text-xs font-medium text-slate-400 mb-1">Event Name (English)</label>
-              <input id="new-ev-en" type="text" placeholder="e.g. Officer Project" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
+              <input id="new-ev-en" type="text" placeholder="e.g. Officer Project" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white" />
             </div>
             <div>
               <label id="lbl-new-ev-zh" class="block text-xs font-medium text-slate-400 mb-1">Event Name (Traditional Chinese)</label>
-              <input id="new-ev-zh" type="text" placeholder="例如：士官計畫" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
+              <input id="new-ev-zh" type="text" placeholder="例如：士官計畫" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white" />
             </div>
             <div>
-              <label id="lbl-new-ev-base" class="block text-xs font-medium text-slate-400 mb-1">Standard Base Points (1.0x Milestone)</label>
-              <input id="new-ev-base" type="number" placeholder="e.g. 453000" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-amber-500" />
+              <label id="lbl-new-ev-base" class="block text-xs font-medium text-slate-400 mb-1">Standard Base Points (1.0x)</label>
+              <input id="new-ev-base" type="number" placeholder="e.g. 453000" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num" />
             </div>
           </div>
-
-          <button id="btn-create-event" type="button" onclick="window.createNewEventConfig()" class="w-full py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <button id="btn-create-event" type="button" onclick="window.createNewEventConfig()" class="w-full py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer disabled:opacity-40">
             <span id="btn-create-event-text">+ Add Event to Cloud</span>
           </button>
         </div>
 
-        <div class="lg:col-span-7 glass-card rounded-xl p-5 space-y-4 min-w-0">
-          <div class="flex items-center justify-between">
-            <h2 id="manage-events-title" class="text-base font-bold text-white">Active Event Base Thresholds</h2>
-            <span class="text-xs font-mono-num text-slate-400">3.0x Cap = Base × 3</span>
-          </div>
-
+        <div class="lg:col-span-7 glass-card rounded-xl p-5 space-y-4">
+          <h2 id="manage-events-title" class="text-base font-bold text-white">Active Event Base Thresholds</h2>
           <div class="overflow-x-auto border border-slate-800 rounded-lg">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -436,137 +347,93 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <input id="fid-card-file" type="file" accept="image/*" class="hidden" onchange="window.handleFidCardImage(event)" />
 
-  <!-- R4 / ADMIN EDIT WATCHLIST RECORD MODAL -->
+  <!-- Edit Watchlist Record Modal -->
   <div id="edit-record-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-sky-500/40 shadow-2xl">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
-        </div>
-        <div>
-          <h3 id="edit-modal-title" class="text-base font-bold text-white">Edit Watchlist Record</h3>
-          <p id="edit-modal-desc" class="text-xs text-slate-400">Correct Alliance Tag, Player Name, Player ID, or Score</p>
-        </div>
-      </div>
-
+      <h3 id="edit-modal-title" class="text-base font-bold text-white">Edit Watchlist Record</h3>
       <div class="space-y-3">
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label id="lbl-edit-kingdom" class="block text-xs font-medium text-slate-400 mb-1">Kingdom #</label>
-            <input id="edit-rec-kingdom" type="text" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white uppercase font-mono-num focus:outline-none focus:border-sky-500" />
+            <input id="edit-rec-kingdom" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white uppercase font-mono-num" />
           </div>
           <div>
-            <label id="lbl-edit-alliance" class="block text-xs font-medium text-slate-400 mb-1">Alliance Tag</label>
-            <input id="edit-rec-alliance" type="text" placeholder="e.g. FOK" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-amber-300 font-mono-num focus:outline-none focus:border-sky-500" />
+            <label id="lbl-edit-alliance" class="block text-xs font-medium text-slate-400 mb-1">Alliance Tag (Case-Sensitive)</label>
+            <input id="edit-rec-alliance" type="text" placeholder="e.g. vRM" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-amber-300 font-mono-num" />
           </div>
         </div>
-
         <div>
           <label id="lbl-edit-name" class="block text-xs font-medium text-slate-400 mb-1">Player Name</label>
-          <input id="edit-rec-name" type="text" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500" />
+          <input id="edit-rec-name" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white" />
         </div>
-
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label id="lbl-edit-fid" class="block text-xs font-medium text-slate-400 mb-1">Player ID (FID)</label>
-            <input id="edit-rec-fid" type="text" placeholder="e.g. 213175448" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-sky-500" />
+            <input id="edit-rec-fid" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num" />
           </div>
           <div>
             <label id="lbl-edit-score" class="block text-xs font-medium text-slate-400 mb-1">Actual Score</label>
-            <input id="edit-rec-score" type="number" class="w-full box-border px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-sky-500" />
+            <input id="edit-rec-score" type="number" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num" />
           </div>
         </div>
       </div>
-
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="window.closeEditRecordModal()" id="btn-edit-cancel" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Cancel</button>
-        <button type="button" onclick="window.saveEditedRecord()" id="btn-edit-save" class="px-4 py-2 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 cursor-pointer">Save Changes</button>
+        <button type="button" onclick="window.closeEditRecordModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 cursor-pointer">Cancel</button>
+        <button type="button" onclick="window.saveEditedRecord()" class="px-4 py-2 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 cursor-pointer">Save Changes</button>
       </div>
     </div>
   </div>
 
-  <!-- FIRST-TIME SETUP MODAL -->
+  <!-- First-Time Setup Modal -->
   <div id="setup-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-amber-500/50 shadow-2xl">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+      <h3 class="text-base font-bold text-white">Initial Security Setup // 首次系統密碼設定</h3>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-purple-300 mb-1">Admin Password (管理者密碼)</label>
+          <input id="setup-admin-input" type="text" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num" />
         </div>
         <div>
-          <h3 class="text-base font-bold text-white">Initial Security Setup // 首次系統密碼設定</h3>
-          <p class="text-xs text-slate-400">Set Admin &amp; R4 passwords for first-time initialization.</p>
+          <label class="block text-xs font-medium text-emerald-300 mb-1">R4 Officer Password (R4 幹部密碼)</label>
+          <input id="setup-r4-input" type="text" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num" />
         </div>
+        <p id="setup-error" class="hidden text-xs text-rose-400">Please enter two different passwords.</p>
       </div>
-
-      <div class="space-y-3 pt-1">
-        <div>
-          <label class="block text-xs font-medium text-purple-300 mb-1">Admin Password (管理者密碼 — 最高權限/可改密碼)</label>
-          <input id="setup-admin-input" type="text" placeholder="Set Admin Password..." class="w-full box-border px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-purple-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-emerald-300 mb-1">R4 Officer Password (R4 幹部密碼 — 可編輯活動/審查名單)</label>
-          <input id="setup-r4-input" type="text" placeholder="Set R4 Password..." class="w-full box-border px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-emerald-500" />
-        </div>
-        <p id="setup-error" class="hidden text-xs text-rose-400">Please enter both passwords (Admin &amp; R4 must be different).</p>
-      </div>
-
-      <div class="pt-2">
-        <button type="button" onclick="window.completeInitialSetup()" class="w-full py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 cursor-pointer">
-          Save &amp; Initialize System // 完成設定並啟用
-        </button>
-      </div>
+      <button type="button" onclick="window.completeInitialSetup()" class="w-full py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 cursor-pointer">Save &amp; Initialize</button>
     </div>
   </div>
 
-  <!-- LOGIN MODAL -->
+  <!-- Login Modal -->
   <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div id="login-modal-card" class="glass-card rounded-2xl max-w-sm w-full p-6 space-y-4 border-amber-500/40 shadow-2xl">
-      <div class="flex items-center gap-3">
-        <div id="login-icon-box" class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
-        </div>
-        <div>
-          <h3 id="login-modal-title" class="text-base font-bold text-white">R4 / Admin Authentication</h3>
-          <p id="login-modal-desc" class="text-xs text-slate-400">Enter password to unlock privileges</p>
-        </div>
-      </div>
-      <div>
-        <input id="login-input" type="password" autocomplete="off" placeholder="Enter password..." onkeydown="if(event.key==='Enter') window.verifyLoginPassword()" class="w-full box-border px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num tracking-widest focus:outline-none focus:border-amber-500" />
-        <p id="login-error" class="hidden mt-1.5 text-xs text-rose-400">Incorrect password. Access denied.</p>
-      </div>
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="window.closeLoginModal()" class="px-4 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer">Cancel</button>
-        <button id="login-submit-btn" type="button" onclick="window.verifyLoginPassword()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer">Unlock</button>
+    <div class="glass-card rounded-2xl max-w-sm w-full p-6 space-y-4 border-amber-500/40 shadow-2xl">
+      <h3 id="login-modal-title" class="text-base font-bold text-white">Authentication</h3>
+      <p id="login-modal-desc" class="text-xs text-slate-400">Enter password</p>
+      <input id="login-input" type="password" autocomplete="off" onkeydown="if(event.key==='Enter') window.verifyLoginPassword()" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num" />
+      <p id="login-error" class="hidden text-xs text-rose-400">Incorrect password.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="window.closeLoginModal()" class="px-4 py-2 rounded-lg text-xs text-slate-400 cursor-pointer">Cancel</button>
+        <button id="login-submit-btn" type="button" onclick="window.verifyLoginPassword()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer">Unlock</button>
       </div>
     </div>
   </div>
 
-  <!-- Double-Confirmation Delete Modal -->
+  <!-- Delete Confirm Modal -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-rose-500/40 shadow-2xl">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
-        </div>
-        <div>
-          <h3 id="confirm-title" class="text-base font-bold text-white">Confirm Permanent Deletion</h3>
-          <p id="confirm-desc" class="mt-1 text-xs text-slate-300 leading-relaxed">Are you sure you want to delete this item? This action cannot be undone.</p>
-          <div id="confirm-target-box" class="mt-2.5 px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 font-mono-num text-xs text-rose-300"></div>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="window.closeConfirmModal()" id="btn-confirm-cancel" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Cancel</button>
-        <button type="button" onclick="window.executeConfirmedDelete()" id="btn-confirm-delete" class="px-4 py-2 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Confirm Delete</button>
+      <h3 class="text-base font-bold text-white">Confirm Permanent Deletion</h3>
+      <div id="confirm-target-box" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 font-mono-num text-xs text-rose-300"></div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="window.closeConfirmModal()" class="px-4 py-2 rounded-lg text-xs bg-slate-800 text-slate-200 cursor-pointer">Cancel</button>
+        <button type="button" onclick="window.executeConfirmedDelete()" class="px-4 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white cursor-pointer">Confirm Delete</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white shadow-2xl flex items-center gap-2.5">
     <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
     <span id="toast-msg">Saved!</span>
@@ -620,19 +487,14 @@
         adminBtnLocked: "Admin Login",
         adminBtnActive: "Admin Active (Logout)",
         kpi1Label: "Tracked Kingdoms",
-        kpi1Sub: "Active servers monitored",
         kpi2Label: "Logged Entries",
-        kpi2Sub: "Total leaderboard records",
         kpi3Label: "Cap Violations (>3.0x)",
-        kpi3Sub: "Flagged overspenders",
         kpi4Label: "Peak Ratio Recorded",
-        kpi4Sub: "Highest multiplier vs base",
         navWatchlist: "Transfer Watchlist",
         navUpload: "Upload & Parse",
         navThresholds: "Event Thresholds & Admin",
         mergeDups: "Merge Duplicates",
         exportCsv: "Export CSV",
-        searchPlaceholder: "Search Player Name, Player ID (FID), Alliance Tag, or Kingdom...",
         allKingdoms: "All Kingdoms",
         allEvents: "All Events",
         violationsOnly: "Violations Only (>3.0x)",
@@ -646,50 +508,6 @@
         thActions: "Actions",
         statusViolation: "VIOLATION",
         statusCompliant: "COMPLIANT",
-        uploadTitle: "1. Batch Upload Screenshots",
-        loadSample: "Load Officer Sample",
-        lblKingdom: "Kingdom # (Auto-detected)",
-        lblEvent: "Event Type",
-        lblDate: "Event Date",
-        lblReporter: "Submitted By",
-        dzABadge: "Step A: Honor Ranking Screenshots (Multi-Select)",
-        dropMain: "Batch Upload Leaderboard Screenshots",
-        dropSub: "Separates [Alliance] & Name, auto-fixes bracket OCR",
-        dzBBadge: "Step B: Governor Profile Cards (Multi-Select)",
-        dropProfilesMain: "Batch Upload Profile Screenshots (Multi-Select)",
-        dropProfilesSub: "Reads Alliance line + Player Name -> matches ID & Kingdom",
-        stagedTitle: "2. Verify Parsed Entries & Auto-Matched IDs",
-        stagedSub: "Alliance tags [TAG] are separated automatically. Edit any cell before saving.",
-        addRow: "Add Row",
-        clearStaged: "Clear All",
-        saveCloud: "Save to Cloud Watchlist",
-        bannerLockTitle: "R4 / Admin Lock Active",
-        bannerLockDesc: "Log in as R4 or Admin to edit event thresholds, edit/delete watchlist records, or change passwords.",
-        pwdPanelTitle: "Security & Password Management",
-        pwdPanelSub: "Changes sync immediately to cloud",
-        lblEditAdminPwd: "Admin Password (Full Access + Change PINs)",
-        lblEditR4Pwd: "R4 Password (Edit Events & Watchlist Logs)",
-        btnSavePwds: "Update Cloud Passwords",
-        addEventTitle: "Add New Event Threshold",
-        addEventDesc: "Define standard top-tier milestone points so low-level alt screenshots won't skew the 3.0x cap.",
-        lblNewEvEn: "Event Name (English)",
-        lblNewEvZh: "Event Name (Traditional Chinese)",
-        lblNewEvBase: "Standard Base Points (1.0x Milestone)",
-        btnCreateEvent: "+ Add Event to Cloud",
-        manageEventsTitle: "Active Event Base Thresholds",
-        editModalTitle: "Edit Watchlist Record",
-        editModalDesc: "Correct Alliance Tag, Player Name, Player ID, or Score",
-        lblEditKingdom: "Kingdom #",
-        lblEditAlliance: "Alliance Tag",
-        lblEditName: "Player Name",
-        lblEditFid: "Player ID (FID)",
-        lblEditScore: "Actual Score",
-        btnEditCancel: "Cancel",
-        btnEditSave: "Save Changes",
-        confirmTitle: "Confirm Permanent Deletion",
-        confirmDesc: "Are you sure you want to permanently delete this record from the cloud database?",
-        btnCancel: "Cancel",
-        btnDelete: "Confirm Delete",
         r4RequiredToast: "R4 or Admin login required."
       },
       zh: {
@@ -700,19 +518,14 @@
         adminBtnLocked: "管理者登入",
         adminBtnActive: "管理者已登入 (登出)",
         kpi1Label: "已追蹤王國數",
-        kpi1Sub: "納入監控的伺服器數量",
         kpi2Label: "累計登錄筆數",
-        kpi2Sub: "雲端資料庫總紀錄數",
         kpi3Label: "超標違規名單 (>3.0x)",
-        kpi3Sub: "違反三倍控分規定人數",
         kpi4Label: "最高超標倍數",
-        kpi4Sub: "相較保底積分的最高倍率",
         navWatchlist: "移民審查名單",
         navUpload: "上傳與截圖解析",
         navThresholds: "R4 活動基準與管理者",
         mergeDups: "一鍵合併重複資料",
         exportCsv: "匯出 CSV",
-        searchPlaceholder: "搜尋玩家暱稱、玩家 ID (FID)、聯盟標籤或王國編號...",
         allKingdoms: "全部王國",
         allEvents: "全部活動",
         violationsOnly: "僅顯示超標名單 (>3.0x)",
@@ -726,50 +539,6 @@
         thActions: "操作",
         statusViolation: "超標違規",
         statusCompliant: "符合控分",
-        uploadTitle: "1. 批次上傳多張截圖解析",
-        loadSample: "載入士官計畫範例",
-        lblKingdom: "王國編號（名片自動帶入）",
-        lblEvent: "活動類型",
-        lblDate: "活動日期",
-        lblReporter: "回報者",
-        dzABadge: "步驟 A：批次上傳「榮耀榜」排行榜截圖（支援全選多張）",
-        dropMain: "批次上傳多張排行榜截圖",
-        dropSub: "自動分離 [聯盟] 與玩家名稱，修正括弧誤判並合併去重",
-        dzBBadge: "步驟 B：批次上傳「領主檔案」個人名片（支援全選多張）",
-        dropProfilesMain: "批次上傳多張個人資料截圖（支援全選多張）",
-        dropProfilesSub: "讀取「聯盟」欄位與玩家名稱，精準配對 ID 與王國",
-        stagedTitle: "2. 確認辨識結果與自動配對 ID",
-        stagedSub: "系統已自動拆出 [聯盟標籤]，送出前可隨時手動微調任何欄位。",
-        addRow: "新增一列",
-        clearStaged: "清空列表",
-        saveCloud: "儲存至雲端審查名單",
-        bannerLockTitle: "權限鎖已啟用",
-        bannerLockDesc: "請登入「R4 幹部」或「管理者」權限，即可編輯活動基準、修改審查名單或刪除紀錄。",
-        pwdPanelTitle: "系統密碼與權限管理（管理者專用）",
-        pwdPanelSub: "修改後立即同步至雲端資料庫",
-        lblEditAdminPwd: "管理者密碼（最高權限＋可修改密碼）",
-        lblEditR4Pwd: "R4 密碼（可編輯活動＋修改／刪除審查名單）",
-        btnSavePwds: "儲存並更新雲端密碼",
-        addEventTitle: "新增小活動基準",
-        addEventDesc: "設定高戰標準保底積分，避免使用低等級小帳截圖時因階段目標不同而誤判。",
-        lblNewEvEn: "活動名稱（英文）",
-        lblNewEvZh: "活動名稱（繁體中文）",
-        lblNewEvBase: "標準保底積分（1.0x 基準線）",
-        btnCreateEvent: "+ 新增活動至雲端",
-        manageEventsTitle: "現有活動保底基準列表",
-        editModalTitle: "編輯審查名單紀錄",
-        editModalDesc: "可直接修正所屬聯盟、玩家暱稱、玩家 ID (FID) 或活動積分",
-        lblEditKingdom: "王國編號",
-        lblEditAlliance: "所屬聯盟標籤",
-        lblEditName: "玩家暱稱",
-        lblEditFid: "玩家 ID (FID)",
-        lblEditScore: "實際活動積分",
-        btnEditCancel: "取消",
-        btnEditSave: "儲存修改",
-        confirmTitle: "雙重確認刪除",
-        confirmDesc: "確定要從雲端資料庫永久刪除此項目嗎？刪除後將無法復原。",
-        btnCancel: "取消",
-        btnDelete: "確認刪除",
         r4RequiredToast: "此操作需要登入 R4 或管理者權限。"
       }
     };
@@ -780,30 +549,19 @@
       return userRole === 'r4' || userRole === 'admin';
     }
 
-    // =========================================================================
-    // CASE-PRESERVING ALLIANCE TAG [TAG] & PLAYER NAME PARSER / CLEANER
-    // =========================================================================
+    // Preserves exact case for Alliance Tags like [vRM], [Boo], [TDH]
     function splitAllianceAndName(rawStr) {
-      let s = String(rawStr || '').trim();
+      const s = String(rawStr || '').trim();
       if (!s) return { alliance: '', name: '' };
 
-      // 1. Standard bracketed prefix: [vRM]CORDEBRICK or [Boo]Leandro Honório (Preserve exact case!)
       let m = s.match(/^\[([A-Za-z0-9]{2,5})\]\s*(.+)$/);
-      if (m) {
-        return { alliance: m[1], name: m[2].trim() };
-      }
+      if (m) return { alliance: m[1], name: m[2].trim() };
 
-      // 2. OCR misread brackets at start: e.g. "IvRM]CORDEBRICK", "{Boo}Leandro", "(FOK)Romanos"
       m = s.match(/^[\[({\<|Il1]([A-Za-z0-9]{2,4})[\])}\>|Il1]\s*(.+)$/);
-      if (m) {
-        return { alliance: m[1], name: m[2].trim() };
-      }
+      if (m) return { alliance: m[1], name: m[2].trim() };
 
-      // 3. OCR dropped opening bracket but kept closing bracket: e.g. "vRM]CORDEBRICK"
       m = s.match(/^([A-Za-z0-9]{2,4})\]\s*(.+)$/);
-      if (m) {
-        return { alliance: m[1], name: m[2].trim() };
-      }
+      if (m) return { alliance: m[1], name: m[2].trim() };
 
       return { alliance: '', name: s };
     }
@@ -815,94 +573,82 @@
     }
 
     function getRecordAllianceAndName(r) {
+      if (r.allianceTag !== undefined && r.allianceTag !== '') {
+        return { alliance: r.allianceTag, name: r.playerName || '' };
+      }
       if (r.alliance !== undefined && r.alliance !== '') {
         return { alliance: r.alliance, name: r.playerName || '' };
       }
       return splitAllianceAndName(r.playerName || '');
     }
 
-    // Detect if a parsed name looks garbled or low-confidence (e.g. "avicomozsncy")
+    function isSuspectName(name) {
+      const n = String(name || '').trim();
+      if (!n || n.length < 2) return true;
+      return /[bcdfghjklmnpqrstvwxyz]{5,}/i.test(n) || /[|\\/_~^*=<>]/.test(n);
+    }
+
     function detectRowIssues(row, baseScore) {
       const issues = [];
-      const name = String(row.playerName || '').trim();
       const ratio = (Number(row.score) || 0) / (Number(baseScore) || 1);
-
-      if (!name || name.length < 2) {
-        issues.push(currentLang === 'zh' ? '名稱過短/空白' : 'Empty/Short Name');
-      } else {
-        // Check for OCR garble: 5+ consecutive consonants without spaces or weird lowercase-only long gibberish
-        const hasWeirdConsonants = /[bcdfghjklmnpqrstvwxyz]{5,}/i.test(name);
-        const hasStrangeSymbols = /[|\\/_~^*=<>]/.test(name);
-        const lowConf = typeof row.confidence === 'number' && row.confidence < 72;
-        if (hasWeirdConsonants || hasStrangeSymbols || lowConf) {
-          issues.push(currentLang === 'zh' ? '疑似辨識錯字' : 'Low OCR Conf');
-        }
+      if (isSuspectName(row.playerName) || (typeof row.confidence === 'number' && row.confidence < 72)) {
+        issues.push(currentLang === 'zh' ? '疑似辨識錯字' : 'Check Name');
       }
-
       if (!String(row.fid || '').trim()) {
-        if (ratio > 3.0) {
-          issues.push(currentLang === 'zh' ? '超標缺 ID' : 'Missing ID (>3x)');
-        } else {
-          issues.push(currentLang === 'zh' ? '未填 ID' : 'No ID');
-        }
+        issues.push(ratio > 3.0 ? (currentLang === 'zh' ? '超標缺 ID' : 'Missing ID (>3x)') : (currentLang === 'zh' ? '未填 ID' : 'No ID'));
       }
-
       return issues;
     }
 
-    // Helper: Decide which alliance string is better (prefer mixed-case like "vRM" over all-caps "VRM" or empty)
     function pickBetterAlliance(a1, a2) {
       const s1 = String(a1 || '').trim();
       const s2 = String(a2 || '').trim();
       if (!s1) return s2;
       if (!s2) return s1;
-      const isMixed1 = /[a-z]/.test(s1) && /[A-Z]/.test(s1);
-      const isMixed2 = /[a-z]/.test(s2) && /[A-Z]/.test(s2);
-      if (isMixed2 && !isMixed1) return s2;
-      if (isMixed1 && !isMixed2) return s1;
+      const mixed1 = /[a-z]/.test(s1) && /[A-Z]/.test(s1);
+      const mixed2 = /[a-z]/.test(s2) && /[A-Z]/.test(s2);
+      if (mixed2 && !mixed1) return s2;
+      if (mixed1 && !mixed2) return s1;
       return s2 || s1;
     }
 
-    // Helper: Decide which player name is cleaner (avoid garbled consonant strings like "avicomozsncy")
     function pickCleanerName(n1, n2) {
       const s1 = String(n1 || '').trim();
       const s2 = String(n2 || '').trim();
       if (!s1) return s2;
       if (!s2) return s1;
-      const garble1 = /[bcdfghjklmnpqrstvwxyz]{5,}/i.test(s1);
-      const garble2 = /[bcdfghjklmnpqrstvwxyz]{5,}/i.test(s2);
-      if (garble1 && !garble2) return s2;
-      if (garble2 && !garble1) return s1;
+      const g1 = isSuspectName(s1);
+      const g2 = isSuspectName(s2);
+      if (g1 && !g2) return s2;
+      if (g2 && !g1) return s1;
       return s2.length >= s1.length ? s2 : s1;
     }
 
-      // 2. OCR misread brackets at start: e.g. "IFOK]Romanos", "1vRM]CORDEBRICK", "{TDH}Rufeo", "(Boo)Leandro", "[FOKIRomanos"
-      m = s.match(/^[\[({\<|Il1]([A-Za-z0-9]{2,4})[\])}\>|Il1]\s*(.+)$/);
-      if (m) {
-        return { alliance: m[1].toUpperCase(), name: m[2].trim() };
-      }
-
-      // 3. OCR dropped opening bracket but kept closing bracket: e.g. "FOK]Romanos"
-      m = s.match(/^([A-Za-z0-9]{2,4})\]\s*(.+)$/);
-      if (m) {
-        return { alliance: m[1].toUpperCase(), name: m[2].trim() };
-      }
-
-      return { alliance: '', name: s };
+    function normalizePlayerName(str) {
+      return String(str || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/^\[[^\]]+\]/g, '')
+        .replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '')
+        .toLowerCase();
     }
 
-    function formatFullPlayerDisplay(alliance, name) {
-      const a = String(alliance || '').trim();
-      const n = String(name || '').trim();
-      return a ? `[${a}]${n}` : n;
-    }
-
-    // Legacy compatibility helper for existing Firestore records that stored combined playerName
-    function getRecordAllianceAndName(r) {
-      if (r.alliance !== undefined && r.alliance !== '') {
-        return { alliance: r.alliance, name: r.playerName || '' };
+    function computeNameSimilarity(a, b) {
+      if (!a || !b) return 0;
+      if (a === b) return 1;
+      if (a.includes(b) || b.includes(a)) {
+        return Math.min(a.length, b.length) / Math.max(a.length, b.length) + 0.25;
       }
-      return splitAllianceAndName(r.playerName || '');
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return 1 - dp[m][n] / Math.max(m, n);
     }
 
     function updateRoleUI() {
@@ -917,21 +663,21 @@
       const t = I18N[currentLang];
 
       if (userRole === 'r4') {
-        r4Btn.className = "flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 shadow transition cursor-pointer";
+        r4Btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 shadow cursor-pointer";
         r4Label.textContent = t.r4BtnActive;
       } else {
-        r4Btn.className = "flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 transition cursor-pointer";
+        r4Btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 cursor-pointer";
         r4Label.textContent = t.r4BtnLocked;
       }
 
       if (userRole === 'admin') {
-        adminBtn.className = "flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white shadow transition cursor-pointer";
+        adminBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white shadow cursor-pointer";
         adminLabel.textContent = t.adminBtnActive;
         adminPanel.classList.remove('hidden');
         document.getElementById('edit-admin-pwd').value = cloudAuth.adminPassword;
         document.getElementById('edit-r4-pwd').value = cloudAuth.r4Password;
       } else {
-        adminBtn.className = "flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-purple-300 border border-purple-500/30 transition cursor-pointer";
+        adminBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-purple-300 border border-purple-500/30 cursor-pointer";
         adminLabel.textContent = t.adminBtnLocked;
         adminPanel.classList.add('hidden');
       }
@@ -954,44 +700,29 @@
       const adminPwd = document.getElementById('setup-admin-input').value.trim();
       const r4Pwd = document.getElementById('setup-r4-input').value.trim();
       const errEl = document.getElementById('setup-error');
-
       if (!adminPwd || !r4Pwd || adminPwd === r4Pwd) {
         errEl.classList.remove('hidden');
         return;
       }
       errEl.classList.add('hidden');
-
-      await setDoc(authDocRef, {
-        adminPassword: adminPwd,
-        r4Password: r4Pwd,
-        initialized: true,
-        updatedAt: serverTimestamp()
-      });
-
+      await setDoc(authDocRef, { adminPassword: adminPwd, r4Password: r4Pwd, initialized: true, updatedAt: serverTimestamp() });
       userRole = 'admin';
       sessionStorage.setItem('tdh_user_role', 'admin');
       document.getElementById('setup-modal').classList.add('hidden');
       updateRoleUI();
-      showToast(currentLang === 'en' ? 'Passwords initialized! Logged in as Admin.' : '密碼初始化完成！已自動以管理者身分登入。', 'purple');
+      showToast('Passwords initialized!', 'purple');
     };
 
     window.saveUpdatedPasswords = async () => {
       if (userRole !== 'admin') return;
       const newAdmin = document.getElementById('edit-admin-pwd').value.trim();
       const newR4 = document.getElementById('edit-r4-pwd').value.trim();
-
       if (!newAdmin || !newR4 || newAdmin === newR4) {
-        showToast(currentLang === 'en' ? 'Passwords cannot be empty or identical.' : '密碼不可為空，且管理者與 R4 密碼不可相同。', 'rose');
+        showToast('Invalid passwords', 'rose');
         return;
       }
-
-      await updateDoc(authDocRef, {
-        adminPassword: newAdmin,
-        r4Password: newR4,
-        updatedAt: serverTimestamp()
-      });
-
-      showToast(currentLang === 'en' ? 'Cloud passwords updated!' : '雲端密碼已成功更新！', 'emerald');
+      await updateDoc(authDocRef, { adminPassword: newAdmin, r4Password: newR4, updatedAt: serverTimestamp() });
+      showToast('Cloud passwords updated!', 'emerald');
     };
 
     window.handleRoleButtonClick = (targetRole) => {
@@ -1011,29 +742,16 @@
         return;
       }
       loginTargetMode = mode;
-      const titleEl = document.getElementById('login-modal-title');
-      const descEl = document.getElementById('login-modal-desc');
-      const submitBtn = document.getElementById('login-submit-btn');
-
-      if (mode === 'admin') {
-        titleEl.textContent = currentLang === 'en' ? 'Admin Authentication' : '管理者權限登入';
-        descEl.textContent = currentLang === 'en' ? 'Enter Admin password for full access & password control' : '請輸入管理者密碼（可管理活動、修改／刪除名單與修改密碼）';
-        submitBtn.className = "px-4 py-2 rounded-lg text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white cursor-pointer";
-      } else {
-        titleEl.textContent = currentLang === 'en' ? 'R4 Officer Authentication' : 'R4 幹部權限登入';
-        descEl.textContent = currentLang === 'en' ? 'Enter R4 password to edit events & watchlist logs' : '請輸入 R4 幹部密碼（可編輯活動基準與修改／刪除審查名單）';
-        submitBtn.className = "px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer";
-      }
-
+      document.getElementById('login-modal-title').textContent = mode === 'admin'
+        ? (currentLang === 'en' ? 'Admin Authentication' : '管理者權限登入')
+        : (currentLang === 'en' ? 'R4 Officer Authentication' : 'R4 幹部權限登入');
       document.getElementById('login-input').value = '';
       document.getElementById('login-error').classList.add('hidden');
       document.getElementById('login-modal').classList.remove('hidden');
       setTimeout(() => document.getElementById('login-input').focus(), 50);
     };
 
-    window.closeLoginModal = () => {
-      document.getElementById('login-modal').classList.add('hidden');
-    };
+    window.closeLoginModal = () => document.getElementById('login-modal').classList.add('hidden');
 
     window.verifyLoginPassword = () => {
       const val = document.getElementById('login-input').value.trim();
@@ -1065,19 +783,14 @@
       document.getElementById('lang-btn-text').textContent = t.langBtn;
       document.getElementById('header-subtitle').textContent = t.subtitle;
       document.getElementById('kpi-1-label').textContent = t.kpi1Label;
-      document.getElementById('kpi-1-sub').textContent = t.kpi1Sub;
       document.getElementById('kpi-2-label').textContent = t.kpi2Label;
-      document.getElementById('kpi-2-sub').textContent = t.kpi2Sub;
       document.getElementById('kpi-3-label').textContent = t.kpi3Label;
-      document.getElementById('kpi-3-sub').textContent = t.kpi3Sub;
       document.getElementById('kpi-4-label').textContent = t.kpi4Label;
-      document.getElementById('kpi-4-sub').textContent = t.kpi4Sub;
       document.getElementById('nav-watchlist').textContent = t.navWatchlist;
       document.getElementById('nav-upload').textContent = t.navUpload;
       document.getElementById('nav-thresholds').textContent = t.navThresholds;
       document.getElementById('btn-merge-dups-text').textContent = t.mergeDups;
       document.getElementById('btn-export-csv').textContent = t.exportCsv;
-      document.getElementById('search-input').placeholder = t.searchPlaceholder;
       document.getElementById('lbl-violations-only').textContent = t.violationsOnly;
       document.getElementById('th-kingdom').textContent = t.thKingdom;
       document.getElementById('th-player').textContent = t.thPlayer;
@@ -1087,53 +800,6 @@
       document.getElementById('th-ratio').textContent = t.thRatio;
       document.getElementById('th-status').textContent = t.thStatus;
       document.getElementById('th-actions').textContent = t.thActions;
-      document.getElementById('upload-title').textContent = t.uploadTitle;
-      document.getElementById('btn-load-sample').textContent = t.loadSample;
-      document.getElementById('lbl-kingdom-input').textContent = t.lblKingdom;
-      document.getElementById('lbl-event-select').textContent = t.lblEvent;
-      document.getElementById('lbl-date-input').textContent = t.lblDate;
-      document.getElementById('lbl-reporter-input').textContent = t.lblReporter;
-      document.getElementById('dz-a-badge').textContent = t.dzABadge;
-      document.getElementById('dropzone-main').textContent = t.dropMain;
-      document.getElementById('dropzone-sub').textContent = t.dropSub;
-      document.getElementById('dz-b-badge').textContent = t.dzBBadge;
-      document.getElementById('dropzone-profiles-main').textContent = t.dropProfilesMain;
-      document.getElementById('dropzone-profiles-sub').textContent = t.dropProfilesSub;
-      document.getElementById('staged-title').textContent = t.stagedTitle;
-      document.getElementById('staged-sub').textContent = t.stagedSub;
-      document.getElementById('btn-add-row').textContent = t.addRow;
-      document.getElementById('btn-clear-staged').textContent = t.clearStaged;
-      document.getElementById('btn-save-cloud').textContent = t.saveCloud;
-      document.getElementById('banner-lock-title').textContent = t.bannerLockTitle;
-      document.getElementById('banner-lock-desc').textContent = t.bannerLockDesc;
-      document.getElementById('btn-banner-r4').textContent = t.r4BtnLocked;
-      document.getElementById('btn-banner-admin').textContent = t.adminBtnLocked;
-      document.getElementById('pwd-panel-title').textContent = t.pwdPanelTitle;
-      document.getElementById('pwd-panel-sub').textContent = t.pwdPanelSub;
-      document.getElementById('lbl-edit-admin-pwd').textContent = t.lblEditAdminPwd;
-      document.getElementById('lbl-edit-r4-pwd').textContent = t.lblEditR4Pwd;
-      document.getElementById('btn-save-pwds').textContent = t.btnSavePwds;
-      document.getElementById('add-event-title').textContent = t.addEventTitle;
-      document.getElementById('add-event-desc').textContent = t.addEventDesc;
-      document.getElementById('lbl-new-ev-en').textContent = t.lblNewEvEn;
-      document.getElementById('lbl-new-ev-zh').textContent = t.lblNewEvZh;
-      document.getElementById('lbl-new-ev-base').textContent = t.lblNewEvBase;
-      document.getElementById('btn-create-event-text').textContent = t.btnCreateEvent;
-      document.getElementById('manage-events-title').textContent = t.manageEventsTitle;
-      document.getElementById('edit-modal-title').textContent = t.editModalTitle;
-      document.getElementById('edit-modal-desc').textContent = t.editModalDesc;
-      document.getElementById('lbl-edit-kingdom').textContent = t.lblEditKingdom;
-      document.getElementById('lbl-edit-alliance').textContent = t.lblEditAlliance;
-      document.getElementById('lbl-edit-name').textContent = t.lblEditName;
-      document.getElementById('lbl-edit-fid').textContent = t.lblEditFid;
-      document.getElementById('lbl-edit-score').textContent = t.lblEditScore;
-      document.getElementById('btn-edit-cancel').textContent = t.btnEditCancel;
-      document.getElementById('btn-edit-save').textContent = t.btnEditSave;
-      document.getElementById('confirm-title').textContent = t.confirmTitle;
-      document.getElementById('confirm-desc').textContent = t.confirmDesc;
-      document.getElementById('btn-confirm-cancel').textContent = t.btnCancel;
-      document.getElementById('btn-confirm-delete').textContent = t.btnDelete;
-
       updateRoleUI();
       populateEventDropdowns();
       window.renderWatchlist();
@@ -1143,11 +809,9 @@
       ['watchlist', 'upload', 'thresholds'].forEach(id => {
         document.getElementById(`panel-${id}`).classList.toggle('hidden', id !== tab);
         const btn = document.getElementById(`tab-btn-${id}`);
-        if (id === tab) {
-          btn.className = "px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-amber-500 text-slate-950 shadow";
-        } else {
-          btn.className = "px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-400 hover:text-white";
-        }
+        btn.className = id === tab
+          ? "px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-amber-500 text-slate-950 shadow"
+          : "px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-400 hover:text-white";
       });
       document.getElementById('watchlist-actions').classList.toggle('hidden', tab !== 'watchlist');
     };
@@ -1159,19 +823,12 @@
           document.getElementById('setup-modal').classList.remove('hidden');
         } else {
           const d = snap.data();
-          cloudAuth = {
-            adminPassword: d.adminPassword || '',
-            r4Password: d.r4Password || '',
-            initialized: true
-          };
+          cloudAuth = { adminPassword: d.adminPassword || '', r4Password: d.r4Password || '', initialized: true };
           document.getElementById('setup-modal').classList.add('hidden');
           updateRoleUI();
         }
         setSyncStatus(true);
-      }, (err) => {
-        console.error("Auth sync error:", err);
-        setSyncStatus(false);
-      });
+      }, () => setSyncStatus(false));
 
       const eventsCol = collection(db, 'event_configs');
       const snap = await getDocs(eventsCol);
@@ -1187,9 +844,6 @@
         renderEventsConfigTable();
         window.recalculateStagedRows();
         setSyncStatus(true);
-      }, (err) => {
-        console.error(err);
-        setSyncStatus(false);
       });
 
       const recordsCol = collection(db, 'watchlist_records');
@@ -1199,22 +853,14 @@
         populateKingdomFilter();
         window.renderWatchlist();
         setSyncStatus(true);
-      }, (err) => {
-        console.error(err);
-        setSyncStatus(false);
       });
     }
 
     function setSyncStatus(ok) {
       const dot = document.getElementById('sync-dot');
       const txt = document.getElementById('sync-text');
-      if (ok) {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-        txt.textContent = currentLang === 'en' ? "Cloud Synced" : "雲端已連線";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-rose-500";
-        txt.textContent = "Sync Error";
-      }
+      dot.className = ok ? "w-2 h-2 rounded-full bg-emerald-400" : "w-2 h-2 rounded-full bg-rose-500";
+      txt.textContent = ok ? (currentLang === 'en' ? "Cloud Synced" : "雲端已連線") : "Sync Error";
     }
 
     function getEventLabel(ev) {
@@ -1225,17 +871,16 @@
     function populateEventDropdowns() {
       const inputSelect = document.getElementById('input-event');
       const filterSelect = document.getElementById('filter-event');
-      const prevInput = inputSelect.value;
-      const prevFilter = filterSelect.value;
+      const prevIn = inputSelect.value, prevF = filterSelect.value;
 
       inputSelect.innerHTML = eventConfigs.map(ev =>
         `<option value="${ev.id}">${getEventLabel(ev)} — Base: ${Number(ev.baseScore).toLocaleString()}</option>`
       ).join('');
-      if (prevInput && eventConfigs.some(e => e.id === prevInput)) inputSelect.value = prevInput;
+      if (prevIn && eventConfigs.some(e => e.id === prevIn)) inputSelect.value = prevIn;
 
       filterSelect.innerHTML = `<option value="ALL">${I18N[currentLang].allEvents}</option>` +
         eventConfigs.map(ev => `<option value="${ev.id}">${getEventLabel(ev)}</option>`).join('');
-      if (prevFilter) filterSelect.value = prevFilter;
+      if (prevF) filterSelect.value = prevF;
     }
 
     function populateKingdomFilter() {
@@ -1251,16 +896,12 @@
       const kingdoms = new Set(watchlistRecords.map(r => r.kingdom).filter(Boolean));
       const violations = watchlistRecords.filter(r => Number(r.ratio) > 3.0);
       const peak = watchlistRecords.reduce((max, r) => Math.max(max, Number(r.ratio) || 0), 0);
-
       document.getElementById('kpi-kingdoms').textContent = kingdoms.size;
       document.getElementById('kpi-total').textContent = watchlistRecords.length;
       document.getElementById('kpi-violations').textContent = violations.length;
       document.getElementById('kpi-peak').textContent = `${peak.toFixed(2)}x`;
     }
 
-    // =========================================================================
-    // WATCHLIST RENDERING + R4/ADMIN EDIT RECORD MODAL
-    // =========================================================================
     window.renderWatchlist = () => {
       const tbody = document.getElementById('watchlist-tbody');
       const emptyBox = document.getElementById('empty-watchlist');
@@ -1297,7 +938,7 @@
         const evDisplay = currentLang === 'zh' && r.eventNameZh ? r.eventNameZh : (r.eventNameEn || 'Event');
         const { alliance, name } = getRecordAllianceAndName(r);
         const displayLabel = formatFullPlayerDisplay(alliance, name);
-        const nameNeedsCheck = /[bcdfghjklmnpqrstvwxyz]{5,}/i.test(name);
+        const suspect = r.suspicious || isSuspectName(name);
 
         return `
           <tr class="hover:bg-slate-800/35 transition ${isViolation ? 'bg-rose-950/10' : ''}">
@@ -1309,8 +950,8 @@
                   : `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono-num bg-slate-800/80 text-slate-500">No Tag</span>`
                 }
                 <span class="font-semibold text-white">${escapeHtml(name)}</span>
-                ${nameNeedsCheck
-                  ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40" title="Possible OCR typo">${currentLang === 'zh' ? '⚠ 疑誤判' : '⚠ Check Name'}</span>`
+                ${suspect
+                  ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">${currentLang === 'zh' ? '⚠ 疑誤判' : '⚠ Check Name'}</span>`
                   : ''
                 }
               </div>
@@ -1332,7 +973,7 @@
                 <span class="${isViolation ? 'text-rose-400 font-bold' : 'text-emerald-400'}">${ratio.toFixed(2)}x</span>
                 <span class="text-[10px] text-slate-500">3.0x</span>
               </div>
-              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden relative">
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div class="h-full ${isViolation ? 'bg-rose-500' : 'bg-emerald-500'}" style="width: ${pct}%"></div>
               </div>
             </td>
@@ -1344,8 +985,8 @@
             </td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-1">
-                <button type="button" onclick="window.openEditRecordModal('${r.id}')" class="p-1.5 rounded-lg ${canEdit ? 'text-sky-400 hover:bg-sky-500/15' : 'text-slate-600 hover:text-slate-400'} transition cursor-pointer" title="Edit Name / Alliance / ID">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+                <button type="button" onclick="window.openEditRecordModal('${r.id}')" class="p-1.5 rounded-lg ${canEdit ? 'text-sky-400 hover:bg-sky-500/15' : 'text-slate-600 hover:text-slate-400'} transition cursor-pointer" title="Edit">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
                 </button>
                 <button type="button" onclick="window.requestDeleteRecord('${r.id}', '${escapeHtml(displayLabel)} (${escapeHtml(r.kingdom)})')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer" title="Delete">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
@@ -1365,7 +1006,6 @@
       }
       const rec = watchlistRecords.find(r => r.id === id);
       if (!rec) return;
-
       editingRecordId = id;
       const { alliance, name } = getRecordAllianceAndName(rec);
       document.getElementById('edit-rec-kingdom').value = rec.kingdom || '';
@@ -1387,34 +1027,32 @@
       if (!rec) return;
 
       const kingdom = document.getElementById('edit-rec-kingdom').value.trim().toUpperCase();
-      // Preserve exact uppercase/lowercase for Alliance Tag!
-      const alliance = document.getElementById('edit-rec-alliance').value.trim().replace(/[\[\]]/g, '');
+      const allianceTag = document.getElementById('edit-rec-alliance').value.trim().replace(/[\[\]]/g, '');
       const playerName = document.getElementById('edit-rec-name').value.trim();
       const fid = document.getElementById('edit-rec-fid').value.trim();
       const score = Number(document.getElementById('edit-rec-score').value);
 
       if (!kingdom || !playerName || score <= 0) {
-        showToast(currentLang === 'en' ? 'Kingdom, Name, and Score are required.' : '王國、玩家名稱與積分不可為空。', 'rose');
+        showToast('Kingdom, Name, and Score are required.', 'rose');
         return;
       }
 
-      const baseScore = Number(rec.baseScore) || 1;
-      const ratio = Number((score / baseScore).toFixed(2));
-
+      const ratio = Number((score / (Number(rec.baseScore) || 1)).toFixed(2));
       await updateDoc(doc(db, 'watchlist_records', editingRecordId), {
         kingdom,
-        alliance,
+        allianceTag,
+        alliance: allianceTag,
         playerName,
         fid,
         score,
-        ratio
+        ratio,
+        suspicious: isSuspectName(playerName)
       });
 
       window.closeEditRecordModal();
-      showToast(currentLang === 'en' ? 'Record updated in cloud!' : '審查名單資料已更新！', 'emerald');
+      showToast(currentLang === 'en' ? 'Record updated!' : '審查名單已更新！', 'emerald');
     };
 
-    // One-Click Deduplication & Merging for Existing Cloud Records (R4 / Admin)
     window.mergeExistingDuplicates = async () => {
       if (!hasEditPermission()) {
         showToast(I18N[currentLang].r4RequiredToast, 'rose');
@@ -1424,13 +1062,13 @@
 
       const groups = [];
       for (const rec of watchlistRecords) {
-        const { alliance, name } = getRecordAllianceAndName(rec);
+        const { name } = getRecordAllianceAndName(rec);
         const normName = normalizePlayerName(name);
         const recFid = String(rec.fid || '').trim();
         const k = String(rec.kingdom || '').trim().toUpperCase();
         const evKey = rec.eventId || rec.eventNameEn || '';
 
-        let targetGroup = groups.find(g => {
+        const targetGroup = groups.find(g => {
           if (g.kingdom !== k || g.eventKey !== evKey) return false;
           if (recFid && g.fid && recFid === g.fid) return true;
           if (normName && g.normName && computeNameSimilarity(normName, g.normName) >= 0.80) return true;
@@ -1441,29 +1079,16 @@
           targetGroup.items.push(rec);
           if (recFid && !targetGroup.fid) targetGroup.fid = recFid;
         } else {
-          groups.push({
-            kingdom: k,
-            eventKey: evKey,
-            fid: recFid,
-            normName,
-            items: [rec]
-          });
+          groups.push({ kingdom: k, eventKey: evKey, fid: recFid, normName, items: [rec] });
         }
       }
 
       let mergedCount = 0;
       for (const g of groups) {
         if (g.items.length <= 1) continue;
-
-        // Keep the oldest or primary document and merge best fields into it
         const primary = g.items[g.items.length - 1];
-        let bestAlliance = '';
-        let bestName = '';
-        let bestFid = '';
-        let maxScore = 0;
-        let baseScore = Number(primary.baseScore) || 1;
-        let bestDate = primary.eventDate || '';
-        let bestReporter = primary.reporter || '';
+        let bestAlliance = '', bestName = '', bestFid = '', maxScore = 0;
+        const baseScore = Number(primary.baseScore) || 1;
 
         for (const item of g.items) {
           const parsed = getRecordAllianceAndName(item);
@@ -1471,19 +1096,16 @@
           bestName = pickCleanerName(bestName, parsed.name);
           if (item.fid && String(item.fid).trim()) bestFid = String(item.fid).trim();
           if (Number(item.score) > maxScore) maxScore = Number(item.score);
-          if (item.eventDate) bestDate = item.eventDate;
-          if (item.reporter) bestReporter = item.reporter;
         }
 
-        const newRatio = Number((maxScore / baseScore).toFixed(2));
         await updateDoc(doc(db, 'watchlist_records', primary.id), {
+          allianceTag: bestAlliance,
           alliance: bestAlliance,
           playerName: bestName,
           fid: bestFid,
           score: maxScore,
-          ratio: newRatio,
-          eventDate: bestDate,
-          reporter: bestReporter
+          ratio: Number((maxScore / baseScore).toFixed(2)),
+          suspicious: isSuspectName(bestName)
         });
 
         for (const item of g.items) {
@@ -1494,179 +1116,23 @@
         }
       }
 
-      if (mergedCount > 0) {
-        showToast(
-          currentLang === 'en'
-            ? `Merged and cleaned ${mergedCount} duplicate record(s)!`
-            : `已自動整合並清除 ${mergedCount} 筆重複資料！`,
-          'emerald'
-        );
-      } else {
-        showToast(
-          currentLang === 'en'
-            ? 'No duplicate records found.'
-            : '目前沒有發現重複的紀錄。',
-          'amber'
-        );
-      }
+      showToast(
+        mergedCount > 0
+          ? (currentLang === 'en' ? `Merged ${mergedCount} duplicate(s)!` : `已自動整合並清除 ${mergedCount} 筆重複資料！`)
+          : (currentLang === 'en' ? 'No duplicates found.' : '目前沒有重複的紀錄。'),
+        mergedCount > 0 ? 'emerald' : 'amber'
+      );
     };
 
-    window.removeStagedRow = (idx) => {
-      stagedRows.splice(idx, 1);
-      window.renderStagedTable();
-    };
-
-    window.renderStagedTable = () => {
-      const tbody = document.getElementById('staged-tbody');
-      const ev = getSelectedEventObj();
-      const base = Number(ev.baseScore) || 1;
-
-      if (stagedRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-500">Upload Step A leaderboard screenshots or click "+ Add Row" to begin.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = stagedRows.map((row, idx) => {
-        const ratio = (Number(row.score) || 0) / base;
-        const isOver = ratio > 3.0;
-        return `
-          <tr class="${isOver ? 'bg-rose-950/20' : ''}">
-            <td class="p-1.5 w-20">
-              <input type="text" value="${escapeHtml(row.alliance || '')}" onchange="window.updateStagedField(${idx}, 'alliance', this.value)" placeholder="TAG" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-amber-300 font-mono-num text-xs text-center focus:border-amber-500 focus:outline-none" />
-            </td>
-            <td class="p-1.5">
-              <input type="text" value="${escapeHtml(row.playerName)}" onchange="window.updateStagedField(${idx}, 'playerName', this.value)" placeholder="Player Name" class="w-full px-2.5 py-1.5 rounded bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-500 focus:outline-none" />
-            </td>
-            <td class="p-1.5 w-28">
-              <input type="number" value="${row.score}" oninput="window.updateStagedField(${idx}, 'score', this.value)" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-white font-mono-num text-xs focus:border-amber-500 focus:outline-none" />
-            </td>
-            <td class="p-1.5 font-mono-num text-xs whitespace-nowrap">
-              <span class="px-2 py-0.5 rounded font-bold ${isOver ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40' : 'bg-emerald-500/15 text-emerald-400'}">
-                ${ratio.toFixed(2)}x
-              </span>
-            </td>
-            <td class="p-1.5">
-              <div class="flex items-center gap-1">
-                <input type="text" value="${escapeHtml(row.fid)}" onchange="window.updateStagedField(${idx}, 'fid', this.value)" placeholder="ID..." class="w-24 sm:w-28 px-2 py-1.5 rounded bg-slate-950 border ${row.fid ? 'border-emerald-500/60 text-emerald-300' : 'border-slate-700 text-white'} font-mono-num text-xs focus:border-amber-500 focus:outline-none" />
-                <button type="button" onclick="window.triggerFidScan(${idx})" title="Scan Single Profile Card" class="p-1.5 rounded bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 transition cursor-pointer shrink-0">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
-                </button>
-              </div>
-            </td>
-            <td class="p-1.5 text-right">
-              <button type="button" onclick="window.removeStagedRow(${idx})" class="text-slate-500 hover:text-rose-400 px-1.5 py-1 cursor-pointer">✕</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    };
-
-    // =========================================================================
-    // HIGH-PRECISION IMAGE PREPROCESSING PIPELINE
-    // =========================================================================
-    function loadImageElement(file) {
-      return new Promise((resolve, reject) => {
-        const url = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          resolve(img);
-        };
-        img.onerror = (err) => {
-          URL.revokeObjectURL(url);
-          reject(err);
-        };
-        img.src = url;
-      });
-    }
-
-    async function preprocessImageForOCR(file, mode = 'leaderboard') {
-      const img = await loadImageElement(file);
-      const w = img.naturalWidth || img.width;
-      const h = img.naturalHeight || img.height;
-
-      let sx, sy, sw, sh, scale, invertToDarkOnLight;
-      if (mode === 'profile') {
-        sx = Math.round(w * 0.33);
-        sy = Math.round(h * 0.68);
-        sw = Math.round(w * 0.60);
-        sh = Math.round(h * 0.22);
-        scale = 2.5;
-        invertToDarkOnLight = true;
-      } else {
-        sx = Math.round(w * 0.34);
-        sy = Math.round(h * 0.26);
-        sw = Math.round(w * 0.59);
-        sh = Math.round(h * 0.50);
-        scale = 2.3;
-        invertToDarkOnLight = false;
-      }
-
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(sw * scale));
-      canvas.height = Math.max(1, Math.round(sh * scale));
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = imgData.data;
-
-      for (let i = 0; i < data.length; i += 4) {
-        let lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-        if (invertToDarkOnLight) {
-          lum = 255 - lum;
-        }
-        let enhanced = ((lum - 128) * 1.85) + 128;
-        enhanced = Math.max(0, Math.min(255, enhanced));
-        data[i] = enhanced;
-        data[i + 1] = enhanced;
-        data[i + 2] = enhanced;
-      }
-
-      ctx.putImageData(imgData, 0, 0);
-      return canvas.toDataURL('image/png');
-    }
-
-    function normalizePlayerName(str) {
-      return String(str || '')
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/^\[[^\]]+\]/g, '')
-        .replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '')
-        .toLowerCase();
-    }
-
-    function computeNameSimilarity(a, b) {
-      if (!a || !b) return 0;
-      if (a === b) return 1;
-      if (a.includes(b) || b.includes(a)) {
-        return Math.min(a.length, b.length) / Math.max(a.length, b.length) + 0.25;
-      }
-      const m = a.length;
-      const n = b.length;
-      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,
-            dp[i][j - 1] + 1,
-            dp[i - 1][j - 1] + cost
-          );
-        }
-      }
-      const dist = dp[m][n];
-      return 1 - dist / Math.max(m, n);
+    function getSelectedEventObj() {
+      const id = document.getElementById('input-event').value;
+      return eventConfigs.find(e => e.id === id) || eventConfigs[0] || { nameEn: "Officer Project", nameZh: "士官計畫", baseScore: 453000 };
     }
 
     window.loadOfficerSample = () => {
       document.getElementById('input-kingdom').value = 'K1441';
       const officer = eventConfigs.find(e => e.nameEn.toLowerCase().includes('officer'));
       if (officer) document.getElementById('input-event').value = officer.id;
-
       stagedRows = [
         { alliance: "", playerName: "Big Chungus", score: 1697500, fid: "", confidence: 95 },
         { alliance: "vRM", playerName: "CORDEBRICK", score: 1380000, fid: "", confidence: 95 },
@@ -1675,7 +1141,7 @@
         { alliance: "FOK", playerName: "Romanos", score: 1159500, fid: "", confidence: 95 }
       ];
       window.renderStagedTable();
-      showToast(currentLang === 'en' ? 'Loaded Officer Project sample' : '已載入士官計畫範例數據', 'amber');
+      showToast(currentLang === 'en' ? 'Sample loaded' : '已載入範例數據', 'amber');
     };
 
     window.addEmptyStagedRow = () => {
@@ -1691,23 +1157,18 @@
       window.renderStagedTable();
     };
 
-    window.recalculateStagedRows = () => {
-      window.renderStagedTable();
-    };
+    window.recalculateStagedRows = () => window.renderStagedTable();
 
     window.updateStagedField = (idx, field, val) => {
       if (field === 'score') {
         stagedRows[idx][field] = Number(val);
         window.renderStagedTable();
       } else if (field === 'alliance') {
-        // Preserve exact case (e.g. vRM, Boo)
         stagedRows[idx][field] = String(val).replace(/[\[\]]/g, '').trim();
       } else {
         stagedRows[idx][field] = val;
-        if (field === 'playerName' || field === 'fid') {
-          stagedRows[idx].confidence = 100;
-          window.renderStagedTable();
-        }
+        stagedRows[idx].confidence = 100;
+        window.renderStagedTable();
       }
     };
 
@@ -1721,14 +1182,13 @@
       if (!card) return;
       stagedRows.push({
         alliance: card.alliance || '',
-        playerName: card.playerName || 'Unknown Player',
+        playerName: card.playerName || 'Unknown',
         score: 0,
         fid: card.fid || '',
         confidence: card.fid ? 90 : 50
       });
       unmatchedProfileCards.splice(uIdx, 1);
       window.renderStagedTable();
-      showToast(currentLang === 'en' ? 'Added profile card to table — enter score' : '已加入待確認列表，請補填積分', 'amber');
     };
 
     window.renderStagedTable = () => {
@@ -1739,12 +1199,11 @@
 
       if (stagedRows.length === 0) {
         flagCounter.classList.add('hidden');
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-500">Upload Step A leaderboard screenshots or click "+ Add Row" to begin.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-500">Upload Step A screenshots or click "+ Add Row" to begin.</td></tr>`;
         return;
       }
 
       let flaggedTotal = 0;
-
       tbody.innerHTML = stagedRows.map((row, idx) => {
         const ratio = (Number(row.score) || 0) / base;
         const isOver = ratio > 3.0;
@@ -1752,37 +1211,29 @@
         const hasIssue = issues.length > 0;
         if (hasIssue) flaggedTotal++;
 
-        const rowBg = hasIssue
-          ? 'bg-amber-950/20 border-l-2 border-l-amber-400'
-          : (isOver ? 'bg-rose-950/20' : '');
-
         return `
-          <tr class="${rowBg}">
+          <tr class="${hasIssue ? 'bg-amber-950/20 border-l-2 border-l-amber-400' : (isOver ? 'bg-rose-950/20' : '')}">
             <td class="p-1.5 w-20">
-              <input type="text" value="${escapeHtml(row.alliance || '')}" onchange="window.updateStagedField(${idx}, 'alliance', this.value)" placeholder="TAG" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-amber-300 font-mono-num text-xs text-center focus:border-amber-500 focus:outline-none" />
+              <input type="text" value="${escapeHtml(row.alliance || '')}" onchange="window.updateStagedField(${idx}, 'alliance', this.value)" placeholder="TAG" class="w-full px-2 py-1.5 rounded bg-slate-950 border border-slate-700 text-amber-300 font-mono-num text-xs text-center" />
             </td>
             <td class="p-1.5">
-              <input type="text" value="${escapeHtml(row.playerName)}" onchange="window.updateStagedField(${idx}, 'playerName', this.value)" placeholder="Player Name" class="w-full px-2.5 py-1.5 rounded bg-slate-950 border ${/[bcdfghjklmnpqrstvwxyz]{5,}/i.test(row.playerName) ? 'border-amber-500/80 text-amber-200' : 'border-slate-700 text-white'} text-xs focus:border-amber-500 focus:outline-none" />
+              <input type="text" value="${escapeHtml(row.playerName)}" onchange="window.updateStagedField(${idx}, 'playerName', this.value)" placeholder="Name" class="w-full px-2.5 py-1.5 rounded bg-slate-950 border ${isSuspectName(row.playerName) ? 'border-amber-500/80 text-amber-200' : 'border-slate-700 text-white'} text-xs" />
             </td>
             <td class="p-1.5 w-28">
-              <input type="number" value="${row.score}" oninput="window.updateStagedField(${idx}, 'score', this.value)" class="w-full px-2 py-1.5 rounded bg-slate-950 border ${Number(row.score) <= 0 ? 'border-rose-500/70' : 'border-slate-700'} text-white font-mono-num text-xs focus:border-amber-500 focus:outline-none" />
+              <input type="number" value="${row.score}" oninput="window.updateStagedField(${idx}, 'score', this.value)" class="w-full px-2 py-1.5 rounded bg-slate-950 border ${Number(row.score) <= 0 ? 'border-rose-500/70' : 'border-slate-700'} text-white font-mono-num text-xs" />
             </td>
             <td class="p-1.5 font-mono-num text-xs whitespace-nowrap">
-              <span class="px-2 py-0.5 rounded font-bold ${isOver ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40' : 'bg-emerald-500/15 text-emerald-400'}">
-                ${ratio.toFixed(2)}x
-              </span>
+              <span class="px-2 py-0.5 rounded font-bold ${isOver ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40' : 'bg-emerald-500/15 text-emerald-400'}">${ratio.toFixed(2)}x</span>
             </td>
             <td class="p-1.5">
               <div class="flex items-center gap-1">
-                <input type="text" value="${escapeHtml(row.fid)}" onchange="window.updateStagedField(${idx}, 'fid', this.value)" placeholder="ID..." class="w-24 sm:w-28 px-2 py-1.5 rounded bg-slate-950 border ${row.fid ? 'border-emerald-500/60 text-emerald-300' : 'border-amber-500/60 text-white'} font-mono-num text-xs focus:border-amber-500 focus:outline-none" />
-                <button type="button" onclick="window.triggerFidScan(${idx})" title="Scan Single Profile Card" class="p-1.5 rounded bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 transition cursor-pointer shrink-0">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
-                </button>
+                <input type="text" value="${escapeHtml(row.fid)}" onchange="window.updateStagedField(${idx}, 'fid', this.value)" placeholder="ID..." class="w-24 px-2 py-1.5 rounded bg-slate-950 border ${row.fid ? 'border-emerald-500/60 text-emerald-300' : 'border-amber-500/60 text-white'} font-mono-num text-xs" />
+                <button type="button" onclick="window.triggerFidScan(${idx})" class="p-1.5 rounded bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 cursor-pointer shrink-0">📷</button>
               </div>
             </td>
             <td class="p-1.5 whitespace-nowrap">
               ${hasIssue
-                ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40" title="${escapeHtml(issues.join(' / '))}">⚠ ${escapeHtml(issues[0])}</span>`
+                ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">⚠ ${escapeHtml(issues[0])}</span>`
                 : `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-400">✓ OK</span>`
               }
             </td>
@@ -1800,67 +1251,82 @@
         flagCounter.classList.add('hidden');
       }
     };
-    /**
-     * Extracts Governor Profile Card fields (preserving exact case for alliance tags!):
-     * - alliance & playerName (from header line above ID + explicit "聯盟 : vRM" / "Alliance : vRM" line)
-     * - fid ("ID : 213175448")
-     * - kingdom ("所在王國 : 1441" -> "K1441")
-     */
+
+    function loadImageElement(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+        img.src = url;
+      });
+    }
+
+    async function preprocessImageForOCR(file, mode = 'leaderboard') {
+      const img = await loadImageElement(file);
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+
+      const sx = mode === 'profile' ? Math.round(w * 0.33) : Math.round(w * 0.34);
+      const sy = mode === 'profile' ? Math.round(h * 0.68) : Math.round(h * 0.26);
+      const sw = mode === 'profile' ? Math.round(w * 0.60) : Math.round(w * 0.59);
+      const sh = mode === 'profile' ? Math.round(h * 0.22) : Math.round(h * 0.50);
+      const scale = 2.2;
+      const invert = mode === 'profile';
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(sw * scale));
+      canvas.height = Math.max(1, Math.round(sh * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        let lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        if (invert) lum = 255 - lum;
+        const enh = Math.max(0, Math.min(255, ((lum - 128) * 1.8) + 128));
+        data[i] = data[i + 1] = data[i + 2] = enh;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      return canvas.toDataURL('image/png');
+    }
+
     function extractProfileInfoFromText(text) {
       const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-      let fid = '';
-      let kingdom = '';
-      let alliance = '';
-      let playerName = '';
+      let fid = '', kingdom = '', alliance = '', playerName = '';
 
-      // 1. Extract explicit Alliance line if present ("聯盟 : vRM" or "Alliance : vRM") — keep original case!
       const allianceMatch = text.match(/(?:聯盟|联盟|Alliance)\s*[:：;.\-]?\s*([A-Za-z0-9]{2,5})/i);
       if (allianceMatch && !/暫無|暂无|none/i.test(allianceMatch[1])) {
         alliance = allianceMatch[1];
       }
 
-      // 2. Extract FID ("ID : 213175448") and Player Name line right above it
       const idLineIdx = lines.findIndex(l => /(?:^|\b)[I1l|]\s*D\s*[:：;.\-]?\s*[0-9\s]{6,14}/i.test(l) || /\bFID\s*[:：]?\s*[0-9\s]{6,14}/i.test(l));
       if (idLineIdx !== -1) {
         const digitsOnly = lines[idLineIdx].replace(/^[I1l|]\s*D/i, '').replace(/[^0-9]/g, '');
-        if (digitsOnly.length >= 6 && digitsOnly.length <= 12) {
-          fid = digitsOnly;
-        }
+        if (digitsOnly.length >= 6 && digitsOnly.length <= 12) fid = digitsOnly;
         if (idLineIdx > 0) {
-          const rawHeader = lines[idLineIdx - 1]
-            .replace(/[\.。•·oO0]{3,}\s*$/, '')
-            .replace(/[^\w\s\[\]\-.\u00C0-\u017F\u4e00-\u9fa5]/g, '')
-            .trim();
-          const parsedHeader = splitAllianceAndName(rawHeader);
-          if (!alliance && parsedHeader.alliance) {
-            alliance = parsedHeader.alliance;
-          }
-          playerName = parsedHeader.name;
+          const rawHeader = lines[idLineIdx - 1].replace(/[\.。•·oO0]{3,}\s*$/, '').replace(/[^\w\s\[\]\-.\u00C0-\u017F\u4e00-\u9fa5]/g, '').trim();
+          const parsed = splitAllianceAndName(rawHeader);
+          if (!alliance && parsed.alliance) alliance = parsed.alliance;
+          playerName = parsed.name;
         }
       } else {
         for (const l of lines) {
           const m = l.replace(/\s+/g, '').match(/\b([0-9]{8,11})\b/);
-          if (m) {
-            fid = m[1];
-            break;
-          }
+          if (m) { fid = m[1]; break; }
         }
       }
 
-      // 3. Extract Kingdom # ("所在王國 : 1441" / "Kingdom : 1441")
       const kMatch = text.match(/(?:所在王國|所在王国|王國|王国|Kingdom)\s*[:：;.\-]?\s*#?\s*([0-9]{1,5})/i);
-      if (kMatch) {
-        kingdom = `K${kMatch[1]}`;
-      }
+      if (kMatch) kingdom = `K${kMatch[1]}`;
 
       return { alliance, playerName, fid, kingdom };
     }
 
-    // Step A: Multi-Image Batch Upload for Honor Ranking Leaderboards
     window.handleLeaderboardImages = async (e) => {
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
-
       const box = document.getElementById('ocr-progress-box');
       const statusTxt = document.getElementById('ocr-status-text');
       const bar = document.getElementById('ocr-bar');
@@ -1870,55 +1336,54 @@
       try {
         const worker = await Tesseract.createWorker('eng');
         await worker.setParameters({ tessedit_pageseg_mode: '6' });
-
-        let addedOrUpdated = 0;
+        let count = 0;
 
         for (let i = 0; i < files.length; i++) {
           bar.style.width = `${Math.round((i / files.length) * 100)}%`;
           pct.textContent = `${i + 1}/${files.length}`;
-          statusTxt.textContent = currentLang === 'en'
-            ? `Enhancing & scanning leaderboard ${i + 1} of ${files.length}...`
-            : `正在高對比強化並辨識第 ${i + 1} / ${files.length} 張榮耀榜...`;
+          statusTxt.textContent = currentLang === 'en' ? `Scanning leaderboard ${i + 1}/${files.length}...` : `正在辨識第 ${i + 1}/${files.length} 張排行榜...`;
 
-          const processedDataUrl = await preprocessImageForOCR(files[i], 'leaderboard');
-          const { data } = await worker.recognize(processedDataUrl);
-          const text = data.text || '';
-          const ocrConfidence = typeof data.confidence === 'number' ? data.confidence : 80;
+          const dataUrl = await preprocessImageForOCR(files[i], 'leaderboard');
+          const { data } = await worker.recognize(dataUrl);
+          const conf = typeof data.confidence === 'number' ? data.confidence : 80;
 
-          const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-          for (const line of lines) {
+          for (const line of (data.text || '').split('\n').map(l => l.trim()).filter(Boolean)) {
             const scoreMatch = line.match(/([\d]{1,3}(?:[,.]\d{3})+)/) || line.match(/([\d]{5,})/);
             if (scoreMatch) {
               const rawScore = Number(scoreMatch[1].replace(/[,.]/g, ''));
-              let rawNamePart = line
-                .replace(scoreMatch[0], '')
-                .replace(/^[0-9\s|.\-—]+/, '')
-                .replace(/[^\w\s\[\](){}\-.\u00C0-\u017F\u4e00-\u9fa5]/g, '')
-                .trim();
-
-              if (rawScore >= 50000 && rawNamePart.length >= 2) {
-                const { alliance, name } = splitAllianceAndName(rawNamePart);
+              const rawName = line.replace(scoreMatch[0], '').replace(/^[0-9\s|.\-—]+/, '').replace(/[^\w\s\[\](){}\-.\u00C0-\u017F\u4e00-\u9fa5]/g, '').trim();
+              if (rawScore >= 50000 && rawName.length >= 2) {
+                const { alliance, name } = splitAllianceAndName(rawName);
                 const normNew = normalizePlayerName(name);
                 const existing = stagedRows.find(r => computeNameSimilarity(normalizePlayerName(r.playerName), normNew) >= 0.82);
-
                 if (existing) {
                   if (rawScore > existing.score) existing.score = rawScore;
                   existing.alliance = pickBetterAlliance(existing.alliance, alliance);
                   existing.playerName = pickCleanerName(existing.playerName, name);
                 } else {
-                  stagedRows.push({
-                    alliance,
-                    playerName: name,
-                    score: rawScore,
-                    fid: "",
-                    confidence: ocrConfidence
-                  });
-                  addedOrUpdated++;
+                  stagedRows.push({ alliance, playerName: name, score: rawScore, fid: "", confidence: conf });
+                  count++;
                 }
               }
             }
           }
         }
+        await worker.terminate();
+        bar.style.width = '100%';
+        window.renderStagedTable();
+        showToast(currentLang === 'en' ? `Added ${count} entries` : `已辨識並匯入 ${count} 筆名單`, 'emerald');
+      } catch (err) {
+        console.error(err);
+        showToast('OCR Error', 'rose');
+      } finally {
+        setTimeout(() => box.classList.add('hidden'), 500);
+        e.target.value = '';
+      }
+    };
+
+    window.handleBatchProfileImages = async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
       const box = document.getElementById('ocr-progress-box');
       const statusTxt = document.getElementById('ocr-status-text');
       const bar = document.getElementById('ocr-bar');
@@ -1939,51 +1404,33 @@
         let matchedCount = 0;
 
         for (let i = 0; i < files.length; i++) {
-          const progressPct = Math.round((i / files.length) * 100);
-          bar.style.width = `${progressPct}%`;
+          bar.style.width = `${Math.round((i / files.length) * 100)}%`;
           pct.textContent = `${i + 1}/${files.length}`;
-          statusTxt.textContent = currentLang === 'en'
-            ? `Enhancing & scanning profile ${i + 1} of ${files.length}...`
-            : `正在高對比強化並辨識第 ${i + 1} / ${files.length} 張領主檔案...`;
+          statusTxt.textContent = currentLang === 'en' ? `Scanning profile ${i + 1}/${files.length}...` : `正在辨識第 ${i + 1}/${files.length} 張名片...`;
 
-          const processedDataUrl = await preprocessImageForOCR(files[i], 'profile');
-          const { data: { text } } = await worker.recognize(processedDataUrl);
+          const dataUrl = await preprocessImageForOCR(files[i], 'profile');
+          const { data: { text } } = await worker.recognize(dataUrl);
           const info = extractProfileInfoFromText(text);
 
           const kInput = document.getElementById('input-kingdom');
-          if (!kInput.value.trim() && info.kingdom) {
-            kInput.value = info.kingdom;
-          }
+          if (!kInput.value.trim() && info.kingdom) kInput.value = info.kingdom;
 
-          let bestMatch = null;
-          let bestScore = 0;
+          let bestMatch = null, bestScore = 0;
           if (info.fid && info.playerName) {
-            const normCardName = normalizePlayerName(info.playerName);
+            const normCard = normalizePlayerName(info.playerName);
             for (const r of stagedRows) {
-              const normRowName = normalizePlayerName(r.playerName);
-              const sim = computeNameSimilarity(normCardName, normRowName);
-              if (sim > bestScore) {
-                bestScore = sim;
-                bestMatch = r;
-              }
+              const sim = computeNameSimilarity(normCard, normalizePlayerName(r.playerName));
+              if (sim > bestScore) { bestScore = sim; bestMatch = r; }
             }
           }
 
           let matchedRow = bestScore >= 0.62 ? bestMatch : null;
-
-          // Fallback: if leaderboard OCR garbled the name (e.g. "avicomozsncy"), match by same Alliance tag if unique
           if (!matchedRow && info.fid && info.alliance) {
-            const sameAllianceUnassigned = stagedRows.filter(
-              r => !r.fid && r.alliance && r.alliance.toLowerCase() === info.alliance.toLowerCase()
-            );
-            if (sameAllianceUnassigned.length === 1) {
-              matchedRow = sameAllianceUnassigned[0];
-            }
+            const sameTag = stagedRows.filter(r => !r.fid && r.alliance && r.alliance.toLowerCase() === info.alliance.toLowerCase());
+            if (sameTag.length === 1) matchedRow = sameTag[0];
           }
-
           if (!matchedRow && info.fid) {
-            const ev = getSelectedEventObj();
-            const base = Number(ev.baseScore) || 1;
+            const base = Number(getSelectedEventObj().baseScore) || 1;
             matchedRow = stagedRows.find(r => !r.fid && (Number(r.score) / base) > 3.0);
           }
 
@@ -1997,21 +1444,16 @@
             matchedRow.confidence = 95;
             matchedCount++;
             li.className = "text-emerald-400";
-            li.textContent = `✓ ${labelDisplay || matchedRow.playerName} → ID: ${info.fid} ${info.kingdom ? `(${info.kingdom})` : ''}`;
+            li.textContent = `✓ ${labelDisplay || matchedRow.playerName} → ID: ${info.fid}`;
           } else if (info.fid) {
             const uIdx = unmatchedProfileCards.length;
             unmatchedProfileCards.push(info);
             unmatchedBadge.classList.remove('hidden');
             li.className = "p-2 rounded bg-amber-950/40 border border-amber-500/40 text-amber-200 flex items-center justify-between gap-2";
-            li.innerHTML = `
-              <span>⚠ ${escapeHtml(labelDisplay || 'Unknown')} → ID: <strong>${escapeHtml(info.fid)}</strong> (${currentLang === 'zh' ? '未配對到榜單' : 'Unmatched'})</span>
-              <button type="button" onclick="window.addUnmatchedProfileAsRow(${uIdx})" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold text-[10px] hover:bg-amber-400 cursor-pointer shrink-0">
-                + ${currentLang === 'zh' ? '加入列表' : 'Add Row'}
-              </button>
-            `;
+            li.innerHTML = `<span>⚠ ${escapeHtml(labelDisplay || 'Unknown')} → ID: <strong>${escapeHtml(info.fid)}</strong></span><button type="button" onclick="window.addUnmatchedProfileAsRow(${uIdx})" class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-bold text-[10px] cursor-pointer">+ Add</button>`;
           } else {
             li.className = "p-2 rounded bg-rose-950/40 border border-rose-500/40 text-rose-300";
-            li.textContent = `✕ ${files[i].name}: ${currentLang === 'zh' ? '無法辨識 ID（請手動輸入或重截清晰圖）' : 'Unrecognized ID — enter manually'}`;
+            li.textContent = `✕ ${files[i].name}: Unrecognized ID`;
           }
           logList.appendChild(li);
         }
@@ -2019,22 +1461,16 @@
         await worker.terminate();
         bar.style.width = '100%';
         window.renderStagedTable();
-        showToast(
-          currentLang === 'en'
-            ? `Scanned ${files.length} cards, matched ${matchedCount} IDs!`
-            : `已掃描 ${files.length} 張名片，成功自動配對 ${matchedCount} 筆玩家 ID！`,
-          'emerald'
-        );
+        showToast(currentLang === 'en' ? `Matched ${matchedCount} IDs!` : `成功配對 ${matchedCount} 筆玩家 ID！`, 'emerald');
       } catch (err) {
         console.error(err);
         showToast('Batch OCR Error', 'rose');
       } finally {
-        setTimeout(() => box.classList.add('hidden'), 600);
+        setTimeout(() => box.classList.add('hidden'), 500);
         e.target.value = '';
       }
     };
 
-    // Single Row Profile Card Scan
     window.triggerFidScan = (idx) => {
       activeFidScanIndex = idx;
       document.getElementById('fid-card-file').click();
@@ -2043,28 +1479,21 @@
     window.handleFidCardImage = async (e) => {
       const file = e.target.files[0];
       if (!file || activeFidScanIndex === null) return;
-      showToast(currentLang === 'en' ? 'Enhancing & scanning profile card...' : '正在高對比強化並辨識 ID...', 'amber');
+      showToast('Scanning ID...', 'amber');
       try {
-        const processedDataUrl = await preprocessImageForOCR(file, 'profile');
+        const dataUrl = await preprocessImageForOCR(file, 'profile');
         const worker = await Tesseract.createWorker('eng+chi_tra');
-        await worker.setParameters({ tessedit_pageseg_mode: '6' });
-        const { data: { text } } = await worker.recognize(processedDataUrl);
+        const { data: { text } } = await worker.recognize(dataUrl);
         await worker.terminate();
-
         const info = extractProfileInfoFromText(text);
-        const kInput = document.getElementById('input-kingdom');
-        if (!kInput.value.trim() && info.kingdom) kInput.value = info.kingdom;
-
         if (info.fid) {
           stagedRows[activeFidScanIndex].fid = info.fid;
-          if (info.alliance) stagedRows[activeFidScanIndex].alliance = info.alliance;
+          if (info.alliance) stagedRows[activeFidScanIndex].alliance = pickBetterAlliance(stagedRows[activeFidScanIndex].alliance, info.alliance);
           window.renderStagedTable();
-          showToast(`Detected ID: ${info.fid}`, 'emerald');
+          showToast(`ID: ${info.fid}`, 'emerald');
         } else {
-          showToast('No numeric ID found in image', 'rose');
+          showToast('No ID found', 'rose');
         }
-      } catch (err) {
-        console.error(err);
       } finally {
         e.target.value = '';
         activeFidScanIndex = null;
@@ -2077,77 +1506,65 @@
       const reporter = document.getElementById('input-reporter').value.trim();
       const ev = getSelectedEventObj();
 
-      if (!kingdom) {
-        showToast(currentLang === 'en' ? 'Please enter Kingdom #' : '請輸入王國編號', 'rose');
-        return;
-      }
+      if (!kingdom) { showToast('Enter Kingdom #', 'rose'); return; }
       const validRows = stagedRows.filter(r => r.playerName.trim() && r.score > 0);
-      if (validRows.length === 0) {
-        showToast(currentLang === 'en' ? 'No valid entries to save' : '沒有可儲存的有效資料', 'rose');
-        return;
-      }
+      if (validRows.length === 0) { showToast('No valid rows', 'rose'); return; }
 
       const recordsCol = collection(db, 'watchlist_records');
-      let createdCount = 0;
-      let mergedCount = 0;
+      let created = 0, merged = 0;
 
       for (const r of validRows) {
         const cleanAlliance = (r.alliance || '').trim();
         const cleanName = r.playerName.trim();
         const cleanFid = (r.fid || '').trim();
-        const normNewName = normalizePlayerName(cleanName);
+        const normNew = normalizePlayerName(cleanName);
 
-        // Check existing records in the same Kingdom & Event to auto-merge instead of creating duplicates
-        const existingMatch = watchlistRecords.find(rec => {
+        const existing = watchlistRecords.find(rec => {
           if (String(rec.kingdom || '').toUpperCase() !== kingdom) return false;
           if ((rec.eventId || '') !== (ev.id || '') && (rec.eventNameEn || '') !== (ev.nameEn || '')) return false;
-
           const recFid = String(rec.fid || '').trim();
           if (cleanFid && recFid && cleanFid === recFid) return true;
-
           const { name: recName } = getRecordAllianceAndName(rec);
-          const normRecName = normalizePlayerName(recName);
-          if (normNewName && normRecName && computeNameSimilarity(normNewName, normRecName) >= 0.80) return true;
-
-          return false;
+          return normNew && computeNameSimilarity(normNew, normalizePlayerName(recName)) >= 0.80;
         });
 
-        if (existingMatch) {
-          const oldParsed = getRecordAllianceAndName(existingMatch);
-          const mergedAlliance = pickBetterAlliance(oldParsed.alliance, cleanAlliance);
-          const mergedName = pickCleanerName(oldParsed.name, cleanName);
-          const mergedFid = cleanFid || String(existingMatch.fid || '').trim();
-          const mergedScore = Math.max(Number(existingMatch.score) || 0, Number(r.score));
-          const mergedRatio = Number((mergedScore / ev.baseScore).toFixed(2));
-
-          await updateDoc(doc(db, 'watchlist_records', existingMatch.id), {
+        if (existing) {
+          const oldP = getRecordAllianceAndName(existing);
+          const mergedAlliance = pickBetterAlliance(oldP.alliance, cleanAlliance);
+          const mergedName = pickCleanerName(oldP.name, cleanName);
+          const mergedFid = cleanFid || String(existing.fid || '').trim();
+          const mergedScore = Math.max(Number(existing.score) || 0, Number(r.score));
+          await updateDoc(doc(db, 'watchlist_records', existing.id), {
+            allianceTag: mergedAlliance,
             alliance: mergedAlliance,
             playerName: mergedName,
             fid: mergedFid,
             score: mergedScore,
-            ratio: mergedRatio,
-            eventDate: eventDate || existingMatch.eventDate || '',
-            reporter: reporter || existingMatch.reporter || ''
+            ratio: Number((mergedScore / ev.baseScore).toFixed(2)),
+            suspicious: isSuspectName(mergedName),
+            eventDate: eventDate || existing.eventDate || '',
+            reporter: reporter || existing.reporter || ''
           });
-          mergedCount++;
+          merged++;
         } else {
-          const ratio = Number((r.score / ev.baseScore).toFixed(2));
           await addDoc(recordsCol, {
             kingdom,
             eventId: ev.id,
             eventNameEn: ev.nameEn,
             eventNameZh: ev.nameZh || '',
             baseScore: Number(ev.baseScore),
+            allianceTag: cleanAlliance,
             alliance: cleanAlliance,
             playerName: cleanName,
             score: Number(r.score),
-            ratio,
+            ratio: Number((r.score / ev.baseScore).toFixed(2)),
             fid: cleanFid,
+            suspicious: isSuspectName(cleanName),
             eventDate,
             reporter,
             createdAt: serverTimestamp()
           });
-          createdCount++;
+          created++;
         }
       }
 
@@ -2156,160 +1573,89 @@
       document.getElementById('batch-match-log').classList.add('hidden');
       window.renderStagedTable();
       window.switchTab('watchlist');
-      showToast(
-        currentLang === 'en'
-          ? `Saved ${createdCount} new, merged ${mergedCount} existing!`
-          : `已新增 ${createdCount} 筆、自動整合 ${mergedCount} 筆重複資料！`,
-        'emerald'
-      );
+      showToast(currentLang === 'en' ? `Saved ${created} new, merged ${merged}!` : `已新增 ${created} 筆、自動整合 ${merged} 筆！`, 'emerald');
     };
 
     function renderEventsConfigTable() {
       const tbody = document.getElementById('events-config-tbody');
       const canEdit = hasEditPermission();
-      tbody.innerHTML = eventConfigs.map(ev => {
-        const cap3x = Number(ev.baseScore) * 3;
-        return `
-          <tr class="hover:bg-slate-800/30">
-            <td class="py-3 px-4">
-              <div class="font-semibold text-white">${escapeHtml(ev.nameEn)}</div>
-              <div class="text-xs text-slate-400">${escapeHtml(ev.nameZh || '')}</div>
-            </td>
-            <td class="py-3 px-4">
-              <input type="number" value="${ev.baseScore}" ${!canEdit ? 'disabled' : ''} onchange="window.updateEventBase('${ev.id}', this.value)" class="w-32 px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono-num text-xs disabled:opacity-60 focus:border-amber-500 focus:outline-none" />
-            </td>
-            <td class="py-3 px-4 font-mono-num text-xs text-rose-400 font-semibold">
-              ${cap3x.toLocaleString()}
-            </td>
-            <td class="py-3 px-4 text-right">
-              <button type="button" onclick="window.requestDeleteEvent('${ev.id}', '${escapeHtml(ev.nameEn)}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer" title="Delete Event">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
+      tbody.innerHTML = eventConfigs.map(ev => `
+        <tr class="hover:bg-slate-800/30">
+          <td class="py-3 px-4">
+            <div class="font-semibold text-white">${escapeHtml(ev.nameEn)}</div>
+            <div class="text-xs text-slate-400">${escapeHtml(ev.nameZh || '')}</div>
+          </td>
+          <td class="py-3 px-4">
+            <input type="number" value="${ev.baseScore}" ${!canEdit ? 'disabled' : ''} onchange="window.updateEventBase('${ev.id}', this.value)" class="w-32 px-2.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono-num text-xs disabled:opacity-60" />
+          </td>
+          <td class="py-3 px-4 font-mono-num text-xs text-rose-400 font-semibold">${(Number(ev.baseScore) * 3).toLocaleString()}</td>
+          <td class="py-3 px-4 text-right">
+            <button type="button" onclick="window.requestDeleteEvent('${ev.id}', '${escapeHtml(ev.nameEn)}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 cursor-pointer">🗑</button>
+          </td>
+        </tr>
+      `).join('');
     }
 
     window.createNewEventConfig = async () => {
-      if (!hasEditPermission()) {
-        showToast(I18N[currentLang].r4RequiredToast, 'rose');
-        window.openLoginModal('r4');
-        return;
-      }
+      if (!hasEditPermission()) { window.openLoginModal('r4'); return; }
       const nameEn = document.getElementById('new-ev-en').value.trim();
       const nameZh = document.getElementById('new-ev-zh').value.trim();
       const baseScore = Number(document.getElementById('new-ev-base').value);
-
-      if (!nameEn || !baseScore || baseScore <= 0) {
-        showToast('Please enter valid event name & base points', 'rose');
-        return;
-      }
-
-      await addDoc(collection(db, 'event_configs'), {
-        nameEn,
-        nameZh,
-        baseScore,
-        createdAt: serverTimestamp()
-      });
-
+      if (!nameEn || baseScore <= 0) return;
+      await addDoc(collection(db, 'event_configs'), { nameEn, nameZh, baseScore, createdAt: serverTimestamp() });
       document.getElementById('new-ev-en').value = '';
       document.getElementById('new-ev-zh').value = '';
       document.getElementById('new-ev-base').value = '';
-      showToast(currentLang === 'en' ? 'New event threshold added!' : '已新增活動基準！', 'emerald');
+      showToast('Event added!', 'emerald');
     };
 
-    window.updateEventBase = async (id, newVal) => {
-      if (!hasEditPermission()) {
-        showToast(I18N[currentLang].r4RequiredToast, 'rose');
-        renderEventsConfigTable();
-        return;
-      }
-      const num = Number(newVal);
+    window.updateEventBase = async (id, val) => {
+      if (!hasEditPermission()) return;
+      const num = Number(val);
       if (num > 0) {
         await updateDoc(doc(db, 'event_configs', id), { baseScore: num });
-        showToast(currentLang === 'en' ? 'Base score updated!' : '已更新保底基準分數！', 'emerald');
+        showToast('Base score updated!', 'emerald');
       }
     };
 
     window.requestDeleteRecord = (id, label) => {
-      if (!hasEditPermission()) {
-        showToast(I18N[currentLang].r4RequiredToast, 'rose');
-        window.openLoginModal('r4');
-        return;
-      }
+      if (!hasEditPermission()) { window.openLoginModal('r4'); return; }
       document.getElementById('confirm-target-box').textContent = label;
-      pendingDeleteAction = async () => {
-        await deleteDoc(doc(db, 'watchlist_records', id));
-        showToast(currentLang === 'en' ? 'Record deleted' : '紀錄已刪除', 'emerald');
-      };
+      pendingDeleteAction = async () => { await deleteDoc(doc(db, 'watchlist_records', id)); showToast('Deleted', 'emerald'); };
       document.getElementById('confirm-modal').classList.remove('hidden');
     };
 
     window.requestDeleteEvent = (id, label) => {
-      if (!hasEditPermission()) {
-        showToast(I18N[currentLang].r4RequiredToast, 'rose');
-        window.openLoginModal('r4');
-        return;
-      }
-      document.getElementById('confirm-target-box').textContent = `Event: ${label}`;
-      pendingDeleteAction = async () => {
-        await deleteDoc(doc(db, 'event_configs', id));
-        showToast(currentLang === 'en' ? 'Event deleted' : '活動已刪除', 'emerald');
-      };
+      if (!hasEditPermission()) { window.openLoginModal('r4'); return; }
+      document.getElementById('confirm-target-box').textContent = label;
+      pendingDeleteAction = async () => { await deleteDoc(doc(db, 'event_configs', id)); showToast('Deleted', 'emerald'); };
       document.getElementById('confirm-modal').classList.remove('hidden');
     };
 
-    window.closeConfirmModal = () => {
-      document.getElementById('confirm-modal').classList.add('hidden');
-      pendingDeleteAction = null;
-    };
-
-    window.executeConfirmedDelete = async () => {
-      if (pendingDeleteAction) {
-        await pendingDeleteAction();
-      }
-      window.closeConfirmModal();
-    };
+    window.closeConfirmModal = () => { document.getElementById('confirm-modal').classList.add('hidden'); pendingDeleteAction = null; };
+    window.executeConfirmedDelete = async () => { if (pendingDeleteAction) await pendingDeleteAction(); window.closeConfirmModal(); };
 
     window.exportCSV = () => {
-      const headers = ["Kingdom", "Alliance", "PlayerName", "PlayerID_FID", "Event", "Score", "BaseScore", "Ratio", "Violation", "Date", "Reporter"];
+      const headers = ["Kingdom", "Alliance", "PlayerName", "FID", "Event", "Score", "BaseScore", "Ratio", "Violation", "Date", "Reporter"];
       const rows = watchlistRecords.map(r => {
         const { alliance, name } = getRecordAllianceAndName(r);
-        return [
-          r.kingdom,
-          `"${(alliance || '').replace(/"/g, '""')}"`,
-          `"${(name || '').replace(/"/g, '""')}"`,
-          r.fid || '',
-          `"${(r.eventNameEn || '').replace(/"/g, '""')}"`,
-          r.score,
-          r.baseScore,
-          r.ratio,
-          Number(r.ratio) > 3.0 ? 'YES' : 'NO',
-          r.eventDate || '',
-          `"${(r.reporter || '').replace(/"/g, '""')}"`
-        ];
+        return [r.kingdom, `"${alliance}"`, `"${name}"`, r.fid || '', `"${r.eventNameEn || ''}"`, r.score, r.baseScore, r.ratio, Number(r.ratio) > 3.0 ? 'YES' : 'NO', r.eventDate || '', `"${r.reporter || ''}"`];
       });
-      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
+      const blob = new Blob(["\uFEFF" + [headers.join(','), ...rows.map(r => r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `TDH_Overspending_Watchlist_${new Date().toISOString().slice(0,10)}.csv`;
+      a.href = URL.createObjectURL(blob);
+      a.download = `TDH_Watchlist_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     };
 
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     function showToast(msg, color = 'emerald') {
       const toast = document.getElementById('toast');
-      const dot = document.getElementById('toast-dot');
       document.getElementById('toast-msg').textContent = msg;
-      dot.className = `w-2 h-2 rounded-full bg-${color}-400`;
+      document.getElementById('toast-dot').className = `w-2 h-2 rounded-full bg-${color}-400`;
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
