@@ -198,19 +198,19 @@
       </div>
     </section>
 
-    <!-- TAB 2: UPLOAD & PARSE (MULTI-SCREENSHOT WORKFLOW) -->
+    <!-- TAB 2: UPLOAD & PARSE (HIGH-PRECISION MULTI-SCREENSHOT WORKFLOW) -->
     <section id="panel-upload" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Left: Step A & Step B Dropzones -->
+        <!-- Left: Step A & Step B Multi-Upload Dropzones -->
         <div class="lg:col-span-5 glass-card rounded-xl p-4 sm:p-5 space-y-4 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <h2 id="upload-title" class="text-base font-bold text-white">1. Upload Screenshots</h2>
+            <h2 id="upload-title" class="text-base font-bold text-white">1. Batch Upload Screenshots</h2>
             <button type="button" onclick="window.loadOfficerSample()" class="text-xs px-2.5 py-1 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 transition cursor-pointer shrink-0">
               <span id="btn-load-sample">Load Officer Sample</span>
             </button>
           </div>
 
-          <!-- Responsive Form Grid: Fixed mobile/iOS Safari date input overflow -->
+          <!-- Responsive Form Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="min-w-0">
               <label id="lbl-kingdom-input" class="block text-xs font-medium text-slate-400 mb-1.5 truncate">Kingdom # (Auto-detected)</label>
@@ -236,10 +236,10 @@
             </div>
           </div>
 
-          <!-- Step A: Honor Ranking Leaderboard -->
+          <!-- Step A: Multi-Select Honor Ranking Leaderboard Screenshots -->
           <div class="space-y-1.5 pt-1">
             <div class="flex items-center justify-between">
-              <span id="dz-a-badge" class="text-xs font-semibold text-amber-400">Step A: Honor Ranking Screenshot (1st Image)</span>
+              <span id="dz-a-badge" class="text-xs font-semibold text-amber-400">Step A: Honor Ranking Screenshots (Multi-Select)</span>
             </div>
             <label for="leaderboard-file" class="flex flex-col items-center justify-center border-2 border-dashed border-amber-500/40 hover:border-amber-400 rounded-xl p-4 bg-slate-950/60 cursor-pointer transition group">
               <div class="flex items-center gap-2.5">
@@ -247,18 +247,18 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
                 </svg>
                 <div>
-                  <div id="dropzone-main" class="text-xs sm:text-sm font-semibold text-white">Upload Leaderboard Screenshot</div>
-                  <div id="dropzone-sub" class="text-[11px] text-slate-400">Extracts Top player names &amp; scores</div>
+                  <div id="dropzone-main" class="text-xs sm:text-sm font-semibold text-white">Batch Upload Leaderboard Screenshots</div>
+                  <div id="dropzone-sub" class="text-[11px] text-slate-400">Select 1 or more ranking pages (auto-crops avatar noise &amp; merges)</div>
                 </div>
               </div>
-              <input id="leaderboard-file" type="file" accept="image/*" class="hidden" onchange="window.handleLeaderboardImage(event)" />
+              <input id="leaderboard-file" type="file" accept="image/*" multiple class="hidden" onchange="window.handleLeaderboardImages(event)" />
             </label>
           </div>
 
-          <!-- Step B: Batch Governor Profile Cards -->
+          <!-- Step B: Multi-Select Governor Profile Cards -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
-              <span id="dz-b-badge" class="text-xs font-semibold text-sky-400">Step B: Governor Profile Cards (Select Multiple Images)</span>
+              <span id="dz-b-badge" class="text-xs font-semibold text-sky-400">Step B: Governor Profile Cards (Multi-Select)</span>
             </div>
             <label for="batch-profiles-file" class="flex flex-col items-center justify-center border-2 border-dashed border-sky-500/40 hover:border-sky-400 rounded-xl p-4 bg-slate-950/60 cursor-pointer transition group">
               <div class="flex items-center gap-2.5">
@@ -267,7 +267,7 @@
                 </svg>
                 <div>
                   <div id="dropzone-profiles-main" class="text-xs sm:text-sm font-semibold text-white">Batch Upload Profile Screenshots (Multi-Select)</div>
-                  <div id="dropzone-profiles-sub" class="text-[11px] text-slate-400">Auto-matches Name &rarr; FID &amp; Kingdom #</div>
+                  <div id="dropzone-profiles-sub" class="text-[11px] text-slate-400">High-contrast crop &amp; 2.5x upscale for exact FID &amp; Name match</div>
                 </div>
               </div>
               <input id="batch-profiles-file" type="file" accept="image/*" multiple class="hidden" onchange="window.handleBatchProfileImages(event)" />
@@ -277,7 +277,7 @@
           <!-- OCR Progress Bar -->
           <div id="ocr-progress-box" class="hidden p-3 rounded-lg bg-slate-950 border border-amber-500/30 space-y-1.5">
             <div class="flex justify-between text-xs text-amber-300">
-              <span id="ocr-status-text">Scanning screenshot...</span>
+              <span id="ocr-status-text">Enhancing &amp; scanning screenshot...</span>
               <span id="ocr-pct" class="font-mono-num">0%</span>
             </div>
             <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -583,18 +583,18 @@
         thActions: "Actions",
         statusViolation: "VIOLATION",
         statusCompliant: "COMPLIANT",
-        uploadTitle: "1. Upload Screenshots",
+        uploadTitle: "1. Batch Upload Screenshots",
         loadSample: "Load Officer Sample",
         lblKingdom: "Kingdom # (Auto-detected)",
         lblEvent: "Event Type",
         lblDate: "Event Date",
         lblReporter: "Submitted By",
-        dzABadge: "Step A: Honor Ranking Screenshot (1st Image)",
-        dropMain: "Upload Leaderboard Screenshot",
-        dropSub: "Extracts Top player names & scores",
-        dzBBadge: "Step B: Governor Profile Cards (Select Multiple Images)",
+        dzABadge: "Step A: Honor Ranking Screenshots (Multi-Select)",
+        dropMain: "Batch Upload Leaderboard Screenshots",
+        dropSub: "Select 1 or more ranking pages (auto-crops avatar noise & merges)",
+        dzBBadge: "Step B: Governor Profile Cards (Multi-Select)",
         dropProfilesMain: "Batch Upload Profile Screenshots (Multi-Select)",
-        dropProfilesSub: "Auto-matches Name -> FID & Kingdom #",
+        dropProfilesSub: "High-contrast crop & 2.5x upscale for exact FID & Name match",
         stagedTitle: "2. Verify Parsed Entries & Auto-Matched FIDs",
         stagedSub: "Upload profile cards in Step B to auto-fill FIDs, or click the camera icon on any row.",
         addRow: "Add Row",
@@ -653,18 +653,18 @@
         thActions: "操作",
         statusViolation: "超標違規",
         statusCompliant: "符合控分",
-        uploadTitle: "1. 上傳多張截圖解析",
+        uploadTitle: "1. 批次上傳多張截圖解析",
         loadSample: "載入士官計畫範例",
         lblKingdom: "王國編號（名片自動帶入）",
         lblEvent: "活動類型",
         lblDate: "活動日期",
         lblReporter: "回報者",
-        dzABadge: "步驟 A：上傳「榮耀榜」排行榜截圖（第 1 張）",
-        dropMain: "點擊上傳排行榜截圖",
-        dropSub: "自動辨識前幾名玩家暱稱與活動積分",
-        dzBBadge: "步驟 B：批次上傳「領主檔案」個人名片（可一次多選）",
+        dzABadge: "步驟 A：批次上傳「榮耀榜」排行榜截圖（支援全選多張）",
+        dropMain: "批次上傳多張排行榜截圖（第 1～5 名、6～10 名...）",
+        dropSub: "自動裁切頭像雜訊並合併去重，精準提取玩家暱稱與積分",
+        dzBBadge: "步驟 B：批次上傳「領主檔案」個人名片（支援全選多張）",
         dropProfilesMain: "批次上傳多張個人資料截圖（支援全選多張）",
-        dropProfilesSub: "自動比對玩家名稱並填入對應 FID 與所在王國",
+        dropProfilesSub: "局部裁切名片資訊卡並 2.5 倍高對比放大，精準配對 FID 與王國",
         stagedTitle: "2. 確認辨識結果與自動配對 FID",
         stagedSub: "在左側步驟 B 多選上傳領主檔案即可自動填入 FID，亦可點擊單列相機圖示補掃。",
         addRow: "新增一列",
@@ -1168,7 +1168,7 @@
       const base = Number(ev.baseScore) || 1;
 
       if (stagedRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-500">Upload Step A leaderboard screenshot or click "+ Add Row" to begin.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-500">Upload Step A leaderboard screenshots or click "+ Add Row" to begin.</td></tr>`;
         return;
       }
 
@@ -1204,11 +1204,121 @@
       }).join('');
     };
 
+    // =========================================================================
+    // HIGH-PRECISION IMAGE PREPROCESSING PIPELINE (Canvas Crop + Upscale + Grayscale Contrast)
+    // =========================================================================
+    function loadImageElement(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(img);
+        };
+        img.onerror = (err) => {
+          URL.revokeObjectURL(url);
+          reject(err);
+        };
+        img.src = url;
+      });
+    }
+
+    /**
+     * Preprocesses Kingshot screenshots via offscreen HTML5 Canvas:
+     * - 'leaderboard': Crops ranking rows (y: 26%..77%, x: 34%..93%), completely removing
+     *   top header, bottom self-rank bar, rank badges, AND avatar thumbnails (which contain text noise).
+     *   Upscales 2.3x and converts dark text on gold/silver/cream cards into crisp black-on-white.
+     * - 'profile': Crops Governor Info Card text region (y: 68%..90%, x: 33%..93%), completely
+     *   removing 3D character, top/bottom buttons, and left avatar portrait.
+     *   Upscales 2.5x and inverts white text on dark teal background into sharp black-on-white.
+     */
+    async function preprocessImageForOCR(file, mode = 'leaderboard') {
+      const img = await loadImageElement(file);
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+
+      let sx, sy, sw, sh, scale, invertToDarkOnLight;
+      if (mode === 'profile') {
+        sx = Math.round(w * 0.33);
+        sy = Math.round(h * 0.68);
+        sw = Math.round(w * 0.60);
+        sh = Math.round(h * 0.22);
+        scale = 2.5;
+        invertToDarkOnLight = true; // White text on dark teal -> black text on white
+      } else {
+        // Leaderboard: x: 34%..93% skips rank icon + avatar picture, keeping only Player Name + Score!
+        // y: 26%..76% skips top tabs & bottom pinned self-rank bar!
+        sx = Math.round(w * 0.34);
+        sy = Math.round(h * 0.26);
+        sw = Math.round(w * 0.59);
+        sh = Math.round(h * 0.50);
+        scale = 2.3;
+        invertToDarkOnLight = false; // Dark brown/black text on light cards -> crisp black on white
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(sw * scale));
+      canvas.height = Math.max(1, Math.round(sh * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        // Luminance grayscale
+        let lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        if (invertToDarkOnLight) {
+          lum = 255 - lum;
+        }
+        // S-curve contrast stretch for crisp OCR edges
+        let enhanced = ((lum - 128) * 1.85) + 128;
+        enhanced = Math.max(0, Math.min(255, enhanced));
+        data[i] = enhanced;
+        data[i + 1] = enhanced;
+        data[i + 2] = enhanced;
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+      return canvas.toDataURL('image/png');
+    }
+
+    // =========================================================================
+    // FUZZY NAME NORMALIZATION & LEVENSHTEIN SIMILARITY MATCHING
+    // =========================================================================
     function normalizePlayerName(str) {
       return String(str || '')
-        .replace(/^\[[^\]]+\]/g, '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // strip accents e.g. Honório -> Honorio
+        .replace(/^\[[^\]]+\]/g, '') // strip [TAG]
         .replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '')
         .toLowerCase();
+    }
+
+    function computeNameSimilarity(a, b) {
+      if (!a || !b) return 0;
+      if (a === b) return 1;
+      if (a.includes(b) || b.includes(a)) {
+        return Math.min(a.length, b.length) / Math.max(a.length, b.length) + 0.25;
+      }
+      const m = a.length;
+      const n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      const dist = dp[m][n];
+      return 1 - dist / Math.max(m, n);
     }
 
     function extractProfileInfoFromText(text) {
@@ -1217,19 +1327,33 @@
       let kingdom = '';
       let playerName = '';
 
-      const idLineIdx = lines.findIndex(l => /\b(?:ID|FID)\s*[:：]?\s*[0-9]{6,12}/i.test(l));
+      // 1. Clean common OCR misreads of "ID :" (e.g., "1D :", "lD:", "ID ：", "I D :")
+      const idLineIdx = lines.findIndex(l => /(?:^|\b)[I1l|]\s*D\s*[:：;.\-]?\s*[0-9\s]{6,14}/i.test(l) || /\bFID\s*[:：]?\s*[0-9\s]{6,14}/i.test(l));
       if (idLineIdx !== -1) {
-        const m = lines[idLineIdx].match(/(?:ID|FID)\s*[:：]?\s*([0-9]{6,12})/i);
-        if (m) fid = m[1];
+        const digitsOnly = lines[idLineIdx].replace(/^[I1l|]\s*D/i, '').replace(/[^0-9]/g, '');
+        if (digitsOnly.length >= 6 && digitsOnly.length <= 12) {
+          fid = digitsOnly;
+        }
+        // Player name is directly above the ID line; strip trailing "..." / menu button artifacts
         if (idLineIdx > 0) {
-          playerName = lines[idLineIdx - 1].replace(/[^\w\s\[\]\-.\u4e00-\u9fa5]/g, '').trim();
+          playerName = lines[idLineIdx - 1]
+            .replace(/[\.。•·oO0]{3,}\s*$/, '')
+            .replace(/[^\w\s\[\]\-.\u00C0-\u017F\u4e00-\u9fa5]/g, '')
+            .trim();
         }
       } else {
-        const fallbackId = text.match(/\b([0-9]{8,11})\b/);
-        if (fallbackId) fid = fallbackId[1];
+        // Fallback: look for standalone 8-11 digit player ID
+        for (const l of lines) {
+          const m = l.replace(/\s+/g, '').match(/\b([0-9]{8,11})\b/);
+          if (m) {
+            fid = m[1];
+            break;
+          }
+        }
       }
 
-      const kMatch = text.match(/(?:所在王國|王国|Kingdom)\s*[:：]?\s*#?\s*([0-9]{1,5})/i);
+      // 2. Extract Kingdom # ("所在王國 : 1441" / "Kingdom : 1441")
+      const kMatch = text.match(/(?:所在王國|所在王国|王國|王国|Kingdom)\s*[:：;.\-]?\s*#?\s*([0-9]{1,5})/i);
       if (kMatch) {
         kingdom = `K${kMatch[1]}`;
       }
@@ -1237,61 +1361,94 @@
       return { playerName, fid, kingdom };
     }
 
-    window.handleLeaderboardImage = async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+    // =========================================================================
+    // STEP A: MULTI-IMAGE BATCH UPLOAD FOR HONOR RANKING LEADERBOARDS
+    // =========================================================================
+    window.handleLeaderboardImages = async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
       const box = document.getElementById('ocr-progress-box');
       const statusTxt = document.getElementById('ocr-status-text');
       const bar = document.getElementById('ocr-bar');
       const pct = document.getElementById('ocr-pct');
       box.classList.remove('hidden');
-      statusTxt.textContent = currentLang === 'en' ? 'Scanning leaderboard...' : '正在辨識榮耀榜截圖...';
 
       try {
-        const worker = await Tesseract.createWorker('eng', 1, {
-          logger: m => {
-            if (m.status === 'recognizing text') {
-              const p = Math.round(m.progress * 100);
-              bar.style.width = `${p}%`;
-              pct.textContent = `${p}%`;
-            }
-          }
-        });
-        const { data: { text } } = await worker.recognize(file);
-        await worker.terminate();
+        const worker = await Tesseract.createWorker('eng');
+        await worker.setParameters({ tessedit_pageseg_mode: '6' });
 
-        const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-        const parsed = [];
-        for (const line of lines) {
-          const scoreMatch = line.match(/([\d]{1,3}(?:,\d{3})+)/) || line.match(/([\d]{6,})/);
-          if (scoreMatch) {
-            const rawScore = Number(scoreMatch[1].replace(/,/g, ''));
-            let namePart = line.replace(scoreMatch[0], '').replace(/^[0-9\s|.\-—]+/, '').trim();
-            const rankPrefix = line.match(/^(\d{2,3})\s+/);
-            if (rankPrefix && Number(rankPrefix[1]) > 15) continue;
+        let addedOrUpdated = 0;
 
-            if (rawScore > 10000 && namePart.length >= 2) {
-              parsed.push({ playerName: namePart, score: rawScore, fid: "" });
+        for (let i = 0; i < files.length; i++) {
+          bar.style.width = `${Math.round((i / files.length) * 100)}%`;
+          pct.textContent = `${i + 1}/${files.length}`;
+          statusTxt.textContent = currentLang === 'en'
+            ? `Enhancing & scanning leaderboard ${i + 1} of ${files.length}...`
+            : `正在高對比強化並辨識第 ${i + 1} / ${files.length} 張榮耀榜...`;
+
+          const processedDataUrl = await preprocessImageForOCR(files[i], 'leaderboard');
+          const { data: { text } } = await worker.recognize(processedDataUrl);
+
+          const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+          for (const line of lines) {
+            // Match comma-formatted numbers (e.g., 1,697,500) or 6+ digit scores
+            const scoreMatch = line.match(/([\d]{1,3}(?:[,.]\d{3})+)/) || line.match(/([\d]{5,})/);
+            if (scoreMatch) {
+              const rawScore = Number(scoreMatch[1].replace(/[,.]/g, ''));
+              let namePart = line
+                .replace(scoreMatch[0], '')
+                .replace(/^[0-9\s|.\-—]+/, '')
+                .replace(/[^\w\s\[\]\-.\u00C0-\u017F\u4e00-\u9fa5]/g, '')
+                .trim();
+
+              if (rawScore >= 50000 && namePart.length >= 2) {
+                const normNew = normalizePlayerName(namePart);
+                // Deduplicate across overlapping screenshots
+                const existing = stagedRows.find(r => computeNameSimilarity(normalizePlayerName(r.playerName), normNew) >= 0.82);
+                if (existing) {
+                  if (rawScore > existing.score) existing.score = rawScore;
+                  if (namePart.includes('[') && !existing.playerName.includes('[')) existing.playerName = namePart;
+                } else {
+                  stagedRows.push({ playerName: namePart, score: rawScore, fid: "" });
+                  addedOrUpdated++;
+                }
+              }
             }
           }
         }
 
-        if (parsed.length > 0) {
-          stagedRows = parsed;
-          window.renderStagedTable();
-          showToast(currentLang === 'en' ? `Parsed ${parsed.length} leaderboard entries` : `成功辨識 ${parsed.length} 筆榮耀榜名單`, 'emerald');
+        await worker.terminate();
+        bar.style.width = '100%';
+        window.renderStagedTable();
+
+        if (addedOrUpdated > 0) {
+          showToast(
+            currentLang === 'en'
+              ? `Scanned ${files.length} leaderboard(s), extracted ${addedOrUpdated} entries!`
+              : `已掃描 ${files.length} 張排行榜，成功提取 ${addedOrUpdated} 筆名單！`,
+            'emerald'
+          );
         } else {
-          showToast(currentLang === 'en' ? 'Could not auto-detect rows. Add manually.' : '無法自動辨識名單，請手動新增', 'amber');
+          showToast(
+            currentLang === 'en'
+              ? 'No new rows detected. Check image or add manually.'
+              : '未偵測到新名單，請確認截圖或手動新增',
+            'amber'
+          );
         }
       } catch (err) {
         console.error(err);
-        showToast('OCR Error', 'rose');
+        showToast('Leaderboard OCR Error', 'rose');
       } finally {
-        box.classList.add('hidden');
+        setTimeout(() => box.classList.add('hidden'), 600);
         e.target.value = '';
       }
     };
 
+    // =========================================================================
+    // STEP B: MULTI-IMAGE BATCH UPLOAD FOR GOVERNOR PROFILE CARDS
+    // =========================================================================
     window.handleBatchProfileImages = async (e) => {
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
@@ -1309,6 +1466,7 @@
 
       try {
         const worker = await Tesseract.createWorker('eng+chi_tra');
+        await worker.setParameters({ tessedit_pageseg_mode: '6' });
         let matchedCount = 0;
 
         for (let i = 0; i < files.length; i++) {
@@ -1316,10 +1474,11 @@
           bar.style.width = `${progressPct}%`;
           pct.textContent = `${i + 1}/${files.length}`;
           statusTxt.textContent = currentLang === 'en'
-            ? `Scanning profile card ${i + 1} of ${files.length}...`
-            : `正在辨識第 ${i + 1} / ${files.length} 張領主檔案...`;
+            ? `Enhancing & scanning profile ${i + 1} of ${files.length}...`
+            : `正在高對比強化並辨識第 ${i + 1} / ${files.length} 張領主檔案...`;
 
-          const { data: { text } } = await worker.recognize(files[i]);
+          const processedDataUrl = await preprocessImageForOCR(files[i], 'profile');
+          const { data: { text } } = await worker.recognize(processedDataUrl);
           const info = extractProfileInfoFromText(text);
 
           const kInput = document.getElementById('input-kingdom');
@@ -1327,15 +1486,24 @@
             kInput.value = info.kingdom;
           }
 
-          let matchedRow = null;
+          // Smart fuzzy match using Levenshtein similarity
+          let bestMatch = null;
+          let bestScore = 0;
           if (info.fid && info.playerName) {
             const normCardName = normalizePlayerName(info.playerName);
-            matchedRow = stagedRows.find(r => {
+            for (const r of stagedRows) {
               const normRowName = normalizePlayerName(r.playerName);
-              return normRowName && normCardName && (normRowName.includes(normCardName) || normCardName.includes(normRowName));
-            });
+              const sim = computeNameSimilarity(normCardName, normRowName);
+              if (sim > bestScore) {
+                bestScore = sim;
+                bestMatch = r;
+              }
+            }
           }
 
+          let matchedRow = bestScore >= 0.62 ? bestMatch : null;
+
+          // Fallback: assign to first >3.0x row still missing a FID
           if (!matchedRow && info.fid) {
             const ev = getSelectedEventObj();
             const base = Number(ev.baseScore) || 1;
@@ -1376,6 +1544,7 @@
       }
     };
 
+    // Single Row Profile Card Scan (uses same high-precision preprocessing)
     window.triggerFidScan = (idx) => {
       activeFidScanIndex = idx;
       document.getElementById('fid-card-file').click();
@@ -1384,11 +1553,14 @@
     window.handleFidCardImage = async (e) => {
       const file = e.target.files[0];
       if (!file || activeFidScanIndex === null) return;
-      showToast(currentLang === 'en' ? 'Scanning profile card for FID...' : '正在辨識個人名片 FID...', 'amber');
+      showToast(currentLang === 'en' ? 'Enhancing & scanning profile card...' : '正在高對比強化並辨識 FID...', 'amber');
       try {
+        const processedDataUrl = await preprocessImageForOCR(file, 'profile');
         const worker = await Tesseract.createWorker('eng+chi_tra');
-        const { data: { text } } = await worker.recognize(file);
+        await worker.setParameters({ tessedit_pageseg_mode: '6' });
+        const { data: { text } } = await worker.recognize(processedDataUrl);
         await worker.terminate();
+
         const info = extractProfileInfoFromText(text);
         const kInput = document.getElementById('input-kingdom');
         if (!kInput.value.trim() && info.kingdom) kInput.value = info.kingdom;
