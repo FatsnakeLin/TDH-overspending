@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -55,9 +55,25 @@
         <button id="admin-login-btn" type="button" onclick="window.handleRoleButtonClick('admin')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-purple-300 border border-purple-500/30 transition cursor-pointer">
           <span id="admin-btn-label">Admin Login</span>
         </button>
-        <button type="button" onclick="window.toggleLanguage()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-          <span id="lang-btn-text">繁中</span>
-        </button>
+        <div class="w-32 sm:w-36">
+          <select id="langSelect" aria-label="Select Language" onchange="window.changeLanguage(this.value)" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition cursor-pointer outline-none focus:border-amber-500">
+            <option value="en">🌐 English</option>
+            <option value="de">🌐 Deutsch</option>
+            <option value="ko">🌐 한국어</option>
+            <option value="ja">🌐 日本語</option>
+            <option value="zh">🌐 繁體中文</option>
+            <option value="zh_cn">🌐 简体中文</option>
+            <option value="fr">🌐 Français</option>
+            <option value="es">🌐 Español</option>
+            <option value="pt">🌐 Português</option>
+            <option value="ar">🌐 العربية</option>
+            <option value="tr">🌐 Türkçe</option>
+            <option value="it">🌐 Italiano</option>
+            <option value="pl">🌐 Polski</option>
+            <option value="th">🌐 ไทย</option>
+            <option value="id">🌐 Bahasa Indonesia</option>
+          </select>
+        </div>
       </div>
     </div>
   </header>
@@ -247,13 +263,13 @@
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-950/80 border-b border-slate-800 text-[11px] uppercase text-slate-400">
-                    <th class="py-2.5 px-2 w-20">Alliance</th>
-                    <th class="py-2.5 px-2">Player Name</th>
-                    <th class="py-2.5 px-2">Score</th>
-                    <th class="py-2.5 px-2">Ratio</th>
-                    <th class="py-2.5 px-2">Player ID (FID)</th>
-                    <th class="py-2.5 px-2">Check</th>
-                    <th class="py-2.5 px-2 text-right">Del</th>
+                    <th id="th-stg-alliance" class="py-2.5 px-2 w-20">Alliance</th>
+                    <th id="th-stg-name" class="py-2.5 px-2">Player Name</th>
+                    <th id="th-stg-score" class="py-2.5 px-2">Score</th>
+                    <th id="th-stg-ratio" class="py-2.5 px-2">Ratio</th>
+                    <th id="th-stg-fid" class="py-2.5 px-2">Player ID (FID)</th>
+                    <th id="th-stg-check" class="py-2.5 px-2">Check</th>
+                    <th id="th-stg-del" class="py-2.5 px-2 text-right">Del</th>
                   </tr>
                 </thead>
                 <tbody id="staged-tbody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
@@ -335,10 +351,10 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-slate-950/80 border-b border-slate-800 text-[11px] uppercase text-slate-400">
-                  <th class="py-3 px-4">Event Name</th>
-                  <th class="py-3 px-4">Base Points (1.0x)</th>
-                  <th class="py-3 px-4">3.0x Red Line</th>
-                  <th class="py-3 px-4 text-right">Actions</th>
+                  <th id="th-cfg-name" class="py-3 px-4">Event Name</th>
+                  <th id="th-cfg-base" class="py-3 px-4">Base Points (1.0x)</th>
+                  <th id="th-cfg-red" class="py-3 px-4">3.0x Red Line</th>
+                  <th id="th-cfg-actions" class="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody id="events-config-tbody" class="divide-y divide-slate-800/70 text-sm"></tbody>
@@ -354,7 +370,7 @@
   <!-- Edit Event Threshold Modal -->
   <div id="edit-event-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-amber-500/40 shadow-2xl">
-      <h3 id="edit-ev-modal-title" class="text-base font-bold text-white">Edit Event Threshold // 修改活動基準</h3>
+      <h3 id="edit-ev-modal-title" class="text-base font-bold text-white">Edit Event Threshold</h3>
       <div class="space-y-3">
         <div>
           <label id="lbl-edit-ev-en" class="block text-xs font-medium text-slate-400 mb-1">Event Name (English)</label>
@@ -365,17 +381,17 @@
           <input id="edit-ev-zh" type="text" placeholder="例如：士官計畫" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
         </div>
         <div>
-          <label id="lbl-edit-ev-base" class="block text-xs font-medium text-slate-400 mb-1">Standard Base Points (1.0x Milestone)</label>
+          <label id="lbl-edit-ev-base" class="block text-xs font-medium text-slate-400 mb-1">Standard Base Points (1.0x)</label>
           <input id="edit-ev-base" type="number" oninput="window.updateEditEventPreview()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-amber-500" />
         </div>
         <div class="px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-800 flex items-center justify-between text-xs">
-          <span class="text-slate-400">3.0x Cap Red Line (三倍紅線預覽):</span>
+          <span id="lbl-edit-ev-preview" class="text-slate-400">3.0x Cap Red Line:</span>
           <span id="edit-ev-cap-preview" class="font-mono-num font-bold text-rose-400">0</span>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="window.closeEditEventModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Cancel</button>
-        <button type="button" onclick="window.saveEditedEventConfig()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer">Save Changes</button>
+        <button type="button" onclick="window.closeEditEventModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"><span class="lbl-cancel">Cancel</span></button>
+        <button type="button" onclick="window.saveEditedEventConfig()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer"><span class="lbl-save-changes">Save Changes</span></button>
       </div>
     </div>
   </div>
@@ -391,7 +407,7 @@
             <input id="edit-rec-kingdom" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white uppercase font-mono-num" />
           </div>
           <div>
-            <label id="lbl-edit-alliance" class="block text-xs font-medium text-slate-400 mb-1">Alliance Tag (Case-Sensitive)</label>
+            <label id="lbl-edit-alliance" class="block text-xs font-medium text-slate-400 mb-1">Alliance Tag</label>
             <input id="edit-rec-alliance" type="text" placeholder="e.g. vRM" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-amber-300 font-mono-num" />
           </div>
         </div>
@@ -411,37 +427,8 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="window.closeEditRecordModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 cursor-pointer">Cancel</button>
-        <button type="button" onclick="window.saveEditedRecord()" class="px-4 py-2 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 cursor-pointer">Save Changes</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Edit Event Threshold Modal -->
-  <div id="edit-event-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-amber-500/40 shadow-2xl">
-      <h3 id="edit-ev-modal-title" class="text-base font-bold text-white">Edit Event Threshold // 編輯活動基準</h3>
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Event Name (English)</label>
-          <input id="edit-ev-en" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Event Name (Traditional Chinese / 繁中名稱)</label>
-          <input id="edit-ev-zh" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Standard Base Points (1.0x 保底積分)</label>
-          <input id="edit-ev-base" type="number" oninput="window.updateEditEventPreview()" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num focus:outline-none focus:border-amber-500" />
-        </div>
-        <div class="px-3 py-2 rounded-lg bg-rose-950/30 border border-rose-500/30 flex items-center justify-between text-xs">
-          <span class="text-rose-300">3.0x Red Line (超標紅線):</span>
-          <span id="edit-ev-3x-preview" class="font-mono-num font-bold text-rose-400">0</span>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="window.closeEditEventModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 cursor-pointer">Cancel</button>
-        <button type="button" onclick="window.saveEditedEventConfig()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer">Save Changes</button>
+        <button type="button" onclick="window.closeEditRecordModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-slate-800 text-slate-200 cursor-pointer"><span class="lbl-cancel">Cancel</span></button>
+        <button type="button" onclick="window.saveEditedRecord()" class="px-4 py-2 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 cursor-pointer"><span class="lbl-save-changes">Save Changes</span></button>
       </div>
     </div>
   </div>
@@ -449,19 +436,19 @@
   <!-- First-Time Setup Modal -->
   <div id="setup-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-amber-500/50 shadow-2xl">
-      <h3 class="text-base font-bold text-white">Initial Security Setup // 首次系統密碼設定</h3>
+      <h3 id="setup-modal-title" class="text-base font-bold text-white">Initial Security Setup</h3>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-medium text-purple-300 mb-1">Admin Password (管理者密碼)</label>
+          <label id="lbl-setup-admin" class="block text-xs font-medium text-purple-300 mb-1">Admin Password</label>
           <input id="setup-admin-input" type="text" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-emerald-300 mb-1">R4 Officer Password (R4 幹部密碼)</label>
+          <label id="lbl-setup-r4" class="block text-xs font-medium text-emerald-300 mb-1">R4 Officer Password</label>
           <input id="setup-r4-input" type="text" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num" />
         </div>
         <p id="setup-error" class="hidden text-xs text-rose-400">Please enter two different passwords.</p>
       </div>
-      <button type="button" onclick="window.completeInitialSetup()" class="w-full py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 cursor-pointer">Save &amp; Initialize</button>
+      <button type="button" onclick="window.completeInitialSetup()" class="w-full py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 cursor-pointer"><span id="btn-setup-init">Save &amp; Initialize</span></button>
     </div>
   </div>
 
@@ -473,8 +460,8 @@
       <input id="login-input" type="password" autocomplete="off" onkeydown="if(event.key==='Enter') window.verifyLoginPassword()" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono-num" />
       <p id="login-error" class="hidden text-xs text-rose-400">Incorrect password.</p>
       <div class="flex justify-end gap-2">
-        <button type="button" onclick="window.closeLoginModal()" class="px-4 py-2 rounded-lg text-xs text-slate-400 cursor-pointer">Cancel</button>
-        <button id="login-submit-btn" type="button" onclick="window.verifyLoginPassword()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer">Unlock</button>
+        <button type="button" onclick="window.closeLoginModal()" class="px-4 py-2 rounded-lg text-xs text-slate-400 cursor-pointer"><span class="lbl-cancel">Cancel</span></button>
+        <button id="login-submit-btn" type="button" onclick="window.verifyLoginPassword()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer"><span id="btn-unlock">Unlock</span></button>
       </div>
     </div>
   </div>
@@ -482,11 +469,11 @@
   <!-- Delete Confirm Modal -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 border-rose-500/40 shadow-2xl">
-      <h3 class="text-base font-bold text-white">Confirm Permanent Deletion</h3>
+      <h3 id="confirm-del-title" class="text-base font-bold text-white">Confirm Permanent Deletion</h3>
       <div id="confirm-target-box" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 font-mono-num text-xs text-rose-300"></div>
       <div class="flex justify-end gap-2">
-        <button type="button" onclick="window.closeConfirmModal()" class="px-4 py-2 rounded-lg text-xs bg-slate-800 text-slate-200 cursor-pointer">Cancel</button>
-        <button type="button" onclick="window.executeConfirmedDelete()" class="px-4 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white cursor-pointer">Confirm Delete</button>
+        <button type="button" onclick="window.closeConfirmModal()" class="px-4 py-2 rounded-lg text-xs bg-slate-800 text-slate-200 cursor-pointer"><span class="lbl-cancel">Cancel</span></button>
+        <button type="button" onclick="window.executeConfirmedDelete()" class="px-4 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white cursor-pointer"><span id="btn-confirm-del">Confirm Delete</span></button>
       </div>
     </div>
   </div>
@@ -518,7 +505,7 @@
     const db = getFirestore(app);
     const authDocRef = doc(db, 'system_settings', 'auth');
 
-    let currentLang = localStorage.getItem('tdh_lang') || 'en';
+    let currentLang = localStorage.getItem('tdh_ui_lang_v1') || localStorage.getItem('tdh_lang') || 'en';
     let userRole = sessionStorage.getItem('tdh_user_role') || 'none';
     let loginTargetMode = 'r4';
     let cloudAuth = { adminPassword: '', r4Password: '', initialized: false };
@@ -539,7 +526,8 @@
 
     const I18N = {
       en: {
-        langBtn: "繁中",
+        syncSynced: "Cloud Synced",
+        syncError: "Sync Error",
         subtitle: "Kingshot Cross-Kingdom Event Cap & Transfer Intel",
         r4BtnLocked: "R4 Login",
         r4BtnActive: "R4 Active (Logout)",
@@ -554,6 +542,7 @@
         navThresholds: "Event Thresholds & Admin",
         mergeDups: "Merge Duplicates",
         exportCsv: "Export CSV",
+        searchPlaceholder: "Search Player Name, FID, Alliance Tag, or Kingdom...",
         allKingdoms: "All Kingdoms",
         allEvents: "All Events",
         violationsOnly: "Violations Only (>3.0x)",
@@ -565,12 +554,368 @@
         thRatio: "Cap Ratio (3.0x Max)",
         thStatus: "Status",
         thActions: "Actions",
+        emptyWatchlist: "No records match your current filter.",
         statusViolation: "VIOLATION",
         statusCompliant: "COMPLIANT",
+        noAlliance: "No Alliance",
+        checkName: "Check Name",
+        missingId: "Missing ID",
+        noId: "No ID",
+        uploadTitle: "1. Batch Upload Screenshots",
+        btnLoadSample: "Load Sample",
+        lblKingdomInput: "Kingdom # (Auto-detected)",
+        lblEventSelect: "Event Type",
+        lblDateInput: "Event Date",
+        lblReporterInput: "Submitted By",
+        dzABadge: "Step A: Honor Ranking Screenshots (Multi-Select)",
+        dzAMain: "Batch Upload Leaderboard Screenshots",
+        dzASub: "Preserves [Alliance] case & merges duplicate rows",
+        dzBBadge: "Step B: Governor Profile Cards (Multi-Select)",
+        dzBMain: "Batch Upload Profile Screenshots (Multi-Select)",
+        dzBSub: "Auto-matches Name/Alliance → Player ID & Kingdom",
+        batchLogTitle: "Scan Results:",
+        needsReview: "Needs Review",
+        stagedTitle: "2. Verify Parsed Entries & Auto-Matched IDs",
+        stagedSub: "Flagged rows indicate low OCR confidence or missing ID. Edit before saving.",
+        btnAddRow: "Add Row",
+        thStgAlliance: "Alliance",
+        thStgName: "Player Name",
+        thStgScore: "Score",
+        thStgRatio: "Ratio",
+        thStgFid: "Player ID (FID)",
+        thStgCheck: "Check",
+        thStgDel: "Del",
+        emptyStaged: "Upload Step A screenshots or click \"+ Add Row\" to begin.",
+        btnClearStaged: "Clear All",
+        btnSaveCloud: "Save to Cloud Watchlist",
+        bannerLockTitle: "R4 / Admin Lock Active",
+        bannerLockDesc: "Log in as R4 or Admin to edit thresholds, edit/delete watchlist records, or change passwords.",
+        pwdPanelTitle: "Security & Password Management",
+        lblEditAdminPwd: "Admin Password",
+        lblEditR4Pwd: "R4 Password",
+        btnSavePwds: "Update Cloud Passwords",
+        addEventTitle: "Add New Event Threshold",
+        lblNewEvEn: "Event Name (English)",
+        lblNewEvZh: "Event Name (Traditional Chinese)",
+        lblNewEvBase: "Standard Base Points (1.0x)",
+        btnCreateEvent: "+ Add Event to Cloud",
+        manageEventsTitle: "Active Event Base Thresholds",
+        thCfgName: "Event Name",
+        thCfgBase: "Base Points (1.0x)",
+        thCfgRed: "3.0x Red Line",
+        editEvModalTitle: "Edit Event Threshold",
+        lblEditEvPreview: "3.0x Cap Red Line:",
+        editModalTitle: "Edit Watchlist Record",
+        lblEditKingdom: "Kingdom #",
+        lblEditAlliance: "Alliance Tag",
+        lblEditName: "Player Name",
+        lblEditFid: "Player ID (FID)",
+        lblEditScore: "Actual Score",
+        setupModalTitle: "Initial Security Setup",
+        btnSetupInit: "Save & Initialize",
+        loginModalDesc: "Enter password",
+        loginError: "Incorrect password.",
+        btnUnlock: "Unlock",
+        confirmDelTitle: "Confirm Permanent Deletion",
+        btnConfirmDel: "Confirm Delete",
+        cancel: "Cancel",
+        saveChanges: "Save Changes",
         r4RequiredToast: "R4 or Admin login required."
       },
+      de: {
+        syncSynced: "Synchronisiert",
+        syncError: "Sync-Fehler",
+        subtitle: "Kingshot Königreich-Event-Limit & Transfer-Überwachung",
+        r4BtnLocked: "R4 Login",
+        r4BtnActive: "R4 Aktiv (Abmelden)",
+        adminBtnLocked: "Admin Login",
+        adminBtnActive: "Admin Aktiv (Abmelden)",
+        kpi1Label: "Überwachte Königreiche",
+        kpi2Label: "Erfasste Einträge",
+        kpi3Label: "Limit-Verstöße (>3.0x)",
+        kpi4Label: "Höchster Multiplikator",
+        navWatchlist: "Transfer-Beobachtungsliste",
+        navUpload: "Upload & Analyse",
+        navThresholds: "Event-Limits & Admin",
+        mergeDups: "Duplikate zusammenführen",
+        exportCsv: "CSV exportieren",
+        searchPlaceholder: "Spielername, FID, Allianz-Tag oder Königreich suchen...",
+        allKingdoms: "Alle Königreiche",
+        allEvents: "Alle Events",
+        violationsOnly: "Nur Verstöße (>3.0x)",
+        thKingdom: "Königreich",
+        thPlayer: "Allianz & Spieler",
+        thFid: "Spieler-ID (FID)",
+        thEvent: "Event",
+        thScore: "Punkte / Basis",
+        thRatio: "Limit-Faktor (Max 3.0x)",
+        thStatus: "Status",
+        thActions: "Aktionen",
+        emptyWatchlist: "Keine Einträge für den aktuellen Filter gefunden.",
+        statusViolation: "VERSTOSS",
+        statusCompliant: "KONFORM",
+        noAlliance: "Keine Allianz",
+        checkName: "Name prüfen",
+        missingId: "ID fehlt",
+        noId: "Keine ID",
+        uploadTitle: "1. Screenshots stapelweise hochladen",
+        btnLoadSample: "Beispiel laden",
+        lblKingdomInput: "Königreich # (Auto-Erkennung)",
+        lblEventSelect: "Event-Typ",
+        lblDateInput: "Event-Datum",
+        lblReporterInput: "Eingereicht von",
+        dzABadge: "Schritt A: Ranglisten-Screenshots (Mehrfachauswahl)",
+        dzAMain: "Ranglisten-Screenshots hochladen",
+        dzASub: "Erhält [Allianz]-Schreibweise & führt Duplikate zusammen",
+        dzBBadge: "Schritt B: Gouverneurs-Profilkarten (Mehrfachauswahl)",
+        dzBMain: "Profil-Screenshots hochladen (Mehrfachauswahl)",
+        dzBSub: "Ordnet Name/Allianz automatisch Spieler-ID & Königreich zu",
+        batchLogTitle: "Scan-Ergebnisse:",
+        needsReview: "Prüfung nötig",
+        stagedTitle: "2. Erkannte Einträge & IDs prüfen",
+        stagedSub: "Markierte Zeilen haben niedrige OCR-Genauigkeit oder fehlende ID.",
+        btnAddRow: "Zeile hinzufügen",
+        thStgAlliance: "Allianz",
+        thStgName: "Spielername",
+        thStgScore: "Punkte",
+        thStgRatio: "Faktor",
+        thStgFid: "Spieler-ID (FID)",
+        thStgCheck: "Prüfung",
+        thStgDel: "Lösch.",
+        emptyStaged: "Lade Schritt-A-Screenshots hoch oder klicke auf \"+ Zeile hinzufügen\".",
+        btnClearStaged: "Alle löschen",
+        btnSaveCloud: "In Cloud-Liste speichern",
+        bannerLockTitle: "R4 / Admin-Sperre aktiv",
+        bannerLockDesc: "Als R4 oder Admin anmelden, um Limits zu bearbeiten oder Einträge zu löschen.",
+        pwdPanelTitle: "Sicherheit & Passwortverwaltung",
+        lblEditAdminPwd: "Admin-Passwort",
+        lblEditR4Pwd: "R4-Passwort",
+        btnSavePwds: "Cloud-Passwörter aktualisieren",
+        addEventTitle: "Neues Event-Limit hinzufügen",
+        lblNewEvEn: "Event-Name (Englisch)",
+        lblNewEvZh: "Event-Name (Trad. Chinesisch)",
+        lblNewEvBase: "Standard-Basispunkte (1.0x)",
+        btnCreateEvent: "+ Event zur Cloud hinzufügen",
+        manageEventsTitle: "Aktive Event-Basiswerte",
+        thCfgName: "Event-Name",
+        thCfgBase: "Basispunkte (1.0x)",
+        thCfgRed: "3.0x Rote Linie",
+        editEvModalTitle: "Event-Limit bearbeiten",
+        lblEditEvPreview: "3.0x Limit-Grenze:",
+        editModalTitle: "Eintrag bearbeiten",
+        lblEditKingdom: "Königreich #",
+        lblEditAlliance: "Allianz-Tag",
+        lblEditName: "Spielername",
+        lblEditFid: "Spieler-ID (FID)",
+        lblEditScore: "Tatsächliche Punkte",
+        setupModalTitle: "Ersteinrichtung Sicherheit",
+        btnSetupInit: "Speichern & Initialisieren",
+        loginModalDesc: "Passwort eingeben",
+        loginError: "Falsches Passwort.",
+        btnUnlock: "Entsperren",
+        confirmDelTitle: "Dauerhaftes Löschen bestätigen",
+        btnConfirmDel: "Löschen bestätigen",
+        cancel: "Abbrechen",
+        saveChanges: "Änderungen speichern",
+        r4RequiredToast: "R4- oder Admin-Anmeldung erforderlich."
+      },
+      ko: {
+        syncSynced: "클라우드 동기화됨",
+        syncError: "동기화 오류",
+        subtitle: "Kingshot 왕국 간 소규모 이벤트 점수 제한 및 이민 심사 시스템",
+        r4BtnLocked: "R4 로그인",
+        r4BtnActive: "R4 활성 (로그아웃)",
+        adminBtnLocked: "관리자 로그인",
+        adminBtnActive: "관리자 활성 (로그아웃)",
+        kpi1Label: "추적 중인 왕국",
+        kpi2Label: "등록된 기록 수",
+        kpi3Label: "초과 위반자 (>3.0x)",
+        kpi4Label: "최고 초과 배수",
+        navWatchlist: "이민 심사 명단",
+        navUpload: "업로드 및 스캔",
+        navThresholds: "이벤트 기준 및 관리자",
+        mergeDups: "중복 데이터 병합",
+        exportCsv: "CSV 내보내기",
+        searchPlaceholder: "플레이어 이름, FID, 연맹 태그 또는 왕국 검색...",
+        allKingdoms: "전체 왕국",
+        allEvents: "전체 이벤트",
+        violationsOnly: "위반자만 보기 (>3.0x)",
+        thKingdom: "왕국",
+        thPlayer: "연맹 및 플레이어",
+        thFid: "플레이어 ID (FID)",
+        thEvent: "이벤트",
+        thScore: "실제 점수 / 기준",
+        thRatio: "초과 배수 (최대 3.0x)",
+        thStatus: "상태",
+        thActions: "작업",
+        emptyWatchlist: "현재 필터와 일치하는 기록이 없습니다.",
+        statusViolation: "규정 위반",
+        statusCompliant: "정상 준수",
+        noAlliance: "연맹 없음",
+        checkName: "이름 확인",
+        missingId: "ID 누락",
+        noId: "ID 없음",
+        uploadTitle: "1. 스크린샷 일괄 업로드",
+        btnLoadSample: "샘플 불러오기",
+        lblKingdomInput: "왕국 번호 (자동 감지)",
+        lblEventSelect: "이벤트 종류",
+        lblDateInput: "이벤트 날짜",
+        lblReporterInput: "제출자",
+        dzABadge: "단계 A: 명예 순위 스크린샷 (다중 선택)",
+        dzAMain: "순위표 스크린샷 일괄 업로드",
+        dzASub: "[연맹] 대소문자 유지 및 중복 행 자동 병합",
+        dzBBadge: "단계 B: 영주 프로필 카드 (다중 선택)",
+        dzBMain: "프로필 스크린샷 일괄 업로드 (다중 선택)",
+        dzBSub: "이름/연맹 자동 매칭 → 플레이어 ID 및 왕국 추출",
+        batchLogTitle: "스캔 결과:",
+        needsReview: "확인 필요",
+        stagedTitle: "2. 인식된 항목 및 매칭된 ID 확인",
+        stagedSub: "표시된 행은 OCR 인식률이 낮거나 ID가 누락된 항목입니다. 저장 전 수정하세요.",
+        btnAddRow: "행 추가",
+        thStgAlliance: "연맹",
+        thStgName: "플레이어 이름",
+        thStgScore: "점수",
+        thStgRatio: "배수",
+        thStgFid: "플레이어 ID (FID)",
+        thStgCheck: "확인",
+        thStgDel: "삭제",
+        emptyStaged: "단계 A 스크린샷을 업로드하거나 \"+ 행 추가\"를 클릭하세요.",
+        btnClearStaged: "전체 지우기",
+        btnSaveCloud: "클라우드 명단에 저장",
+        bannerLockTitle: "R4 / 관리자 잠금 활성화됨",
+        bannerLockDesc: "기준 수정, 기록 편집/삭제 또는 비밀번호 변경을 위해 R4 또는 관리자로 로그인하세요.",
+        pwdPanelTitle: "보안 및 비밀번호 관리",
+        lblEditAdminPwd: "관리자 비밀번호",
+        lblEditR4Pwd: "R4 비밀번호",
+        btnSavePwds: "클라우드 비밀번호 업데이트",
+        addEventTitle: "새 이벤트 기준 추가",
+        lblNewEvEn: "이벤트 이름 (영어)",
+        lblNewEvZh: "이벤트 이름 (번체 중국어)",
+        lblNewEvBase: "기본 기준 점수 (1.0x)",
+        btnCreateEvent: "+ 클라우드에 이벤트 추가",
+        manageEventsTitle: "활성 이벤트 기본 기준",
+        thCfgName: "이벤트 이름",
+        thCfgBase: "기준 점수 (1.0x)",
+        thCfgRed: "3.0x 제한선",
+        editEvModalTitle: "이벤트 기준 수정",
+        lblEditEvPreview: "3.0x 초과 제한선:",
+        editModalTitle: "심사 기록 수정",
+        lblEditKingdom: "왕국 번호",
+        lblEditAlliance: "연맹 태그",
+        lblEditName: "플레이어 이름",
+        lblEditFid: "플레이어 ID (FID)",
+        lblEditScore: "실제 점수",
+        setupModalTitle: "초기 보안 설정",
+        btnSetupInit: "저장 및 초기화",
+        loginModalDesc: "비밀번호 입력",
+        loginError: "비밀번호가 올바르지 않습니다.",
+        btnUnlock: "잠금 해제",
+        confirmDelTitle: "영구 삭제 확인",
+        btnConfirmDel: "삭제 확인",
+        cancel: "취소",
+        saveChanges: "변경 사항 저장",
+        r4RequiredToast: "R4 또는 관리자 로그인이 필요합니다."
+      },
+      ja: {
+        syncSynced: "クラウド同期済",
+        syncError: "同期エラー",
+        subtitle: "Kingshot クロスキングダム・イベント上限＆移民審査システム",
+        r4BtnLocked: "R4 ログイン",
+        r4BtnActive: "R4 有効 (ログアウト)",
+        adminBtnLocked: "管理者ログイン",
+        adminBtnActive: "管理者有効 (ログアウト)",
+        kpi1Label: "追跡中の王国数",
+        kpi2Label: "登録データ数",
+        kpi3Label: "上限違反者 (>3.0x)",
+        kpi4Label: "最高超過倍率",
+        navWatchlist: "移民審査リスト",
+        navUpload: "アップロード＆解析",
+        navThresholds: "イベント基準＆管理者",
+        mergeDups: "重複データを統合",
+        exportCsv: "CSV出力",
+        searchPlaceholder: "プレイヤー名、FID、同盟タグ、王国番号を検索...",
+        allKingdoms: "すべての王国",
+        allEvents: "すべてのイベント",
+        violationsOnly: "違反者のみ表示 (>3.0x)",
+        thKingdom: "王国",
+        thPlayer: "同盟＆プレイヤー",
+        thFid: "プレイヤーID (FID)",
+        thEvent: "イベント",
+        thScore: "実績スコア / 基準",
+        thRatio: "超過倍率 (上限 3.0x)",
+        thStatus: "ステータス",
+        thActions: "操作",
+        emptyWatchlist: "現在のフィルターに一致する記録はありません。",
+        statusViolation: "上限違反",
+        statusCompliant: "基準内",
+        noAlliance: "同盟なし",
+        checkName: "名前確認",
+        missingId: "ID未入力",
+        noId: "IDなし",
+        uploadTitle: "1. スクリーンショット一括アップロード",
+        btnLoadSample: "サンプル読込",
+        lblKingdomInput: "王国番号 (自動検出)",
+        lblEventSelect: "イベント種類",
+        lblDateInput: "イベント日付",
+        lblReporterInput: "提出者",
+        dzABadge: "ステップA: ランキング画面スクショ (複数選択可)",
+        dzAMain: "ランキングスクショを一括アップロード",
+        dzASub: "[同盟]の大文字小文字を保持し重複行を自動統合",
+        dzBBadge: "ステップB: 領主プロフィールカード (複数選択可)",
+        dzBMain: "プロフィールスクショを一括アップロード (複数選択可)",
+        dzBSub: "名前/同盟を自動照合 → プレイヤーID＆王国を取得",
+        batchLogTitle: "スキャン結果:",
+        needsReview: "要確認",
+        stagedTitle: "2. 解析データと照合済みIDの確認",
+        stagedSub: "警告行はOCR認識率が低いかIDが未入力です。保存前に修正してください。",
+        btnAddRow: "行を追加",
+        thStgAlliance: "同盟",
+        thStgName: "プレイヤー名",
+        thStgScore: "スコア",
+        thStgRatio: "倍率",
+        thStgFid: "プレイヤーID (FID)",
+        thStgCheck: "確認",
+        thStgDel: "削除",
+        emptyStaged: "ステップAのスクショをアップロードするか「+ 行を追加」をクリックしてください。",
+        btnClearStaged: "すべてクリア",
+        btnSaveCloud: "クラウド監視リストに保存",
+        bannerLockTitle: "R4 / 管理者ロック有効",
+        bannerLockDesc: "基準の編集、記録の編集/削除、パスワード変更にはR4または管理者ログインが必要です。",
+        pwdPanelTitle: "セキュリティ＆パスワード管理",
+        lblEditAdminPwd: "管理者パスワード",
+        lblEditR4Pwd: "R4 パスワード",
+        btnSavePwds: "クラウドパスワードを更新",
+        addEventTitle: "新規イベント基準を追加",
+        lblNewEvEn: "イベント名 (英語)",
+        lblNewEvZh: "イベント名 (繁体字中国語)",
+        lblNewEvBase: "基準ポイント (1.0x)",
+        btnCreateEvent: "+ イベントをクラウドに追加",
+        manageEventsTitle: "有効なイベント基準値",
+        thCfgName: "イベント名",
+        thCfgBase: "基準ポイント (1.0x)",
+        thCfgRed: "3.0x レッドライン",
+        editEvModalTitle: "イベント基準を編集",
+        lblEditEvPreview: "3.0x 上限ライン:",
+        editModalTitle: "審査記録を編集",
+        lblEditKingdom: "王国番号",
+        lblEditAlliance: "同盟タグ",
+        lblEditName: "プレイヤー名",
+        lblEditFid: "プレイヤーID (FID)",
+        lblEditScore: "実績スコア",
+        setupModalTitle: "初期セキュリティ設定",
+        btnSetupInit: "保存して初期化",
+        loginModalDesc: "パスワードを入力",
+        loginError: "パスワードが正しくありません。",
+        btnUnlock: "ロック解除",
+        confirmDelTitle: "完全削除の確認",
+        btnConfirmDel: "削除を確定",
+        cancel: "キャンセル",
+        saveChanges: "変更を保存",
+        r4RequiredToast: "R4または管理者ログインが必要です。"
+      },
       zh: {
-        langBtn: "EN",
+        syncSynced: "雲端已連線",
+        syncError: "同步錯誤",
         subtitle: "Kingshot 跨王國活動控分與移民審查情報系統",
         r4BtnLocked: "R4 登入",
         r4BtnActive: "R4 已登入 (登出)",
@@ -585,6 +930,7 @@
         navThresholds: "R4 活動基準與管理者",
         mergeDups: "一鍵合併重複資料",
         exportCsv: "匯出 CSV",
+        searchPlaceholder: "搜尋玩家名稱、FID、聯盟標籤或王國編號...",
         allKingdoms: "全部王國",
         allEvents: "全部活動",
         violationsOnly: "僅顯示超標名單 (>3.0x)",
@@ -596,11 +942,1049 @@
         thRatio: "超標倍數 (上限 3.0x)",
         thStatus: "合規狀態",
         thActions: "操作",
+        emptyWatchlist: "目前篩選條件下沒有符合的紀錄。",
         statusViolation: "超標違規",
         statusCompliant: "符合控分",
+        noAlliance: "暫無聯盟",
+        checkName: "疑誤判",
+        missingId: "需補 ID",
+        noId: "未填 ID",
+        uploadTitle: "1. 批次上傳活動截圖",
+        btnLoadSample: "載入範例",
+        lblKingdomInput: "王國編號 (自動偵測)",
+        lblEventSelect: "活動類型",
+        lblDateInput: "活動日期",
+        lblReporterInput: "回報者",
+        dzABadge: "步驟 A：活動積分排行榜截圖（可多選）",
+        dzAMain: "批次上傳排行榜截圖",
+        dzASub: "保留 [聯盟] 大小寫並自動合併重複列",
+        dzBBadge: "步驟 B：領主個人名片截圖（可多選）",
+        dzBMain: "批次上傳個人名片截圖（可多選）",
+        dzBSub: "自動比對名稱/聯盟 → 填入玩家 ID 與王國",
+        batchLogTitle: "掃描配對結果：",
+        needsReview: "待確認",
+        stagedTitle: "2. 確認解析名單與自動配對 ID",
+        stagedSub: "標記列代表 OCR 信心度較低或缺少 ID，儲存前請確認修改。",
+        btnAddRow: "新增一列",
+        thStgAlliance: "聯盟",
+        thStgName: "玩家名稱",
+        thStgScore: "實際積分",
+        thStgRatio: "倍數",
+        thStgFid: "玩家 ID (FID)",
+        thStgCheck: "檢查",
+        thStgDel: "刪除",
+        emptyStaged: "請上傳步驟 A 排行榜截圖，或點擊「+ 新增一列」開始。",
+        btnClearStaged: "全部清空",
+        btnSaveCloud: "儲存至雲端審查名單",
+        bannerLockTitle: "R4 / 管理者鎖定中",
+        bannerLockDesc: "請登入 R4 或管理者權限以修改活動基準、編輯/刪除名單或變更密碼。",
+        pwdPanelTitle: "安全與密碼管理",
+        lblEditAdminPwd: "管理者密碼",
+        lblEditR4Pwd: "R4 幹部密碼",
+        btnSavePwds: "更新雲端密碼",
+        addEventTitle: "新增活動保底基準",
+        lblNewEvEn: "活動名稱 (英文)",
+        lblNewEvZh: "活動名稱 (繁體中文)",
+        lblNewEvBase: "標準保底積分 (1.0x)",
+        btnCreateEvent: "+ 新增活動至雲端",
+        manageEventsTitle: "目前啟用之活動基準",
+        thCfgName: "活動名稱",
+        thCfgBase: "保底積分 (1.0x)",
+        thCfgRed: "3.0x 超標紅線",
+        editEvModalTitle: "修改活動基準",
+        lblEditEvPreview: "3.0x 超標紅線預覽：",
+        editModalTitle: "編輯審查名單紀錄",
+        lblEditKingdom: "王國編號",
+        lblEditAlliance: "聯盟標籤",
+        lblEditName: "玩家名稱",
+        lblEditFid: "玩家 ID (FID)",
+        lblEditScore: "實際積分",
+        setupModalTitle: "首次系統安全密碼設定",
+        btnSetupInit: "儲存並初始化",
+        loginModalDesc: "請輸入權限密碼",
+        loginError: "密碼錯誤。",
+        btnUnlock: "解鎖",
+        confirmDelTitle: "確認永久刪除",
+        btnConfirmDel: "確認刪除",
+        cancel: "取消",
+        saveChanges: "儲存變更",
         r4RequiredToast: "此操作需要登入 R4 或管理者權限。"
+      },
+      zh_cn: {
+        syncSynced: "云端已连接",
+        syncError: "同步错误",
+        subtitle: "Kingshot 跨王国活动控分与移民审查情报系统",
+        r4BtnLocked: "R4 登录",
+        r4BtnActive: "R4 已登录 (退出)",
+        adminBtnLocked: "管理员登录",
+        adminBtnActive: "管理员已登录 (退出)",
+        kpi1Label: "已追踪王国数",
+        kpi2Label: "累计登录条数",
+        kpi3Label: "超标违规名单 (>3.0x)",
+        kpi4Label: "最高超标倍数",
+        navWatchlist: "移民审查名单",
+        navUpload: "上传与截图解析",
+        navThresholds: "R4 活动基准与管理员",
+        mergeDups: "一键合并重复数据",
+        exportCsv: "导出 CSV",
+        searchPlaceholder: "搜索玩家名称、FID、联盟标签或王国编号...",
+        allKingdoms: "全部王国",
+        allEvents: "全部活动",
+        violationsOnly: "仅显示超标名单 (>3.0x)",
+        thKingdom: "王国",
+        thPlayer: "所属联盟与玩家",
+        thFid: "玩家 ID (FID)",
+        thEvent: "活动名称",
+        thScore: "实际积分 / 保底基准",
+        thRatio: "超标倍数 (上限 3.0x)",
+        thStatus: "合规状态",
+        thActions: "操作",
+        emptyWatchlist: "当前筛选条件下没有符合的记录。",
+        statusViolation: "超标违规",
+        statusCompliant: "符合控分",
+        noAlliance: "暂无联盟",
+        checkName: "疑误判",
+        missingId: "需补 ID",
+        noId: "未填 ID",
+        uploadTitle: "1. 批量上传活动截图",
+        btnLoadSample: "载入示例",
+        lblKingdomInput: "王国编号 (自动检测)",
+        lblEventSelect: "活动类型",
+        lblDateInput: "活动日期",
+        lblReporterInput: "回报者",
+        dzABadge: "步骤 A：活动积分排行榜截图（可多选）",
+        dzAMain: "批量上传排行榜截图",
+        dzASub: "保留 [联盟] 大小写并自动合并重复行",
+        dzBBadge: "步骤 B：领主个人名片截图（可多选）",
+        dzBMain: "批量上传个人名片截图（可多选）",
+        dzBSub: "自动比对名称/联盟 → 填入玩家 ID 与王国",
+        batchLogTitle: "扫描配对结果：",
+        needsReview: "待确认",
+        stagedTitle: "2. 确认解析名单与自动配对 ID",
+        stagedSub: "标记行代表 OCR 置信度较低或缺少 ID，保存前请确认修改。",
+        btnAddRow: "新增一行",
+        thStgAlliance: "联盟",
+        thStgName: "玩家名称",
+        thStgScore: "实际积分",
+        thStgRatio: "倍数",
+        thStgFid: "玩家 ID (FID)",
+        thStgCheck: "检查",
+        thStgDel: "删除",
+        emptyStaged: "请上传步骤 A 排行榜截图，或点击“+ 新增一行”开始。",
+        btnClearStaged: "全部清空",
+        btnSaveCloud: "保存至云端审查名单",
+        bannerLockTitle: "R4 / 管理员锁定中",
+        bannerLockDesc: "请登录 R4 或管理员权限以修改活动基准、编辑/删除名单或变更密码。",
+        pwdPanelTitle: "安全与密码管理",
+        lblEditAdminPwd: "管理员密码",
+        lblEditR4Pwd: "R4 干部密码",
+        btnSavePwds: "更新云端密码",
+        addEventTitle: "新增活动保底基准",
+        lblNewEvEn: "活动名称 (英文)",
+        lblNewEvZh: "活动名称 (中文)",
+        lblNewEvBase: "标准保底积分 (1.0x)",
+        btnCreateEvent: "+ 新增活动至云端",
+        manageEventsTitle: "当前启用之活动基准",
+        thCfgName: "活动名称",
+        thCfgBase: "保底积分 (1.0x)",
+        thCfgRed: "3.0x 超标红线",
+        editEvModalTitle: "修改活动基准",
+        lblEditEvPreview: "3.0x 超标红线预览：",
+        editModalTitle: "编辑审查名单记录",
+        lblEditKingdom: "王国编号",
+        lblEditAlliance: "联盟标签",
+        lblEditName: "玩家名称",
+        lblEditFid: "玩家 ID (FID)",
+        lblEditScore: "实际积分",
+        setupModalTitle: "首次系统安全密码设置",
+        btnSetupInit: "保存并初始化",
+        loginModalDesc: "请输入权限密码",
+        loginError: "密码错误。",
+        btnUnlock: "解锁",
+        confirmDelTitle: "确认永久删除",
+        btnConfirmDel: "确认删除",
+        cancel: "取消",
+        saveChanges: "保存变更",
+        r4RequiredToast: "此操作需要登录 R4 或管理员权限。"
+      },
+      fr: {
+        syncSynced: "Synchronisé",
+        syncError: "Erreur Sync",
+        subtitle: "Surveillance des Plafonds d'Événements & Transferts Kingshot",
+        r4BtnLocked: "Connexion R4",
+        r4BtnActive: "R4 Actif (Déconnexion)",
+        adminBtnLocked: "Connexion Admin",
+        adminBtnActive: "Admin Actif (Déconnexion)",
+        kpi1Label: "Royaumes Suivis",
+        kpi2Label: "Entrées Enregistrées",
+        kpi3Label: "Infractions (>3.0x)",
+        kpi4Label: "Ratio Max Enregistré",
+        navWatchlist: "Liste de Surveillance",
+        navUpload: "Import & Analyse",
+        navThresholds: "Seuils & Admin",
+        mergeDups: "Fusionner Doublons",
+        exportCsv: "Exporter CSV",
+        searchPlaceholder: "Rechercher Joueur, FID, Tag d'Alliance ou Royaume...",
+        allKingdoms: "Tous les Royaumes",
+        allEvents: "Tous les Événements",
+        violationsOnly: "Infractions Uniquement (>3.0x)",
+        thKingdom: "Royaume",
+        thPlayer: "Alliance & Joueur",
+        thFid: "ID Joueur (FID)",
+        thEvent: "Événement",
+        thScore: "Score / Base",
+        thRatio: "Ratio (Max 3.0x)",
+        thStatus: "Statut",
+        thActions: "Actions",
+        emptyWatchlist: "Aucun enregistrement ne correspond à votre filtre.",
+        statusViolation: "INFRACTION",
+        statusCompliant: "CONFORME",
+        noAlliance: "Sans Alliance",
+        checkName: "Vérifier Nom",
+        missingId: "ID Manquant",
+        noId: "Sans ID",
+        uploadTitle: "1. Importation par Lot de Captures",
+        btnLoadSample: "Charger Exemple",
+        lblKingdomInput: "Royaume # (Auto-détecté)",
+        lblEventSelect: "Type d'Événement",
+        lblDateInput: "Date de l'Événement",
+        lblReporterInput: "Soumis par",
+        dzABadge: "Étape A : Captures du Classement (Sélection Multiple)",
+        dzAMain: "Importer les Captures du Classement",
+        dzASub: "Conserve la casse [Alliance] et fusionne les doublons",
+        dzBBadge: "Étape B : Cartes de Profil Gouverneur (Sélection Multiple)",
+        dzBMain: "Importer les Captures de Profil (Sélection Multiple)",
+        dzBSub: "Associe automatiquement Nom/Alliance → ID Joueur & Royaume",
+        batchLogTitle: "Résultats du Scan :",
+        needsReview: "À Vérifier",
+        stagedTitle: "2. Vérifier les Entrées & IDs Associés",
+        stagedSub: "Les lignes signalées indiquent une faible confiance OCR ou un ID manquant.",
+        btnAddRow: "Ajouter Ligne",
+        thStgAlliance: "Alliance",
+        thStgName: "Nom du Joueur",
+        thStgScore: "Score",
+        thStgRatio: "Ratio",
+        thStgFid: "ID Joueur (FID)",
+        thStgCheck: "Vérif.",
+        thStgDel: "Suppr.",
+        emptyStaged: "Importez des captures de l'Étape A ou cliquez sur « + Ajouter Ligne ».",
+        btnClearStaged: "Tout Effacer",
+        btnSaveCloud: "Enregistrer dans le Cloud",
+        bannerLockTitle: "Verrouillage R4 / Admin Actif",
+        bannerLockDesc: "Connectez-vous en tant que R4 ou Admin pour modifier les seuils ou supprimer des entrées.",
+        pwdPanelTitle: "Sécurité & Gestion des Mots de Passe",
+        lblEditAdminPwd: "Mot de passe Admin",
+        lblEditR4Pwd: "Mot de passe R4",
+        btnSavePwds: "Mettre à jour les mots de passe",
+        addEventTitle: "Ajouter un Seuil d'Événement",
+        lblNewEvEn: "Nom de l'Événement (Anglais)",
+        lblNewEvZh: "Nom de l'Événement (Chinois Trad.)",
+        lblNewEvBase: "Points de Base Standard (1.0x)",
+        btnCreateEvent: "+ Ajouter au Cloud",
+        manageEventsTitle: "Seuils de Base Actifs",
+        thCfgName: "Nom de l'Événement",
+        thCfgBase: "Points de Base (1.0x)",
+        thCfgRed: "Ligne Rouge 3.0x",
+        editEvModalTitle: "Modifier le Seuil",
+        lblEditEvPreview: "Ligne Rouge 3.0x :",
+        editModalTitle: "Modifier l'Enregistrement",
+        lblEditKingdom: "Royaume #",
+        lblEditAlliance: "Tag Alliance",
+        lblEditName: "Nom du Joueur",
+        lblEditFid: "ID Joueur (FID)",
+        lblEditScore: "Score Réel",
+        setupModalTitle: "Configuration Initiale de Sécurité",
+        btnSetupInit: "Enregistrer & Initialiser",
+        loginModalDesc: "Entrez le mot de passe",
+        loginError: "Mot de passe incorrect.",
+        btnUnlock: "Déverrouiller",
+        confirmDelTitle: "Confirmer la Suppression Définitive",
+        btnConfirmDel: "Confirmer Supprimer",
+        cancel: "Annuler",
+        saveChanges: "Enregistrer",
+        r4RequiredToast: "Connexion R4 ou Admin requise."
+      },
+      es: {
+        syncSynced: "Sincronizado",
+        syncError: "Error de Sync",
+        subtitle: "Control de Límites de Eventos y Transferencias Kingshot",
+        r4BtnLocked: "Acceso R4",
+        r4BtnActive: "R4 Activo (Salir)",
+        adminBtnLocked: "Acceso Admin",
+        adminBtnActive: "Admin Activo (Salir)",
+        kpi1Label: "Reinos Rastreados",
+        kpi2Label: "Registros Guardados",
+        kpi3Label: "Infracciones (>3.0x)",
+        kpi4Label: "Ratio Máximo",
+        navWatchlist: "Lista de Vigilancia",
+        navUpload: "Subir y Analizar",
+        navThresholds: "Límites y Admin",
+        mergeDups: "Fusionar Duplicados",
+        exportCsv: "Exportar CSV",
+        searchPlaceholder: "Buscar Jugador, FID, Tag de Alianza o Reino...",
+        allKingdoms: "Todos los Reinos",
+        allEvents: "Todos los Eventos",
+        violationsOnly: "Solo Infracciones (>3.0x)",
+        thKingdom: "Reino",
+        thPlayer: "Alianza y Jugador",
+        thFid: "ID Jugador (FID)",
+        thEvent: "Evento",
+        thScore: "Puntos / Base",
+        thRatio: "Ratio (Máx 3.0x)",
+        thStatus: "Estado",
+        thActions: "Acciones",
+        emptyWatchlist: "No hay registros que coincidan con el filtro.",
+        statusViolation: "INFRACCIÓN",
+        statusCompliant: "CUMPLE",
+        noAlliance: "Sin Alianza",
+        checkName: "Revisar Nombre",
+        missingId: "Falta ID",
+        noId: "Sin ID",
+        uploadTitle: "1. Subida Masiva de Capturas",
+        btnLoadSample: "Cargar Ejemplo",
+        lblKingdomInput: "Reino # (Auto-detectado)",
+        lblEventSelect: "Tipo de Evento",
+        lblDateInput: "Fecha del Evento",
+        lblReporterInput: "Enviado por",
+        dzABadge: "Paso A: Capturas de Clasificación (Selección Múltiple)",
+        dzAMain: "Subir Capturas de Clasificación",
+        dzASub: "Conserva mayúsculas de [Alianza] y fusiona duplicados",
+        dzBBadge: "Paso B: Tarjetas de Perfil (Selección Múltiple)",
+        dzBMain: "Subir Capturas de Perfil (Selección Múltiple)",
+        dzBSub: "Vincula Nombre/Alianza → ID de Jugador y Reino",
+        batchLogTitle: "Resultados del Escaneo:",
+        needsReview: "Revisar",
+        stagedTitle: "2. Verificar Entradas e IDs Vinculados",
+        stagedSub: "Las filas marcadas tienen baja confianza OCR o falta el ID.",
+        btnAddRow: "Añadir Fila",
+        thStgAlliance: "Alianza",
+        thStgName: "Nombre del Jugador",
+        thStgScore: "Puntos",
+        thStgRatio: "Ratio",
+        thStgFid: "ID Jugador (FID)",
+        thStgCheck: "Control",
+        thStgDel: "Elim.",
+        emptyStaged: "Sube capturas del Paso A o haz clic en «+ Añadir Fila».",
+        btnClearStaged: "Limpiar Todo",
+        btnSaveCloud: "Guardar en la Nube",
+        bannerLockTitle: "Bloqueo R4 / Admin Activo",
+        bannerLockDesc: "Inicia sesión como R4 o Admin para editar límites, registros o contraseñas.",
+        pwdPanelTitle: "Seguridad y Contraseñas",
+        lblEditAdminPwd: "Contraseña Admin",
+        lblEditR4Pwd: "Contraseña R4",
+        btnSavePwds: "Actualizar Contraseñas",
+        addEventTitle: "Añadir Límite de Evento",
+        lblNewEvEn: "Nombre del Evento (Inglés)",
+        lblNewEvZh: "Nombre del Evento (Chino Trad.)",
+        lblNewEvBase: "Puntos Base Estándar (1.0x)",
+        btnCreateEvent: "+ Añadir a la Nube",
+        manageEventsTitle: "Límites Base Activos",
+        thCfgName: "Nombre del Evento",
+        thCfgBase: "Puntos Base (1.0x)",
+        thCfgRed: "Línea Roja 3.0x",
+        editEvModalTitle: "Editar Límite de Evento",
+        lblEditEvPreview: "Línea Roja 3.0x:",
+        editModalTitle: "Editar Registro",
+        lblEditKingdom: "Reino #",
+        lblEditAlliance: "Tag Alianza",
+        lblEditName: "Nombre del Jugador",
+        lblEditFid: "ID Jugador (FID)",
+        lblEditScore: "Puntos Reales",
+        setupModalTitle: "Configuración Inicial de Seguridad",
+        btnSetupInit: "Guardar e Inicializar",
+        loginModalDesc: "Ingresa contraseña",
+        loginError: "Contraseña incorrecta.",
+        btnUnlock: "Desbloquear",
+        confirmDelTitle: "Confirmar Eliminación Permanente",
+        btnConfirmDel: "Confirmar Eliminar",
+        cancel: "Cancelar",
+        saveChanges: "Guardar Cambios",
+        r4RequiredToast: "Se requiere acceso R4 o Admin."
+      },
+      pt: {
+        syncSynced: "Sincronizado",
+        syncError: "Erro de Sync",
+        subtitle: "Controle de Limites de Eventos e Transferências Kingshot",
+        r4BtnLocked: "Login R4",
+        r4BtnActive: "R4 Ativo (Sair)",
+        adminBtnLocked: "Login Admin",
+        adminBtnActive: "Admin Ativo (Sair)",
+        kpi1Label: "Reinos Monitorados",
+        kpi2Label: "Registros Salvos",
+        kpi3Label: "Violações (>3.0x)",
+        kpi4Label: "Maior Proporção",
+        navWatchlist: "Lista de Observação",
+        navUpload: "Upload e Análise",
+        navThresholds: "Limites e Admin",
+        mergeDups: "Mesclar Duplicados",
+        exportCsv: "Exportar CSV",
+        searchPlaceholder: "Buscar Jogador, FID, Tag da Aliança ou Reino...",
+        allKingdoms: "Todos os Reinos",
+        allEvents: "Todos os Eventos",
+        violationsOnly: "Apenas Violações (>3.0x)",
+        thKingdom: "Reino",
+        thPlayer: "Aliança e Jogador",
+        thFid: "ID Jogador (FID)",
+        thEvent: "Evento",
+        thScore: "Pontos / Base",
+        thRatio: "Proporção (Máx 3.0x)",
+        thStatus: "Status",
+        thActions: "Ações",
+        emptyWatchlist: "Nenhum registro corresponde ao filtro atual.",
+        statusViolation: "VIOLAÇÃO",
+        statusCompliant: "CONFORME",
+        noAlliance: "Sem Aliança",
+        checkName: "Verificar Nome",
+        missingId: "Falta ID",
+        noId: "Sem ID",
+        uploadTitle: "1. Upload em Lote de Capturas",
+        btnLoadSample: "Carregar Exemplo",
+        lblKingdomInput: "Reino # (Auto-detectado)",
+        lblEventSelect: "Tipo de Evento",
+        lblDateInput: "Data do Evento",
+        lblReporterInput: "Enviado por",
+        dzABadge: "Passo A: Capturas de Ranking (Seleção Múltipla)",
+        dzAMain: "Upload em Lote de Rankings",
+        dzASub: "Preserva maiúsculas de [Aliança] e mescla duplicados",
+        dzBBadge: "Passo B: Cartões de Perfil (Seleção Múltipla)",
+        dzBMain: "Upload em Lote de Perfis (Seleção Múltipla)",
+        dzBSub: "Associa Nome/Aliança → ID do Jogador e Reino",
+        batchLogTitle: "Resultados da Análise:",
+        needsReview: "Revisar",
+        stagedTitle: "2. Verificar Entradas e IDs Associados",
+        stagedSub: "Linhas marcadas indicam baixa confiança OCR ou falta de ID.",
+        btnAddRow: "Adicionar Linha",
+        thStgAlliance: "Aliança",
+        thStgName: "Nome do Jogador",
+        thStgScore: "Pontos",
+        thStgRatio: "Proporção",
+        thStgFid: "ID Jogador (FID)",
+        thStgCheck: "Checar",
+        thStgDel: "Excl.",
+        emptyStaged: "Envie capturas do Passo A ou clique em «+ Adicionar Linha».",
+        btnClearStaged: "Limpar Tudo",
+        btnSaveCloud: "Salvar na Nuvem",
+        bannerLockTitle: "Bloqueio R4 / Admin Ativo",
+        bannerLockDesc: "Faça login como R4 ou Admin para editar limites, registros ou senhas.",
+        pwdPanelTitle: "Segurança e Senhas",
+        lblEditAdminPwd: "Senha Admin",
+        lblEditR4Pwd: "Senha R4",
+        btnSavePwds: "Atualizar Senhas na Nuvem",
+        addEventTitle: "Adicionar Limite de Evento",
+        lblNewEvEn: "Nome do Evento (Inglês)",
+        lblNewEvZh: "Nome do Evento (Chinês Trad.)",
+        lblNewEvBase: "Pontos Base Padrão (1.0x)",
+        btnCreateEvent: "+ Adicionar à Nuvem",
+        manageEventsTitle: "Limites Base Ativos",
+        thCfgName: "Nome do Evento",
+        thCfgBase: "Pontos Base (1.0x)",
+        thCfgRed: "Linha Vermelha 3.0x",
+        editEvModalTitle: "Editar Limite de Evento",
+        lblEditEvPreview: "Linha Vermelha 3.0x:",
+        editModalTitle: "Editar Registro",
+        lblEditKingdom: "Reino #",
+        lblEditAlliance: "Tag Aliança",
+        lblEditName: "Nome do Jogador",
+        lblEditFid: "ID Jogador (FID)",
+        lblEditScore: "Pontos Reais",
+        setupModalTitle: "Configuração Inicial de Segurança",
+        btnSetupInit: "Salvar e Inicializar",
+        loginModalDesc: "Digite a senha",
+        loginError: "Senha incorreta.",
+        btnUnlock: "Desbloquear",
+        confirmDelTitle: "Confirmar Exclusão Permanente",
+        btnConfirmDel: "Confirmar Excluir",
+        cancel: "Cancelar",
+        saveChanges: "Salvar Alterações",
+        r4RequiredToast: "Login R4 ou Admin necessário."
+      },
+      ar: {
+        syncSynced: "تمت المزامنة",
+        syncError: "خطأ بالمزامنة",
+        subtitle: "نظام مراقبة حدود نقاط الفعاليات وفحص الانتقال Kingshot",
+        r4BtnLocked: "دخول R4",
+        r4BtnActive: "R4 نشط (خروج)",
+        adminBtnLocked: "دخول المشرف",
+        adminBtnActive: "المشرف نشط (خروج)",
+        kpi1Label: "الممالك المتابعة",
+        kpi2Label: "السجلات المسجلة",
+        kpi3Label: "المخالفون (>3.0x)",
+        kpi4Label: "أعلى نسبة مسجلة",
+        navWatchlist: "قائمة مراقبة الانتقال",
+        navUpload: "رفع وتحليل الصور",
+        navThresholds: "حدود الفعاليات والإدارة",
+        mergeDups: "دمج التكرارات",
+        exportCsv: "تصدير CSV",
+        searchPlaceholder: "ابحث بالاسم، FID، رمز التحالف أو المملكة...",
+        allKingdoms: "جميع الممالك",
+        allEvents: "جميع الفعاليات",
+        violationsOnly: "المخالفون فقط (>3.0x)",
+        thKingdom: "المملكة",
+        thPlayer: "التحالف واللاعب",
+        thFid: "معرف اللاعب (FID)",
+        thEvent: "الفعالية",
+        thScore: "النقاط / الأساس",
+        thRatio: "النسبة (الحد 3.0x)",
+        thStatus: "الحالة",
+        thActions: "إجراءات",
+        emptyWatchlist: "لا توجد سجلات تطابق التصفية الحالية.",
+        statusViolation: "مخالف",
+        statusCompliant: "ملتزم",
+        noAlliance: "بدون تحالف",
+        checkName: "تأكد من الاسم",
+        missingId: "معرف مفقود",
+        noId: "بدون معرف",
+        uploadTitle: "1. رفع لقطات الشاشة دفعة واحدة",
+        btnLoadSample: "تحميل مثال",
+        lblKingdomInput: "رقم المملكة (تلقائي)",
+        lblEventSelect: "نوع الفعالية",
+        lblDateInput: "تاريخ الفعالية",
+        lblReporterInput: "مقدم من",
+        dzABadge: "الخطوة أ: لقطات تصنيف النقاط (تحديد متعدد)",
+        dzAMain: "رفع لقطات التصنيف دفعة واحدة",
+        dzASub: "يحافظ على حالة أحرف [التحالف] ويدمج التكرارات",
+        dzBBadge: "الخطوة ب: بطاقات ملف الحاكم (تحديد متعدد)",
+        dzBMain: "رفع لقطات الملف الشخصي (تحديد متعدد)",
+        dzBSub: "يطابق الاسم/التحالف تلقائياً ← معرف اللاعب والمملكة",
+        batchLogTitle: "نتائج المسح:",
+        needsReview: "يحتاج مراجعة",
+        stagedTitle: "2. التحقق من البيانات والمعرفات المطابقة",
+        stagedSub: "الصفوف المميزة تشير إلى دقة OCR منخفضة أو معرف مفقود.",
+        btnAddRow: "إضافة صف",
+        thStgAlliance: "التحالف",
+        thStgName: "اسم اللاعب",
+        thStgScore: "النقاط",
+        thStgRatio: "النسبة",
+        thStgFid: "معرف اللاعب (FID)",
+        thStgCheck: "فحص",
+        thStgDel: "حذف",
+        emptyStaged: "ارفع لقطات الخطوة أ أو اضغط على «+ إضافة صف» للبدء.",
+        btnClearStaged: "مسح الكل",
+        btnSaveCloud: "حفظ في القائمة السحابية",
+        bannerLockTitle: "قفل R4 / المشرف نشط",
+        bannerLockDesc: "سجل الدخول كـ R4 أو مشرف لتعديل الحدود أو السجلات أو كلمات المرور.",
+        pwdPanelTitle: "إدارة الأمان وكلمات المرور",
+        lblEditAdminPwd: "كلمة مرور المشرف",
+        lblEditR4Pwd: "كلمة مرور R4",
+        btnSavePwds: "تحديث كلمات المرور",
+        addEventTitle: "إضافة حد فعالية جديد",
+        lblNewEvEn: "اسم الفعالية (إنجليزي)",
+        lblNewEvZh: "اسم الفعالية (صيني تقليدي)",
+        lblNewEvBase: "النقاط الأساسية القياسية (1.0x)",
+        btnCreateEvent: "+ إضافة إلى السحابة",
+        manageEventsTitle: "حدود الفعاليات النشطة",
+        thCfgName: "اسم الفعالية",
+        thCfgBase: "النقاط الأساسية (1.0x)",
+        thCfgRed: "الخط الأحمر 3.0x",
+        editEvModalTitle: "تعديل حد الفعالية",
+        lblEditEvPreview: "الخط الأحمر 3.0x:",
+        editModalTitle: "تعديل سجل المراقبة",
+        lblEditKingdom: "رقم المملكة",
+        lblEditAlliance: "رمز التحالف",
+        lblEditName: "اسم اللاعب",
+        lblEditFid: "معرف اللاعب (FID)",
+        lblEditScore: "النقاط الفعلية",
+        setupModalTitle: "إعداد الأمان الأولي",
+        btnSetupInit: "حفظ وتهيئة",
+        loginModalDesc: "أدخل كلمة المرور",
+        loginError: "كلمة المرور غير صحيحة.",
+        btnUnlock: "فتح القفل",
+        confirmDelTitle: "تأكيد الحذف النهائي",
+        btnConfirmDel: "تأكيد الحذف",
+        cancel: "إلغاء",
+        saveChanges: "حفظ التغييرات",
+        r4RequiredToast: "مطلوب تسجيل دخول R4 أو مشرف."
+      },
+      tr: {
+        syncSynced: "Eşitlendi",
+        syncError: "Eşitleme Hatası",
+        subtitle: "Kingshot Krallıklar Arası Etkinlik Sınırı & Transfer Takibi",
+        r4BtnLocked: "R4 Girişi",
+        r4BtnActive: "R4 Aktif (Çıkış)",
+        adminBtnLocked: "Yönetici Girişi",
+        adminBtnActive: "Yönetici Aktif (Çıkış)",
+        kpi1Label: "Takip Edilen Krallıklar",
+        kpi2Label: "Kayıtlı Veriler",
+        kpi3Label: "Sınır İhlalleri (>3.0x)",
+        kpi4Label: "En Yüksek Oran",
+        navWatchlist: "Transfer İzleme Listesi",
+        navUpload: "Yükle & Tara",
+        navThresholds: "Etkinlik Sınırları & Yönetici",
+        mergeDups: "Tekrarları Birleştir",
+        exportCsv: "CSV Dışa Aktar",
+        searchPlaceholder: "Oyuncu Adı, FID, İttifak Etiketi veya Krallık Ara...",
+        allKingdoms: "Tüm Krallıklar",
+        allEvents: "Tüm Etkinlikler",
+        violationsOnly: "Sadece İhlaller (>3.0x)",
+        thKingdom: "Krallık",
+        thPlayer: "İttifak & Oyuncu",
+        thFid: "Oyuncu ID (FID)",
+        thEvent: "Etkinlik",
+        thScore: "Puan / Taban",
+        thRatio: "Oran (Maks 3.0x)",
+        thStatus: "Durum",
+        thActions: "İşlemler",
+        emptyWatchlist: "Mevcut filtreyle eşleşen kayıt bulunamadı.",
+        statusViolation: "İHLAL",
+        statusCompliant: "UYGUN",
+        noAlliance: "İttifak Yok",
+        checkName: "İsmi Kontrol Et",
+        missingId: "ID Eksik",
+        noId: "ID Yok",
+        uploadTitle: "1. Ekran Görüntülerini Toplu Yükle",
+        btnLoadSample: "Örnek Yükle",
+        lblKingdomInput: "Krallık # (Otomatik)",
+        lblEventSelect: "Etkinlik Türü",
+        lblDateInput: "Etkinlik Tarihi",
+        lblReporterInput: "Gönderen",
+        dzABadge: "Adım A: Onur Sıralaması Ekran Görüntüleri (Çoklu Seçim)",
+        dzAMain: "Sıralama Ekran Görüntülerini Yükle",
+        dzASub: "[İttifak] harf duyarlılığını korur ve tekrarları birleştirir",
+        dzBBadge: "Adım B: Vali Profil Kartları (Çoklu Seçim)",
+        dzBMain: "Profil Ekran Görüntülerini Yükle (Çoklu Seçim)",
+        dzBSub: "İsim/İttifak eşleştirir → Oyuncu ID & Krallık bulur",
+        batchLogTitle: "Tarama Sonuçları:",
+        needsReview: "İnceleme Gerekli",
+        stagedTitle: "2. Ayrıştırılan Kayıtları & ID'leri Doğrula",
+        stagedSub: "İşaretli satırlar düşük OCR güvenini veya eksik ID'yi gösterir.",
+        btnAddRow: "Satır Ekle",
+        thStgAlliance: "İttifak",
+        thStgName: "Oyuncu Adı",
+        thStgScore: "Puan",
+        thStgRatio: "Oran",
+        thStgFid: "Oyuncu ID (FID)",
+        thStgCheck: "Kontrol",
+        thStgDel: "Sil",
+        emptyStaged: "Adım A ekran görüntülerini yükleyin veya «+ Satır Ekle»ye tıklayın.",
+        btnClearStaged: "Tümünü Temizle",
+        btnSaveCloud: "Bulut Listesine Kaydet",
+        bannerLockTitle: "R4 / Yönetici Kilidi Aktif",
+        bannerLockDesc: "Sınırları düzenlemek, kayıtları silmek veya şifre değiştirmek için R4 veya Yönetici girişi yapın.",
+        pwdPanelTitle: "Güvenlik & Şifre Yönetimi",
+        lblEditAdminPwd: "Yönetici Şifresi",
+        lblEditR4Pwd: "R4 Şifresi",
+        btnSavePwds: "Bulut Şifrelerini Güncelle",
+        addEventTitle: "Yeni Etkinlik Sınırı Ekle",
+        lblNewEvEn: "Etkinlik Adı (İngilizce)",
+        lblNewEvZh: "Etkinlik Adı (Geleneksel Çince)",
+        lblNewEvBase: "Standart Taban Puanı (1.0x)",
+        btnCreateEvent: "+ Buluta Ekle",
+        manageEventsTitle: "Aktif Etkinlik Taban Sınırları",
+        thCfgName: "Etkinlik Adı",
+        thCfgBase: "Taban Puanı (1.0x)",
+        thCfgRed: "3.0x Kırmızı Çizgi",
+        editEvModalTitle: "Etkinlik Sınırını Düzenle",
+        lblEditEvPreview: "3.0x Kırmızı Çizgi:",
+        editModalTitle: "İzleme Kaydını Düzenle",
+        lblEditKingdom: "Krallık #",
+        lblEditAlliance: "İttifak Etiketi",
+        lblEditName: "Oyuncu Adı",
+        lblEditFid: "Oyuncu ID (FID)",
+        lblEditScore: "Gerçek Puan",
+        setupModalTitle: "İlk Güvenlik Kurulumu",
+        btnSetupInit: "Kaydet & Başlat",
+        loginModalDesc: "Şifreyi girin",
+        loginError: "Yanlış şifre.",
+        btnUnlock: "Kilidi Aç",
+        confirmDelTitle: "Kalıcı Silmeyi Onayla",
+        btnConfirmDel: "Silmeyi Onayla",
+        cancel: "İptal",
+        saveChanges: "Değişiklikleri Kaydet",
+        r4RequiredToast: "R4 veya Yönetici girişi gerekli."
+      },
+      it: {
+        syncSynced: "Sincronizzato",
+        syncError: "Errore Sync",
+        subtitle: "Monitoraggio Limiti Eventi e Trasferimenti Kingshot",
+        r4BtnLocked: "Accesso R4",
+        r4BtnActive: "R4 Attivo (Esci)",
+        adminBtnLocked: "Accesso Admin",
+        adminBtnActive: "Admin Attivo (Esci)",
+        kpi1Label: "Regni Monitorati",
+        kpi2Label: "Voci Registrate",
+        kpi3Label: "Violazioni Limite (>3.0x)",
+        kpi4Label: "Rapporto Massimo",
+        navWatchlist: "Lista Controllo Trasferimenti",
+        navUpload: "Carica e Analizza",
+        navThresholds: "Soglie Eventi e Admin",
+        mergeDups: "Unisci Duplicati",
+        exportCsv: "Esporta CSV",
+        searchPlaceholder: "Cerca Giocatore, FID, Tag Alleanza o Regno...",
+        allKingdoms: "Tutti i Regni",
+        allEvents: "Tutti gli Eventi",
+        violationsOnly: "Solo Violazioni (>3.0x)",
+        thKingdom: "Regno",
+        thPlayer: "Alleanza e Giocatore",
+        thFid: "ID Giocatore (FID)",
+        thEvent: "Evento",
+        thScore: "Punteggio / Base",
+        thRatio: "Rapporto (Max 3.0x)",
+        thStatus: "Stato",
+        thActions: "Azioni",
+        emptyWatchlist: "Nessun record corrisponde al filtro attuale.",
+        statusViolation: "VIOLAZIONE",
+        statusCompliant: "CONFORME",
+        noAlliance: "Nessuna Alleanza",
+        checkName: "Verifica Nome",
+        missingId: "ID Mancante",
+        noId: "Senza ID",
+        uploadTitle: "1. Caricamento Multiplo Screenshot",
+        btnLoadSample: "Carica Esempio",
+        lblKingdomInput: "Regno # (Auto-rilevato)",
+        lblEventSelect: "Tipo Evento",
+        lblDateInput: "Data Evento",
+        lblReporterInput: "Inviato da",
+        dzABadge: "Fase A: Screenshot Classifica (Selezione Multipla)",
+        dzAMain: "Carica Screenshot Classifica",
+        dzASub: "Mantiene maiuscole [Alleanza] e unisce i duplicati",
+        dzBBadge: "Fase B: Schede Profilo Governatore (Selezione Multipla)",
+        dzBMain: "Carica Screenshot Profilo (Selezione Multipla)",
+        dzBSub: "Associa Nome/Alleanza → ID Giocatore e Regno",
+        batchLogTitle: "Risultati Scansione:",
+        needsReview: "Da Rivedere",
+        stagedTitle: "2. Verifica Voci Analizzate e ID Associati",
+        stagedSub: "Le righe segnalate indicano bassa affidabilità OCR o ID mancante.",
+        btnAddRow: "Aggiungi Riga",
+        thStgAlliance: "Alleanza",
+        thStgName: "Nome Giocatore",
+        thStgScore: "Punteggio",
+        thStgRatio: "Rapporto",
+        thStgFid: "ID Giocatore (FID)",
+        thStgCheck: "Controllo",
+        thStgDel: "Elim.",
+        emptyStaged: "Carica screenshot della Fase A o clicca su «+ Aggiungi Riga».",
+        btnClearStaged: "Cancella Tutto",
+        btnSaveCloud: "Salva nel Cloud",
+        bannerLockTitle: "Blocco R4 / Admin Attivo",
+        bannerLockDesc: "Accedi come R4 o Admin per modificare soglie, record o password.",
+        pwdPanelTitle: "Sicurezza e Gestione Password",
+        lblEditAdminPwd: "Password Admin",
+        lblEditR4Pwd: "Password R4",
+        btnSavePwds: "Aggiorna Password Cloud",
+        addEventTitle: "Aggiungi Soglia Evento",
+        lblNewEvEn: "Nome Evento (Inglese)",
+        lblNewEvZh: "Nome Evento (Cinese Trad.)",
+        lblNewEvBase: "Punti Base Standard (1.0x)",
+        btnCreateEvent: "+ Aggiungi al Cloud",
+        manageEventsTitle: "Soglie Base Attive",
+        thCfgName: "Nome Evento",
+        thCfgBase: "Punti Base (1.0x)",
+        thCfgRed: "Linea Rossa 3.0x",
+        editEvModalTitle: "Modifica Soglia Evento",
+        lblEditEvPreview: "Linea Rossa 3.0x:",
+        editModalTitle: "Modifica Record",
+        lblEditKingdom: "Regno #",
+        lblEditAlliance: "Tag Alleanza",
+        lblEditName: "Nome Giocatore",
+        lblEditFid: "ID Giocatore (FID)",
+        lblEditScore: "Punteggio Reale",
+        setupModalTitle: "Configurazione Iniziale Sicurezza",
+        btnSetupInit: "Salva e Inizializza",
+        loginModalDesc: "Inserisci password",
+        loginError: "Password errata.",
+        btnUnlock: "Sblocca",
+        confirmDelTitle: "Conferma Eliminazione Definitiva",
+        btnConfirmDel: "Conferma Elimina",
+        cancel: "Annulla",
+        saveChanges: "Salva Modifiche",
+        r4RequiredToast: "Richiesto accesso R4 o Admin."
+      },
+      pl: {
+        syncSynced: "Zsynchronizowano",
+        syncError: "Błąd Sync",
+        subtitle: "Kontrola Limitów Wydarzeń i Transferów Kingshot",
+        r4BtnLocked: "Logowanie R4",
+        r4BtnActive: "R4 Aktywny (Wyloguj)",
+        adminBtnLocked: "Logowanie Admin",
+        adminBtnActive: "Admin Aktywny (Wyloguj)",
+        kpi1Label: "Śledzone Królestwa",
+        kpi2Label: "Zapisane Wpisy",
+        kpi3Label: "Naruszenia (>3.0x)",
+        kpi4Label: "Najwyższy Mnożnik",
+        navWatchlist: "Lista Obserwacyjna",
+        navUpload: "Prześlij i Analizuj",
+        navThresholds: "Limity i Admin",
+        mergeDups: "Scal Duplikaty",
+        exportCsv: "Eksportuj CSV",
+        searchPlaceholder: "Szukaj Gracza, FID, Tagu Sojuszu lub Królestwa...",
+        allKingdoms: "Wszystkie Królestwa",
+        allEvents: "Wszystkie Wydarzenia",
+        violationsOnly: "Tylko Naruszenia (>3.0x)",
+        thKingdom: "Królestwo",
+        thPlayer: "Sojusz i Gracz",
+        thFid: "ID Gracza (FID)",
+        thEvent: "Wydarzenie",
+        thScore: "Wynik / Baza",
+        thRatio: "Mnożnik (Maks 3.0x)",
+        thStatus: "Status",
+        thActions: "Akcje",
+        emptyWatchlist: "Brak wpisów spełniających kryteria filtrowania.",
+        statusViolation: "NARUSZENIE",
+        statusCompliant: "ZGODNY",
+        noAlliance: "Brak Sojuszu",
+        checkName: "Sprawdź Nazwę",
+        missingId: "Brak ID",
+        noId: "Bez ID",
+        uploadTitle: "1. Zbiorcze Przesyłanie Zrzutów",
+        btnLoadSample: "Wczytaj Przykład",
+        lblKingdomInput: "Królestwo # (Auto-wykrywanie)",
+        lblEventSelect: "Typ Wydarzenia",
+        lblDateInput: "Data Wydarzenia",
+        lblReporterInput: "Zgłoszone przez",
+        dzABadge: "Krok A: Zrzuty Rankingu (Wybór Wielokrotny)",
+        dzAMain: "Prześlij Zrzuty Rankingu",
+        dzASub: "Zachowuje wielkość liter [Sojuszu] i scala duplikaty",
+        dzBBadge: "Krok B: Karty Profilu Gubernatora (Wybór Wielokrotny)",
+        dzBMain: "Prześlij Zrzuty Profilu (Wybór Wielokrotny)",
+        dzBSub: "Dopasowuje Nazwę/Sojusz → ID Gracza i Królestwo",
+        batchLogTitle: "Wyniki Skanowania:",
+        needsReview: "Do Sprawdzenia",
+        stagedTitle: "2. Zweryfikuj Wpisy i Dopasowane ID",
+        stagedSub: "Oznaczone wiersze mają niską pewność OCR lub brakuje im ID.",
+        btnAddRow: "Dodaj Wiersz",
+        thStgAlliance: "Sojusz",
+        thStgName: "Nazwa Gracza",
+        thStgScore: "Wynik",
+        thStgRatio: "Mnożnik",
+        thStgFid: "ID Gracza (FID)",
+        thStgCheck: "Kontrola",
+        thStgDel: "Usuń",
+        emptyStaged: "Prześlij zrzuty z Kroku A lub kliknij «+ Dodaj Wiersz».",
+        btnClearStaged: "Wyczyść Wszystko",
+        btnSaveCloud: "Zapisz w Chmurze",
+        bannerLockTitle: "Blokada R4 / Admin Aktywna",
+        bannerLockDesc: "Zaloguj się jako R4 lub Admin, aby edytować limity, wpisy lub hasła.",
+        pwdPanelTitle: "Bezpieczeństwo i Zarządzanie Hasłami",
+        lblEditAdminPwd: "Hasło Admina",
+        lblEditR4Pwd: "Hasło R4",
+        btnSavePwds: "Zaktualizuj Hasła",
+        addEventTitle: "Dodaj Nowy Limit Wydarzenia",
+        lblNewEvEn: "Nazwa Wydarzenia (Angielski)",
+        lblNewEvZh: "Nazwa Wydarzenia (Chiński Trad.)",
+        lblNewEvBase: "Standardowe Punkty Bazowe (1.0x)",
+        btnCreateEvent: "+ Dodaj do Chmury",
+        manageEventsTitle: "Aktywne Limity Bazowe",
+        thCfgName: "Nazwa Wydarzenia",
+        thCfgBase: "Punkty Bazowe (1.0x)",
+        thCfgRed: "Czerwona Linia 3.0x",
+        editEvModalTitle: "Edytuj Limit Wydarzenia",
+        lblEditEvPreview: "Czerwona Linia 3.0x:",
+        editModalTitle: "Edytuj Wpis",
+        lblEditKingdom: "Królestwo #",
+        lblEditAlliance: "Tag Sojuszu",
+        lblEditName: "Nazwa Gracza",
+        lblEditFid: "ID Gracza (FID)",
+        lblEditScore: "Rzeczywisty Wynik",
+        setupModalTitle: "Początkowa Konfiguracja Bezpieczeństwa",
+        btnSetupInit: "Zapisz i Zainicjuj",
+        loginModalDesc: "Wprowadź hasło",
+        loginError: "Nieprawidłowe hasło.",
+        btnUnlock: "Odblokuj",
+        confirmDelTitle: "Potwierdź Trwałe Usunięcie",
+        btnConfirmDel: "Potwierdź Usunięcie",
+        cancel: "Anuluj",
+        saveChanges: "Zapisz Zmiany",
+        r4RequiredToast: "Wymagane logowanie R4 lub Admin."
+      },
+      th: {
+        syncSynced: "ซิงค์คลาวด์แล้ว",
+        syncError: "การซิงค์ผิดพลาด",
+        subtitle: "ระบบตรวจสอบขีดจำกัดคะแนนกิจกรรมข้ามอาณาจักรและการย้ายเซิร์ฟ Kingshot",
+        r4BtnLocked: "เข้าสู่ระบบ R4",
+        r4BtnActive: "R4 ใช้งานอยู่ (ออก)",
+        adminBtnLocked: "เข้าสู่ระบบผู้ดูแล",
+        adminBtnActive: "ผู้ดูแลใช้งานอยู่ (ออก)",
+        kpi1Label: "อาณาจักรที่ติดตาม",
+        kpi2Label: "จำนวนรายการที่บันทึก",
+        kpi3Label: "ผู้ทำคะแนนเกินกำหนด (>3.0x)",
+        kpi4Label: "อัตราส่วนสูงสุดที่บันทึก",
+        navWatchlist: "รายชื่อเฝ้าระวังการย้าย",
+        navUpload: "อัปโหลดและสแกน",
+        navThresholds: "เกณฑ์กิจกรรมและผู้ดูแล",
+        mergeDups: "รวมข้อมูลที่ซ้ำกัน",
+        exportCsv: "ส่งออก CSV",
+        searchPlaceholder: "ค้นหาชื่อผู้เล่น, FID, แท็กพันธมิตร หรืออาณาจักร...",
+        allKingdoms: "ทุกอาณาจักร",
+        allEvents: "ทุกกิจกรรม",
+        violationsOnly: "เฉพาะผู้ทำผิดกฎ (>3.0x)",
+        thKingdom: "อาณาจักร",
+        thPlayer: "พันธมิตรและผู้เล่น",
+        thFid: "ID ผู้เล่น (FID)",
+        thEvent: "กิจกรรม",
+        thScore: "คะแนนจริง / เกณฑ์",
+        thRatio: "อัตราส่วน (สูงสุด 3.0x)",
+        thStatus: "สถานะ",
+        thActions: "จัดการ",
+        emptyWatchlist: "ไม่พบข้อมูลที่ตรงกับตัวกรองปัจจุบัน",
+        statusViolation: "เกินกำหนด",
+        statusCompliant: "ผ่านเกณฑ์",
+        noAlliance: "ไม่มีพันธมิตร",
+        checkName: "ตรวจสอบชื่อ",
+        missingId: "ขาด ID",
+        noId: "ไม่มี ID",
+        uploadTitle: "1. อัปโหลดภาพหน้าจอแบบกลุ่ม",
+        btnLoadSample: "โหลดตัวอย่าง",
+        lblKingdomInput: "อาณาจักร # (ตรวจจับอัตโนมัติ)",
+        lblEventSelect: "ประเภทกิจกรรม",
+        lblDateInput: "วันที่จัดกิจกรรม",
+        lblReporterInput: "ผู้ส่งข้อมูล",
+        dzABadge: "ขั้นตอน A: ภาพอันดับคะแนน (เลือกได้หลายภาพ)",
+        dzAMain: "อัปโหลดภาพอันดับคะแนนแบบกลุ่ม",
+        dzASub: "รักษาตัวพิมพ์ใหญ่-เล็กของ [พันธมิตร] และรวมแถวที่ซ้ำกัน",
+        dzBBadge: "ขั้นตอน B: การ์ดโปรไฟล์ผู้เล่น (เลือกได้หลายภาพ)",
+        dzBMain: "อัปโหลดภาพโปรไฟล์แบบกลุ่ม (เลือกได้หลายภาพ)",
+        dzBSub: "จับคู่ชื่อ/พันธมิตรอัตโนมัติ → ID ผู้เล่นและอาณาจักร",
+        batchLogTitle: "ผลการสแกน:",
+        needsReview: "ต้องตรวจสอบ",
+        stagedTitle: "2. ตรวจสอบรายการและ ID ที่จับคู่แล้ว",
+        stagedSub: "แถวที่ถูกทำเครื่องหมายมีความแม่นยำ OCR ต่ำหรือไม่มี ID โปรดแก้ไขก่อนบันทึก",
+        btnAddRow: "เพิ่มแถว",
+        thStgAlliance: "พันธมิตร",
+        thStgName: "ชื่อผู้เล่น",
+        thStgScore: "คะแนน",
+        thStgRatio: "อัตราส่วน",
+        thStgFid: "ID ผู้เล่น (FID)",
+        thStgCheck: "ตรวจสอบ",
+        thStgDel: "ลบ",
+        emptyStaged: "อัปโหลดภาพขั้นตอน A หรือคลิก «+ เพิ่มแถว» เพื่อเริ่มต้น",
+        btnClearStaged: "ล้างทั้งหมด",
+        btnSaveCloud: "บันทึกลงคลาวด์",
+        bannerLockTitle: "เปิดใช้งานการล็อก R4 / ผู้ดูแล",
+        bannerLockDesc: "เข้าสู่ระบบในฐานะ R4 หรือผู้ดูแลเพื่อแก้ไขเกณฑ์ ลบรายการ หรือเปลี่ยนรหัสผ่าน",
+        pwdPanelTitle: "จัดการความปลอดภัยและรหัสผ่าน",
+        lblEditAdminPwd: "รหัสผ่านผู้ดูแล",
+        lblEditR4Pwd: "รหัสผ่าน R4",
+        btnSavePwds: "อัปเดตรหัสผ่านคลาวด์",
+        addEventTitle: "เพิ่มเกณฑ์กิจกรรมใหม่",
+        lblNewEvEn: "ชื่อกิจกรรม (ภาษาอังกฤษ)",
+        lblNewEvZh: "ชื่อกิจกรรม (ภาษาจีนตัวเต็ม)",
+        lblNewEvBase: "คะแนนพื้นฐานมาตรฐาน (1.0x)",
+        btnCreateEvent: "+ เพิ่มกิจกรรมลงคลาวด์",
+        manageEventsTitle: "เกณฑ์พื้นฐานกิจกรรมที่ใช้งานอยู่",
+        thCfgName: "ชื่อกิจกรรม",
+        thCfgBase: "คะแนนพื้นฐาน (1.0x)",
+        thCfgRed: "เส้นแดง 3.0x",
+        editEvModalTitle: "แก้ไขเกณฑ์กิจกรรม",
+        lblEditEvPreview: "เส้นแดง 3.0x:",
+        editModalTitle: "แก้ไขรายการเฝ้าระวัง",
+        lblEditKingdom: "อาณาจักร #",
+        lblEditAlliance: "แท็กพันธมิตร",
+        lblEditName: "ชื่อผู้เล่น",
+        lblEditFid: "ID ผู้เล่น (FID)",
+        lblEditScore: "คะแนนจริง",
+        setupModalTitle: "ตั้งค่าความปลอดภัยเริ่มต้น",
+        btnSetupInit: "บันทึกและเริ่มต้น",
+        loginModalDesc: "กรอกรหัสผ่าน",
+        loginError: "รหัสผ่านไม่ถูกต้อง",
+        btnUnlock: "ปลดล็อก",
+        confirmDelTitle: "ยืนยันการลบถาวร",
+        btnConfirmDel: "ยืนยันการลบ",
+        cancel: "ยกเลิก",
+        saveChanges: "บันทึกการเปลี่ยนแปลง",
+        r4RequiredToast: "ต้องเข้าสู่ระบบ R4 หรือผู้ดูแลก่อน"
+      },
+      id: {
+        syncSynced: "Tersinkronisasi",
+        syncError: "Kesalahan Sync",
+        subtitle: "Sistem Pemantauan Batas Skor Acara & Transfer Lintas Kerajaan Kingshot",
+        r4BtnLocked: "Login R4",
+        r4BtnActive: "R4 Aktif (Keluar)",
+        adminBtnLocked: "Login Admin",
+        adminBtnActive: "Admin Aktif (Keluar)",
+        kpi1Label: "Kerajaan Dipantau",
+        kpi2Label: "Entri Tercatat",
+        kpi3Label: "Pelanggaran Batas (>3.0x)",
+        kpi4Label: "Rasio Tertinggi",
+        navWatchlist: "Daftar Pantauan Transfer",
+        navUpload: "Unggah & Pindai",
+        navThresholds: "Batas Acara & Admin",
+        mergeDups: "Gabungkan Duplikat",
+        exportCsv: "Ekspor CSV",
+        searchPlaceholder: "Cari Nama Pemain, FID, Tag Aliansi, atau Kerajaan...",
+        allKingdoms: "Semua Kerajaan",
+        allEvents: "Semua Acara",
+        violationsOnly: "Hanya Pelanggaran (>3.0x)",
+        thKingdom: "Kerajaan",
+        thPlayer: "Aliansi & Pemain",
+        thFid: "ID Pemain (FID)",
+        thEvent: "Acara",
+        thScore: "Skor / Dasar",
+        thRatio: "Rasio Batas (Maks 3.0x)",
+        thStatus: "Status",
+        thActions: "Aksi",
+        emptyWatchlist: "Tidak ada catatan yang cocok dengan filter saat ini.",
+        statusViolation: "PELANGGARAN",
+        statusCompliant: "PATUH",
+        noAlliance: "Tanpa Aliansi",
+        checkName: "Cek Nama",
+        missingId: "ID Hilang",
+        noId: "Tanpa ID",
+        uploadTitle: "1. Unggah Massal Tangkapan Layar",
+        btnLoadSample: "Muat Contoh",
+        lblKingdomInput: "Kerajaan # (Deteksi Otomatis)",
+        lblEventSelect: "Jenis Acara",
+        lblDateInput: "Tanggal Acara",
+        lblReporterInput: "Dikirim Oleh",
+        dzABadge: "Langkah A: Tangkapan Layar Peringkat (Pilih Banyak)",
+        dzAMain: "Unggah Massal Tangkapan Layar Peringkat",
+        dzASub: "Mempertahankan huruf besar/kecil [Aliansi] & menggabungkan duplikat",
+        dzBBadge: "Langkah B: Kartu Profil Gubernur (Pilih Banyak)",
+        dzBMain: "Unggah Massal Tangkapan Layar Profil (Pilih Banyak)",
+        dzBSub: "Mencocokkan Nama/Aliansi otomatis → ID Pemain & Kerajaan",
+        batchLogTitle: "Hasil Pemindaian:",
+        needsReview: "Perlu Tinjauan",
+        stagedTitle: "2. Verifikasi Entri & ID yang Dicocokkan",
+        stagedSub: "Baris bertanda menunjukkan akurasi OCR rendah atau ID hilang. Edit sebelum menyimpan.",
+        btnAddRow: "Tambah Baris",
+        thStgAlliance: "Aliansi",
+        thStgName: "Nama Pemain",
+        thStgScore: "Skor",
+        thStgRatio: "Rasio",
+        thStgFid: "ID Pemain (FID)",
+        thStgCheck: "Cek",
+        thStgDel: "Hapus",
+        emptyStaged: "Unggah tangkapan layar Langkah A atau klik «+ Tambah Baris» untuk memulai.",
+        btnClearStaged: "Hapus Semua",
+        btnSaveCloud: "Simpan ke Daftar Cloud",
+        bannerLockTitle: "Kunci R4 / Admin Aktif",
+        bannerLockDesc: "Masuk sebagai R4 atau Admin untuk mengedit batas, menghapus catatan, atau mengubah kata sandi.",
+        pwdPanelTitle: "Keamanan & Manajemen Kata Sandi",
+        lblEditAdminPwd: "Kata Sandi Admin",
+        lblEditR4Pwd: "Kata Sandi R4",
+        btnSavePwds: "Perbarui Kata Sandi Cloud",
+        addEventTitle: "Tambah Batas Acara Baru",
+        lblNewEvEn: "Nama Acara (Inggris)",
+        lblNewEvZh: "Nama Acara (Mandarin Trad.)",
+        lblNewEvBase: "Poin Dasar Standar (1.0x)",
+        btnCreateEvent: "+ Tambah ke Cloud",
+        manageEventsTitle: "Batas Dasar Acara Aktif",
+        thCfgName: "Nama Acara",
+        thCfgBase: "Poin Dasar (1.0x)",
+        thCfgRed: "Garis Merah 3.0x",
+        editEvModalTitle: "Edit Batas Acara",
+        lblEditEvPreview: "Garis Merah 3.0x:",
+        editModalTitle: "Edit Catatan Pantauan",
+        lblEditKingdom: "Kerajaan #",
+        lblEditAlliance: "Tag Aliansi",
+        lblEditName: "Nama Pemain",
+        lblEditFid: "ID Pemain (FID)",
+        lblEditScore: "Skor Aktual",
+        setupModalTitle: "Pengaturan Keamanan Awal",
+        btnSetupInit: "Simpan & Inisialisasi",
+        loginModalDesc: "Masukkan kata sandi",
+        loginError: "Kata sandi salah.",
+        btnUnlock: "Buka Kunci",
+        confirmDelTitle: "Konfirmasi Penghapusan Permanen",
+        btnConfirmDel: "Konfirmasi Hapus",
+        cancel: "Batal",
+        saveChanges: "Simpan Perubahan",
+        r4RequiredToast: "Diperlukan login R4 atau Admin."
       }
     };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
 
     document.getElementById('input-date').valueAsDate = new Date();
 
@@ -608,7 +1992,6 @@
       return userRole === 'r4' || userRole === 'admin';
     }
 
-    // Preserves exact case for Alliance Tags like [vRM], [Boo], [TDH]
     function splitAllianceAndName(rawStr) {
       const s = String(rawStr || '').trim();
       if (!s) return { alliance: '', name: '' };
@@ -651,10 +2034,10 @@
       const issues = [];
       const ratio = (Number(row.score) || 0) / (Number(baseScore) || 1);
       if (isSuspectName(row.playerName) || (typeof row.confidence === 'number' && row.confidence < 72)) {
-        issues.push(currentLang === 'zh' ? '疑似辨識錯字' : 'Check Name');
+        issues.push(t('checkName'));
       }
       if (!String(row.fid || '').trim()) {
-        issues.push(ratio > 3.0 ? (currentLang === 'zh' ? '超標缺 ID' : 'Missing ID (>3x)') : (currentLang === 'zh' ? '未填 ID' : 'No ID'));
+        issues.push(ratio > 3.0 ? `${t('missingId')} (>3x)` : t('noId'));
       }
       return issues;
     }
@@ -719,25 +2102,24 @@
       const adminPanel = document.getElementById('admin-password-panel');
       const createBtn = document.getElementById('btn-create-event');
       const mergeBtn = document.getElementById('btn-merge-dups');
-      const t = I18N[currentLang];
 
       if (userRole === 'r4') {
         r4Btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 shadow cursor-pointer";
-        r4Label.textContent = t.r4BtnActive;
+        r4Label.textContent = t('r4BtnActive');
       } else {
         r4Btn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 cursor-pointer";
-        r4Label.textContent = t.r4BtnLocked;
+        r4Label.textContent = t('r4BtnLocked');
       }
 
       if (userRole === 'admin') {
         adminBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white shadow cursor-pointer";
-        adminLabel.textContent = t.adminBtnActive;
+        adminLabel.textContent = t('adminBtnActive');
         adminPanel.classList.remove('hidden');
         document.getElementById('edit-admin-pwd').value = cloudAuth.adminPassword;
         document.getElementById('edit-r4-pwd').value = cloudAuth.r4Password;
       } else {
         adminBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-purple-300 border border-purple-500/30 cursor-pointer";
-        adminLabel.textContent = t.adminBtnLocked;
+        adminLabel.textContent = t('adminBtnLocked');
         adminPanel.classList.add('hidden');
       }
 
@@ -789,7 +2171,7 @@
         userRole = 'none';
         sessionStorage.removeItem('tdh_user_role');
         updateRoleUI();
-        showToast(currentLang === 'en' ? 'Logged out' : '已登出權限', 'amber');
+        showToast('Logged out', 'amber');
       } else {
         window.openLoginModal(targetRole);
       }
@@ -801,9 +2183,7 @@
         return;
       }
       loginTargetMode = mode;
-      document.getElementById('login-modal-title').textContent = mode === 'admin'
-        ? (currentLang === 'en' ? 'Admin Authentication' : '管理者權限登入')
-        : (currentLang === 'en' ? 'R4 Officer Authentication' : 'R4 幹部權限登入');
+      document.getElementById('login-modal-title').textContent = mode === 'admin' ? t('adminBtnLocked') : t('r4BtnLocked');
       document.getElementById('login-input').value = '';
       document.getElementById('login-error').classList.add('hidden');
       document.getElementById('login-modal').classList.remove('hidden');
@@ -819,48 +2199,128 @@
         sessionStorage.setItem('tdh_user_role', 'admin');
         window.closeLoginModal();
         updateRoleUI();
-        showToast(currentLang === 'en' ? 'Admin Mode Unlocked' : '管理者權限已解鎖', 'purple');
+        showToast(t('adminBtnActive'), 'purple');
       } else if (val && val === cloudAuth.r4Password && loginTargetMode !== 'admin') {
         userRole = 'r4';
         sessionStorage.setItem('tdh_user_role', 'r4');
         window.closeLoginModal();
         updateRoleUI();
-        showToast(currentLang === 'en' ? 'R4 Mode Unlocked' : 'R4 幹部權限已解鎖', 'emerald');
+        showToast(t('r4BtnActive'), 'emerald');
       } else {
         document.getElementById('login-error').classList.remove('hidden');
       }
     };
 
-    window.toggleLanguage = () => {
-      currentLang = currentLang === 'en' ? 'zh' : 'en';
+    window.changeLanguage = (newLang) => {
+      currentLang = newLang || 'en';
+      localStorage.setItem('tdh_ui_lang_v1', currentLang);
       localStorage.setItem('tdh_lang', currentLang);
       applyTranslations();
     };
 
     function applyTranslations() {
-      const t = I18N[currentLang];
-      document.getElementById('lang-btn-text').textContent = t.langBtn;
-      document.getElementById('header-subtitle').textContent = t.subtitle;
-      document.getElementById('kpi-1-label').textContent = t.kpi1Label;
-      document.getElementById('kpi-2-label').textContent = t.kpi2Label;
-      document.getElementById('kpi-3-label').textContent = t.kpi3Label;
-      document.getElementById('kpi-4-label').textContent = t.kpi4Label;
-      document.getElementById('nav-watchlist').textContent = t.navWatchlist;
-      document.getElementById('nav-upload').textContent = t.navUpload;
-      document.getElementById('nav-thresholds').textContent = t.navThresholds;
-      document.getElementById('btn-merge-dups-text').textContent = t.mergeDups;
-      document.getElementById('btn-export-csv').textContent = t.exportCsv;
-      document.getElementById('lbl-violations-only').textContent = t.violationsOnly;
-      document.getElementById('th-kingdom').textContent = t.thKingdom;
-      document.getElementById('th-player').textContent = t.thPlayer;
-      document.getElementById('th-fid').textContent = t.thFid;
-      document.getElementById('th-event').textContent = t.thEvent;
-      document.getElementById('th-score').textContent = t.thScore;
-      document.getElementById('th-ratio').textContent = t.thRatio;
-      document.getElementById('th-status').textContent = t.thStatus;
-      document.getElementById('th-actions').textContent = t.thActions;
+      const langSel = document.getElementById('langSelect');
+      if (langSel) langSel.value = currentLang;
+
+      document.getElementById('header-subtitle').textContent = t('subtitle');
+      document.getElementById('kpi-1-label').textContent = t('kpi1Label');
+      document.getElementById('kpi-2-label').textContent = t('kpi2Label');
+      document.getElementById('kpi-3-label').textContent = t('kpi3Label');
+      document.getElementById('kpi-4-label').textContent = t('kpi4Label');
+      document.getElementById('nav-watchlist').textContent = t('navWatchlist');
+      document.getElementById('nav-upload').textContent = t('navUpload');
+      document.getElementById('nav-thresholds').textContent = t('navThresholds');
+      document.getElementById('btn-merge-dups-text').textContent = t('mergeDups');
+      document.getElementById('btn-export-csv').textContent = t('exportCsv');
+      document.getElementById('search-input').placeholder = t('searchPlaceholder');
+      document.getElementById('lbl-violations-only').textContent = t('violationsOnly');
+      document.getElementById('th-kingdom').textContent = t('thKingdom');
+      document.getElementById('th-player').textContent = t('thPlayer');
+      document.getElementById('th-fid').textContent = t('thFid');
+      document.getElementById('th-event').textContent = t('thEvent');
+      document.getElementById('th-score').textContent = t('thScore');
+      document.getElementById('th-ratio').textContent = t('thRatio');
+      document.getElementById('th-status').textContent = t('thStatus');
+      document.getElementById('th-actions').textContent = t('thActions');
+      document.getElementById('empty-watchlist').textContent = t('emptyWatchlist');
+
+      // Upload & Parse tab
+      document.getElementById('upload-title').textContent = t('uploadTitle');
+      document.getElementById('btn-load-sample').textContent = t('btnLoadSample');
+      document.getElementById('lbl-kingdom-input').textContent = t('lblKingdomInput');
+      document.getElementById('lbl-event-select').textContent = t('lblEventSelect');
+      document.getElementById('lbl-date-input').textContent = t('lblDateInput');
+      document.getElementById('lbl-reporter-input').textContent = t('lblReporterInput');
+      document.getElementById('dz-a-badge').textContent = t('dzABadge');
+      document.getElementById('dropzone-main').textContent = t('dzAMain');
+      document.getElementById('dropzone-sub').textContent = t('dzASub');
+      document.getElementById('dz-b-badge').textContent = t('dzBBadge');
+      document.getElementById('dropzone-profiles-main').textContent = t('dzBMain');
+      document.getElementById('dropzone-profiles-sub').textContent = t('dzBSub');
+      document.getElementById('batch-log-title').textContent = t('batchLogTitle');
+      document.getElementById('batch-unmatched-badge').textContent = t('needsReview');
+      document.getElementById('staged-title').textContent = t('stagedTitle');
+      document.getElementById('staged-sub').textContent = t('stagedSub');
+      document.getElementById('btn-add-row').textContent = t('btnAddRow');
+      document.getElementById('th-stg-alliance').textContent = t('thStgAlliance');
+      document.getElementById('th-stg-name').textContent = t('thStgName');
+      document.getElementById('th-stg-score').textContent = t('thStgScore');
+      document.getElementById('th-stg-ratio').textContent = t('thStgRatio');
+      document.getElementById('th-stg-fid').textContent = t('thStgFid');
+      document.getElementById('th-stg-check').textContent = t('thStgCheck');
+      document.getElementById('th-stg-del').textContent = t('thStgDel');
+      document.getElementById('btn-clear-staged').textContent = t('btnClearStaged');
+      document.getElementById('btn-save-cloud').textContent = t('btnSaveCloud');
+
+      // Thresholds & Admin tab
+      document.getElementById('banner-lock-title').textContent = t('bannerLockTitle');
+      document.getElementById('banner-lock-desc').textContent = t('bannerLockDesc');
+      document.getElementById('btn-banner-r4').textContent = t('r4BtnLocked');
+      document.getElementById('btn-banner-admin').textContent = t('adminBtnLocked');
+      document.getElementById('pwd-panel-title').textContent = t('pwdPanelTitle');
+      document.getElementById('lbl-edit-admin-pwd').textContent = t('lblEditAdminPwd');
+      document.getElementById('lbl-edit-r4-pwd').textContent = t('lblEditR4Pwd');
+      document.getElementById('btn-save-pwds').textContent = t('btnSavePwds');
+      document.getElementById('add-event-title').textContent = t('addEventTitle');
+      document.getElementById('lbl-new-ev-en').textContent = t('lblNewEvEn');
+      document.getElementById('lbl-new-ev-zh').textContent = t('lblNewEvZh');
+      document.getElementById('lbl-new-ev-base').textContent = t('lblNewEvBase');
+      document.getElementById('btn-create-event-text').textContent = t('btnCreateEvent');
+      document.getElementById('manage-events-title').textContent = t('manageEventsTitle');
+      document.getElementById('th-cfg-name').textContent = t('thCfgName');
+      document.getElementById('th-cfg-base').textContent = t('thCfgBase');
+      document.getElementById('th-cfg-red').textContent = t('thCfgRed');
+      document.getElementById('th-cfg-actions').textContent = t('thActions');
+
+      // Modals
+      document.getElementById('edit-ev-modal-title').textContent = t('editEvModalTitle');
+      document.getElementById('lbl-edit-ev-en').textContent = t('lblNewEvEn');
+      document.getElementById('lbl-edit-ev-zh').textContent = t('lblNewEvZh');
+      document.getElementById('lbl-edit-ev-base').textContent = t('lblNewEvBase');
+      document.getElementById('lbl-edit-ev-preview').textContent = t('lblEditEvPreview');
+      document.getElementById('edit-modal-title').textContent = t('editModalTitle');
+      document.getElementById('lbl-edit-kingdom').textContent = t('lblEditKingdom');
+      document.getElementById('lbl-edit-alliance').textContent = t('lblEditAlliance');
+      document.getElementById('lbl-edit-name').textContent = t('lblEditName');
+      document.getElementById('lbl-edit-fid').textContent = t('lblEditFid');
+      document.getElementById('lbl-edit-score').textContent = t('lblEditScore');
+      document.getElementById('setup-modal-title').textContent = t('setupModalTitle');
+      document.getElementById('lbl-setup-admin').textContent = t('lblEditAdminPwd');
+      document.getElementById('lbl-setup-r4').textContent = t('lblEditR4Pwd');
+      document.getElementById('btn-setup-init').textContent = t('btnSetupInit');
+      document.getElementById('login-modal-desc').textContent = t('loginModalDesc');
+      document.getElementById('login-error').textContent = t('loginError');
+      document.getElementById('btn-unlock').textContent = t('btnUnlock');
+      document.getElementById('confirm-del-title').textContent = t('confirmDelTitle');
+      document.getElementById('btn-confirm-del').textContent = t('btnConfirmDel');
+
+      document.querySelectorAll('.lbl-cancel').forEach(el => el.textContent = t('cancel'));
+      document.querySelectorAll('.lbl-save-changes').forEach(el => el.textContent = t('saveChanges'));
+
       updateRoleUI();
+      populateKingdomFilter();
       populateEventDropdowns();
+      window.renderStagedTable();
       window.renderWatchlist();
     }
 
@@ -919,12 +2379,16 @@
       const dot = document.getElementById('sync-dot');
       const txt = document.getElementById('sync-text');
       dot.className = ok ? "w-2 h-2 rounded-full bg-emerald-400" : "w-2 h-2 rounded-full bg-rose-500";
-      txt.textContent = ok ? (currentLang === 'en' ? "Cloud Synced" : "雲端已連線") : "Sync Error";
+      txt.textContent = ok ? t('syncSynced') : t('syncError');
+    }
+
+    function isChineseLang() {
+      return currentLang === 'zh' || currentLang === 'zh_cn';
     }
 
     function getEventLabel(ev) {
       if (!ev) return "Unknown";
-      return currentLang === 'zh' && ev.nameZh ? `${ev.nameZh} (${ev.nameEn})` : ev.nameEn;
+      return isChineseLang() && ev.nameZh ? `${ev.nameZh} (${ev.nameEn})` : ev.nameEn;
     }
 
     function populateEventDropdowns() {
@@ -937,7 +2401,7 @@
       ).join('');
       if (prevIn && eventConfigs.some(e => e.id === prevIn)) inputSelect.value = prevIn;
 
-      filterSelect.innerHTML = `<option value="ALL">${I18N[currentLang].allEvents}</option>` +
+      filterSelect.innerHTML = `<option value="ALL">${t('allEvents')}</option>` +
         eventConfigs.map(ev => `<option value="${ev.id}">${getEventLabel(ev)}</option>`).join('');
       if (prevF) filterSelect.value = prevF;
     }
@@ -946,7 +2410,7 @@
       const sel = document.getElementById('filter-kingdom');
       const prev = sel.value;
       const kingdoms = [...new Set(watchlistRecords.map(r => r.kingdom).filter(Boolean))].sort();
-      sel.innerHTML = `<option value="ALL">${I18N[currentLang].allKingdoms}</option>` +
+      sel.innerHTML = `<option value="ALL">${t('allKingdoms')}</option>` +
         kingdoms.map(k => `<option value="${k}">${k}</option>`).join('');
       if (prev && (prev === 'ALL' || kingdoms.includes(prev))) sel.value = prev;
     }
@@ -968,7 +2432,6 @@
       const kFilter = document.getElementById('filter-kingdom').value;
       const eFilter = document.getElementById('filter-event').value;
       const vOnly = document.getElementById('filter-violations-only').checked;
-      const t = I18N[currentLang];
       const canEdit = hasEditPermission();
 
       const filtered = watchlistRecords.filter(r => {
@@ -994,7 +2457,7 @@
         const ratio = Number(r.ratio) || 0;
         const isViolation = ratio > 3.0;
         const pct = Math.min(100, (ratio / 5.0) * 100);
-        const evDisplay = currentLang === 'zh' && r.eventNameZh ? r.eventNameZh : (r.eventNameEn || 'Event');
+        const evDisplay = isChineseLang() && r.eventNameZh ? r.eventNameZh : (r.eventNameEn || 'Event');
         const { alliance, name } = getRecordAllianceAndName(r);
         const displayLabel = formatFullPlayerDisplay(alliance, name);
         const suspect = r.suspicious || isSuspectName(name);
@@ -1006,11 +2469,11 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${alliance
                   ? `<span class="px-1.5 py-0.5 rounded text-[11px] font-mono-num font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">[${escapeHtml(alliance)}]</span>`
-                  : `<span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-800/80 text-slate-400 border border-slate-700/60">${currentLang === 'zh' ? '暫無聯盟' : 'No Alliance'}</span>`
+                  : `<span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-800/80 text-slate-400 border border-slate-700/60">${escapeHtml(t('noAlliance'))}</span>`
                 }
                 <span class="font-semibold text-white">${escapeHtml(name)}</span>
                 ${suspect
-                  ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">${currentLang === 'zh' ? '⚠ 疑誤判' : '⚠ Check Name'}</span>`
+                  ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">⚠ ${escapeHtml(t('checkName'))}</span>`
                   : ''
                 }
               </div>
@@ -1019,7 +2482,7 @@
             <td class="py-3.5 px-4 font-mono-num text-xs">
               ${r.fid
                 ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">${escapeHtml(r.fid)}</span>`
-                : `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/35">${currentLang === 'zh' ? '⚠ 需補 ID' : '⚠ Missing ID'}</span>`
+                : `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/35">⚠ ${escapeHtml(t('missingId'))}</span>`
               }
             </td>
             <td class="py-3.5 px-4 text-xs text-slate-300">${escapeHtml(evDisplay)}</td>
@@ -1038,8 +2501,8 @@
             </td>
             <td class="py-3.5 px-4 text-center">
               ${isViolation
-                ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">${t.statusViolation}</span>`
-                : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">${t.statusCompliant}</span>`
+                ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">${escapeHtml(t('statusViolation'))}</span>`
+                : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">${escapeHtml(t('statusCompliant'))}</span>`
               }
             </td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap">
@@ -1059,7 +2522,7 @@
 
     window.openEditRecordModal = (id) => {
       if (!hasEditPermission()) {
-        showToast(I18N[currentLang].r4RequiredToast, 'rose');
+        showToast(t('r4RequiredToast'), 'rose');
         window.openLoginModal('r4');
         return;
       }
@@ -1109,12 +2572,12 @@
       });
 
       window.closeEditRecordModal();
-      showToast(currentLang === 'en' ? 'Record updated!' : '審查名單已更新！', 'emerald');
+      showToast('Record updated!', 'emerald');
     };
 
     window.mergeExistingDuplicates = async () => {
       if (!hasEditPermission()) {
-        showToast(I18N[currentLang].r4RequiredToast, 'rose');
+        showToast(t('r4RequiredToast'), 'rose');
         window.openLoginModal('r4');
         return;
       }
@@ -1176,9 +2639,7 @@
       }
 
       showToast(
-        mergedCount > 0
-          ? (currentLang === 'en' ? `Merged ${mergedCount} duplicate(s)!` : `已自動整合並清除 ${mergedCount} 筆重複資料！`)
-          : (currentLang === 'en' ? 'No duplicates found.' : '目前沒有重複的紀錄。'),
+        mergedCount > 0 ? `Merged ${mergedCount} duplicate(s)!` : 'No duplicates found.',
         mergedCount > 0 ? 'emerald' : 'amber'
       );
     };
@@ -1200,7 +2661,7 @@
         { alliance: "FOK", playerName: "Romanos", score: 1159500, fid: "", confidence: 95 }
       ];
       window.renderStagedTable();
-      showToast(currentLang === 'en' ? 'Sample loaded' : '已載入範例數據', 'amber');
+      showToast('Sample loaded', 'amber');
     };
 
     window.addEmptyStagedRow = () => {
@@ -1258,7 +2719,7 @@
 
       if (stagedRows.length === 0) {
         flagCounter.classList.add('hidden');
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-500">Upload Step A screenshots or click "+ Add Row" to begin.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-500">${escapeHtml(t('emptyStaged'))}</td></tr>`;
         return;
       }
 
@@ -1304,7 +2765,7 @@
       }).join('');
 
       if (flaggedTotal > 0) {
-        flagCounter.textContent = currentLang === 'zh' ? `⚠ ${flaggedTotal} 筆待確認` : `⚠ ${flaggedTotal} Flagged`;
+        flagCounter.textContent = `⚠ ${flaggedTotal} ${t('needsReview')}`;
         flagCounter.classList.remove('hidden');
       } else {
         flagCounter.classList.add('hidden');
@@ -1400,7 +2861,7 @@
         for (let i = 0; i < files.length; i++) {
           bar.style.width = `${Math.round((i / files.length) * 100)}%`;
           pct.textContent = `${i + 1}/${files.length}`;
-          statusTxt.textContent = currentLang === 'en' ? `Scanning leaderboard ${i + 1}/${files.length}...` : `正在辨識第 ${i + 1}/${files.length} 張排行榜...`;
+          statusTxt.textContent = `Scanning leaderboard ${i + 1}/${files.length}...`;
 
           const dataUrl = await preprocessImageForOCR(files[i], 'leaderboard');
           const { data } = await worker.recognize(dataUrl);
@@ -1430,7 +2891,7 @@
         await worker.terminate();
         bar.style.width = '100%';
         window.renderStagedTable();
-        showToast(currentLang === 'en' ? `Added ${count} entries` : `已辨識並匯入 ${count} 筆名單`, 'emerald');
+        showToast(`Added ${count} entries`, 'emerald');
       } catch (err) {
         console.error(err);
         showToast('OCR Error', 'rose');
@@ -1465,7 +2926,7 @@
         for (let i = 0; i < files.length; i++) {
           bar.style.width = `${Math.round((i / files.length) * 100)}%`;
           pct.textContent = `${i + 1}/${files.length}`;
-          statusTxt.textContent = currentLang === 'en' ? `Scanning profile ${i + 1}/${files.length}...` : `正在辨識第 ${i + 1}/${files.length} 張名片...`;
+          statusTxt.textContent = `Scanning profile ${i + 1}/${files.length}...`;
 
           const dataUrl = await preprocessImageForOCR(files[i], 'profile');
           const { data: { text } } = await worker.recognize(dataUrl);
@@ -1520,7 +2981,7 @@
         await worker.terminate();
         bar.style.width = '100%';
         window.renderStagedTable();
-        showToast(currentLang === 'en' ? `Matched ${matchedCount} IDs!` : `成功配對 ${matchedCount} 筆玩家 ID！`, 'emerald');
+        showToast(`Matched ${matchedCount} IDs!`, 'emerald');
       } catch (err) {
         console.error(err);
         showToast('Batch OCR Error', 'rose');
@@ -1632,7 +3093,7 @@
       document.getElementById('batch-match-log').classList.add('hidden');
       window.renderStagedTable();
       window.switchTab('watchlist');
-      showToast(currentLang === 'en' ? `Saved ${created} new, merged ${merged}!` : `已新增 ${created} 筆、自動整合 ${merged} 筆！`, 'emerald');
+      showToast(`Saved ${created} new, merged ${merged}!`, 'emerald');
     };
 
     function renderEventsConfigTable() {
@@ -1664,7 +3125,7 @@
 
     window.openEditEventModal = (id) => {
       if (!hasEditPermission()) {
-        showToast(I18N[currentLang].r4RequiredToast, 'rose');
+        showToast(t('r4RequiredToast'), 'rose');
         window.openLoginModal('r4');
         return;
       }
@@ -1676,37 +3137,6 @@
       document.getElementById('edit-ev-base').value = ev.baseScore || 0;
       window.updateEditEventPreview();
       document.getElementById('edit-event-modal').classList.remove('hidden');
-    };
-
-    window.updateEditEventPreview = () => {
-      const base = Number(document.getElementById('edit-ev-base').value) || 0;
-      document.getElementById('edit-ev-3x-preview').textContent = (base * 3).toLocaleString();
-    };
-
-    window.closeEditEventModal = () => {
-      document.getElementById('edit-event-modal').classList.add('hidden');
-      editingEventId = null;
-    };
-
-    window.saveEditedEventConfig = async () => {
-      if (!hasEditPermission() || !editingEventId) return;
-      const nameEn = document.getElementById('edit-ev-en').value.trim();
-      const nameZh = document.getElementById('edit-ev-zh').value.trim();
-      const baseScore = Number(document.getElementById('edit-ev-base').value);
-
-      if (!nameEn || baseScore <= 0) {
-        showToast(currentLang === 'en' ? 'Valid event name & base score required.' : '請輸入有效的活動名稱與保底積分。', 'rose');
-        return;
-      }
-
-      await updateDoc(doc(db, 'event_configs', editingEventId), {
-        nameEn,
-        nameZh,
-        baseScore
-      });
-
-      window.closeEditEventModal();
-      showToast(currentLang === 'en' ? 'Event threshold updated!' : '活動名稱與基準已更新！', 'emerald');
     };
 
     window.closeEditEventModal = () => {
@@ -1726,7 +3156,7 @@
       const baseScore = Number(document.getElementById('edit-ev-base').value);
 
       if (!nameEn || baseScore <= 0) {
-        showToast(currentLang === 'en' ? 'Valid event name & base points required.' : '請輸入有效的活動名稱與保底積分。', 'rose');
+        showToast('Valid event name & base points required.', 'rose');
         return;
       }
 
@@ -1748,7 +3178,7 @@
       }
 
       window.closeEditEventModal();
-      showToast(currentLang === 'en' ? 'Event threshold updated!' : '活動名稱與保底基準已更新！', 'emerald');
+      showToast('Event threshold updated!', 'emerald');
     };
 
     window.createNewEventConfig = async () => {
@@ -1821,4 +3251,9 @@
     initFirestoreSync();
   </script>
 </body>
-</html>
+</html>'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Generated index.html successfully. Size:", len(html_content))
